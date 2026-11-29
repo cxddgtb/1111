@@ -5,45 +5,81 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: KR_VLESS_443_786
-  type: vless
+- name: KR_VLESS_25555_464
   network: ws
-  server: krd.80782636.xyz
+  port: 25555
+  server: 152.69.226.63
+  tls: false
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  ws-opts:
+    path: /
+  country: KR
+- client-fingerprint: chrome
+  name: KR_VLESS_443_593
+  network: ws
   port: 443
-  uuid: db906786-8c49-4b17-9182-cea680ef954d
+  server: krd.80782636.xyz
   servername: krd.80782636.xyz
   tls: true
-  client-fingerprint: chrome
+  type: vless
+  uuid: db906786-8c49-4b17-9182-cea680ef954d
   ws-opts:
     headers:
       Host: krd.80782636.xyz
     path: /kw7x2mq9
   country: KR
-- name: KR_VLESS_25555_651
-  type: vless
-  server: 152.69.226.63
-  port: 25555
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  network: ws
-  tls: false
-  servername: ''
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: ''
+- cipher: aes-256-gcm
+  name: KR_SS_8388_338
+  password: qpowi_vip_tunnel_2026_secure
+  port: 8388
+  server: 211.233.33.228
+  type: ss
   country: KR
-- name: KR_VMESS_443_433
-  type: vmess
+- name: KR_SOCKS5_1080_579
+  port: 1080
+  server: 59.11.209.162
+  skip-cert-verify: true
+  type: socks5
+  country: KR
+- type: vmess
+  name: KR_VMESS_80_446
+  server: 132.145.80.230
+  port: 80
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: false
+  servername: 132.145.80.230
+  sni: 132.145.80.230
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: 132.145.80.230
+  country: KR
+- type: vmess
+  name: KR_VMESS_443_320
   server: 140.238.2.250
   port: 443
   uuid: 41a7089a-040b-4538-8b8d-010902405bde
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: false
+  skip-cert-verify: true
+  country: KR
+- name: KR_VMESS_8888_333
+  type: vmess
+  network: tcp
+  server: 146.56.112.110
+  port: 8888
+  uuid: e7c302f3-90d6-42dd-9d7d-94a3683a3707
+  udp: true
   alterId: 0
   cipher: auto
-  network: tcp
-  tls: false
-  servername: ''
-  ws-opts: null
   country: KR
 proxy-groups:
 - name: 🚀 节点选择
@@ -58,9 +94,13 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - KR_VLESS_443_786
-  - KR_VLESS_25555_651
-  - KR_VMESS_443_433
+  - KR_VLESS_25555_464
+  - KR_VLESS_443_593
+  - KR_SS_8388_338
+  - KR_SOCKS5_1080_579
+  - KR_VMESS_80_446
+  - KR_VMESS_443_320
+  - KR_VMESS_8888_333
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -73,9 +113,13 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - KR_VMESS_443_433
-  - KR_VLESS_25555_651
-  - KR_VLESS_443_786
+  - KR_VMESS_443_320
+  - KR_VMESS_8888_333
+  - KR_SS_8388_338
+  - KR_VMESS_80_446
+  - KR_VLESS_25555_464
+  - KR_SOCKS5_1080_579
+  - KR_VLESS_443_593
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -87,9 +131,13 @@ proxy-groups:
 - name: 🌍 KR
   type: url-test
   proxies:
-  - KR_VLESS_443_786
-  - KR_VLESS_25555_651
-  - KR_VMESS_443_433
+  - KR_VLESS_25555_464
+  - KR_VLESS_443_593
+  - KR_SS_8388_338
+  - KR_SOCKS5_1080_579
+  - KR_VMESS_80_446
+  - KR_VMESS_443_320
+  - KR_VMESS_8888_333
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

@@ -5,16 +5,37 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: FI_VLESS_443_446
-  type: vless
-  server: mail1.besttotaldns.com
+- type: vless
+  name: FI_VLESS_443_514
+  server: 83.143.112.79
   port: 443
-  uuid: da14e323-6af7-406f-a5c2-1eb7975ada8b
+  uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
   flow: xtls-rprx-vision
   udp: true
   tls: true
-  skip-cert-verify: false
-  servername: mail1.besttotaldns.com
+  servername: lesson10.schoolpizorbz.xyz
+  sni: lesson10.schoolpizorbz.xyz
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: IL8J51YZ8vzSpHXhvBNQUnACZjGKuSYLIDPLH5tZ4BA
+    short-id: c9899c71959d69e4
+  country: FI
+- type: vless
+  name: FI_VLESS_443_542
+  server: 201.58.176.19
+  port: 443
+  uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: lesson9.schoolpizorbz.xyz
+  sni: lesson9.schoolpizorbz.xyz
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: LkXRut71yrHguNpmKfCrLITrAxk7amJiI2npZ4jRYx8
+    short-id: 06df4d3e93672c24
   country: FI
 proxy-groups:
 - name: 🚀 节点选择
@@ -29,7 +50,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - FI_VLESS_443_446
+  - FI_VLESS_443_514
+  - FI_VLESS_443_542
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -42,7 +64,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - FI_VLESS_443_446
+  - FI_VLESS_443_514
+  - FI_VLESS_443_542
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -54,7 +77,8 @@ proxy-groups:
 - name: 🌍 FI
   type: url-test
   proxies:
-  - FI_VLESS_443_446
+  - FI_VLESS_443_514
+  - FI_VLESS_443_542
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

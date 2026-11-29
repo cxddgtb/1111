@@ -5,30 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: SE_VLESS_14430_385
-  type: vless
-  network: ws
-  server: 5.178.109.174
-  port: 14430
-  uuid: 80de563a-cac8-40ea-8cb0-4cb082dd92f9
-  tls: false
-  ws-opts:
-    headers:
-      Host: 5.178.109.174
-    path: /vless
-  country: SE
-- name: SE_VMESS_1270_341
-  type: vmess
-  network: tcp
-  server: 62.93.166.184
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: SE
-- name: SE_HYSTERIA2_443_268
+- name: SE_HYSTERIA2_443_430
   password: d4ca9415f0eac7897472e1e5b86d2e96
   port: 443
   server: 50.7.38.243
@@ -37,8 +14,20 @@ proxies:
   tls: false
   type: hysteria2
   country: SE
+- name: SE_VLESS_14430_1502
+  network: ws
+  port: 14430
+  server: 5.178.109.174
+  tls: false
+  type: vless
+  uuid: 80de563a-cac8-40ea-8cb0-4cb082dd92f9
+  ws-opts:
+    headers:
+      Host: 5.178.109.174
+    path: /vless
+  country: SE
 - cipher: aes-256-gcm
-  name: SE_SS_19999_249
+  name: SE_SS_19999_352
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 138.199.55.243
@@ -57,10 +46,9 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SE_VLESS_14430_385
-  - SE_VMESS_1270_341
-  - SE_HYSTERIA2_443_268
-  - SE_SS_19999_249
+  - SE_HYSTERIA2_443_430
+  - SE_VLESS_14430_1502
+  - SE_SS_19999_352
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -73,10 +61,9 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SE_SS_19999_249
-  - SE_HYSTERIA2_443_268
-  - SE_VMESS_1270_341
-  - SE_VLESS_14430_385
+  - SE_SS_19999_352
+  - SE_HYSTERIA2_443_430
+  - SE_VLESS_14430_1502
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -88,10 +75,9 @@ proxy-groups:
 - name: 🌍 SE
   type: url-test
   proxies:
-  - SE_VLESS_14430_385
-  - SE_VMESS_1270_341
-  - SE_HYSTERIA2_443_268
-  - SE_SS_19999_249
+  - SE_HYSTERIA2_443_430
+  - SE_VLESS_14430_1502
+  - SE_SS_19999_352
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
