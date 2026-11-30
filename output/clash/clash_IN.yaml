@@ -5,50 +5,8 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: IN_VLESS_14430_671
-  network: ws
-  port: 14430
-  server: 13.140.56.100
-  tls: false
-  type: vless
-  uuid: 68512eac-cd53-4de3-8d1e-08f6e04af1a9
-  ws-opts:
-    headers:
-      Host: 13.140.56.100
-    path: /vless
-  country: IN
-- alpn:
-  - http/1.1
-  client-fingerprint: firefox
-  name: IN_VLESS_8443_958
-  network: ws
-  port: 8443
-  server: 147.93.171.8
-  servername: 147-93-171-8.sslip.io
-  tls: true
-  type: vless
-  uuid: 591e7de6-f2dd-4ff9-ae21-8e00d5affa2a
-  ws-opts:
-    headers:
-      Host: 147-93-171-8.sslip.io
-    path: /vpn-live
-  country: IN
-- type: vless
-  name: IN_VLESS_443_1365
-  server: xray-ikmqcro3-rapid-river-6.cloady.io
-  port: 443
-  uuid: 213224a4-6cd1-b7f4-8bbc-4f50e5ed847b
-  udp: true
-  tls: true
-  servername: xray-ikmqcro3-rapid-river-6.cloady.io
-  sni: xray-ikmqcro3-rapid-river-6.cloady.io
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /c54a815e676d9acc
-  country: IN
 - type: vmess
-  name: IN_VMESS_80_2452
+  name: IN_VMESS_80_838
   server: 152.67.8.205
   port: 80
   uuid: 9db4c708-aef8-4359-821b-38e47990be0d
@@ -73,10 +31,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - IN_VLESS_14430_671
-  - IN_VLESS_8443_958
-  - IN_VLESS_443_1365
-  - IN_VMESS_80_2452
+  - IN_VMESS_80_838
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -89,10 +44,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - IN_VLESS_14430_671
-  - IN_VLESS_8443_958
-  - IN_VLESS_443_1365
-  - IN_VMESS_80_2452
+  - IN_VMESS_80_838
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -104,10 +56,7 @@ proxy-groups:
 - name: 🌍 IN
   type: url-test
   proxies:
-  - IN_VLESS_14430_671
-  - IN_VLESS_8443_958
-  - IN_VLESS_443_1365
-  - IN_VMESS_80_2452
+  - IN_VMESS_80_838
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

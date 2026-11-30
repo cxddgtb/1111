@@ -5,44 +5,19 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: KZ_VLESS_8443_658
-  server: 196.198.111.166
-  port: 8443
+- name: KZ_VLESS_8443_594
   type: vless
-  uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
-  tls: true
-  flow: xtls-rprx-vision
-  servername: usr-6b09ce88-api-v3.alcors.net
-  client-fingerprint: firefox
   network: tcp
-  udp: true
-  country: KZ
-- type: vless
-  name: KZ_VLESS_8443_591
-  server: 196.198.111.173
+  server: 196.198.111.181
   port: 8443
   uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
   servername: usr-6b09ce88-api-v3.alcors.net
-  sni: usr-6b09ce88-api-v3.alcors.net
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  country: KZ
-- type: vmess
-  name: KZ_VMESS_80_2615
-  server: 38.107.234.57
-  port: 80
-  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
-  cipher: auto
-  alterId: 0
+  skip-cert-verify: false
+  tls: true
   udp: true
-  tls: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /vmess/
+  tfo: false
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
   country: KZ
 proxy-groups:
 - name: 🚀 节点选择
@@ -57,9 +32,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - KZ_VLESS_8443_658
-  - KZ_VLESS_8443_591
-  - KZ_VMESS_80_2615
+  - KZ_VLESS_8443_594
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -72,9 +45,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - KZ_VLESS_8443_591
-  - KZ_VLESS_8443_658
-  - KZ_VMESS_80_2615
+  - KZ_VLESS_8443_594
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -86,9 +57,7 @@ proxy-groups:
 - name: 🌍 KZ
   type: url-test
   proxies:
-  - KZ_VLESS_8443_658
-  - KZ_VLESS_8443_591
-  - KZ_VMESS_80_2615
+  - KZ_VLESS_8443_594
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

@@ -5,21 +5,15 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: IR_VLESS_42130_1007
-  server: enter.toyotacamry2026.ir
-  port: 42130
-  type: vless
-  uuid: 2729e79d-1638-403d-b55c-83c2182a7ea0
-  tls: true
-  encryption: mlkem768x25519plus.native.0rtt.7uOyrccvTH3o41kiN6Rqh7gb3jyvBhcLGhaXL2e1K3o
-  servername: login.zanjanphone.ir
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: login.zanjanphone.ir
-  udp: true
+- name: IR_VMESS_2080_1762
+  type: vmess
+  network: tcp
+  server: 109.94.164.74
+  port: 2080
+  uuid: b7e3e8af-d1ca-45da-a95f-8b9ad77398b1
+  skip-cert-verify: true
+  alterId: 0
+  cipher: auto
   country: IR
 proxy-groups:
 - name: 🚀 节点选择
@@ -34,7 +28,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - IR_VLESS_42130_1007
+  - IR_VMESS_2080_1762
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -47,7 +41,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - IR_VLESS_42130_1007
+  - IR_VMESS_2080_1762
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -59,7 +53,7 @@ proxy-groups:
 - name: 🌍 IR
   type: url-test
   proxies:
-  - IR_VLESS_42130_1007
+  - IR_VMESS_2080_1762
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
