@@ -5,21 +5,19 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- type: vless
-  name: MY_VLESS_443_608
-  server: 104.233.251.221
-  port: 443
-  uuid: aceaa0fe-1328-408a-9ad9-b37b7ff8cb4e
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.17173.com
-  sni: www.17173.com
-  skip-cert-verify: true
+- name: MY_VLESS_80_664
+  type: vless
+  server: platform128.golnamakcert.top
+  port: 80
+  uuid: e13cf851-b4fd-413b-8d49-146e6eb8e5d4
+  network: ws
+  tls: false
+  servername: ''
   client-fingerprint: chrome
-  reality-opts:
-    public-key: v9ps4FHYtHJtJTYOdiNHhtUvllNkLVLKOnGidDvvlh4
-    short-id: 8bf0455972fa9141
+  ws-opts:
+    path: /platform128
+    headers:
+      Host: platform128.halalkhor.info
   country: MY
 proxy-groups:
 - name: 🚀 节点选择
@@ -34,7 +32,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - MY_VLESS_443_608
+  - MY_VLESS_80_664
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -47,7 +45,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - MY_VLESS_443_608
+  - MY_VLESS_80_664
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -59,7 +57,7 @@ proxy-groups:
 - name: 🌍 MY
   type: url-test
   proxies:
-  - MY_VLESS_443_608
+  - MY_VLESS_80_664
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

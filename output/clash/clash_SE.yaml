@@ -5,28 +5,19 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: SE_VLESS_14430_2981
+- name: SE_VLESS_14430_484
   type: vless
+  network: ws
   server: 5.178.109.174
   port: 14430
   uuid: 80de563a-cac8-40ea-8cb0-4cb082dd92f9
-  network: ws
   tls: false
-  servername: ''
-  client-fingerprint: chrome
   ws-opts:
-    path: /vless
     headers:
       Host: 5.178.109.174
+    path: /vless
   country: SE
-- cipher: aes-256-gcm
-  name: SE_SS_19999_311
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 138.199.55.243
-  type: ss
-  country: SE
-- name: SE_VMESS_1270_468
+- name: SE_VMESS_1270_467
   type: vmess
   network: tcp
   server: 62.93.166.184
@@ -36,6 +27,27 @@ proxies:
   tls: true
   alterId: 0
   cipher: auto
+  country: SE
+- name: SE_VLESS_443_463
+  type: vless
+  network: tcp
+  server: 84.32.217.165
+  port: 443
+  uuid: 114ffca4-c2e6-4eea-8110-52bd041955b3
+  servername: geo-se.cdnvideo.network
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  country: SE
+- cipher: aes-256-gcm
+  name: SE_SS_19999_326
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 138.199.55.243
+  type: ss
   country: SE
 proxy-groups:
 - name: 🚀 节点选择
@@ -50,9 +62,10 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SE_VLESS_14430_2981
-  - SE_SS_19999_311
-  - SE_VMESS_1270_468
+  - SE_VLESS_14430_484
+  - SE_VMESS_1270_467
+  - SE_VLESS_443_463
+  - SE_SS_19999_326
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -65,9 +78,10 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SE_SS_19999_311
-  - SE_VMESS_1270_468
-  - SE_VLESS_14430_2981
+  - SE_SS_19999_326
+  - SE_VLESS_443_463
+  - SE_VMESS_1270_467
+  - SE_VLESS_14430_484
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -79,9 +93,10 @@ proxy-groups:
 - name: 🌍 SE
   type: url-test
   proxies:
-  - SE_VLESS_14430_2981
-  - SE_SS_19999_311
-  - SE_VMESS_1270_468
+  - SE_VLESS_14430_484
+  - SE_VMESS_1270_467
+  - SE_VLESS_443_463
+  - SE_SS_19999_326
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

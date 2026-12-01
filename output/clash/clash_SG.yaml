@@ -5,28 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- cipher: aes-256-gcm
-  name: SG_SS_19999_364
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.88.106.74
-  type: ss
-  country: SG
-- cipher: aes-256-gcm
-  name: SG_SS_19999_369
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.88.107.74
-  type: ss
-  country: SG
-- cipher: aes-256-gcm
-  name: SG_SS_19999_363
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.88.107.47
-  type: ss
-  country: SG
-- name: SG_VMESS_18000_374
+- name: SG_VMESS_18000_399
   type: vmess
   network: tcp
   server: 149.88.23.202
@@ -36,7 +15,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: SG
-- name: SG_VMESS_18000_407
+- name: SG_VMESS_18000_369
   type: vmess
   network: tcp
   server: 149.88.23.207
@@ -46,7 +25,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: SG
-- name: SG_VMESS_1270_552
+- name: SG_VMESS_1270_547
   type: vmess
   network: tcp
   server: 149.88.107.51
@@ -57,21 +36,26 @@ proxies:
   alterId: 0
   cipher: auto
   country: SG
-- type: vless
-  name: SG_VLESS_443_1803
-  server: 107.149.188.39
-  port: 443
-  uuid: 4778eb4d-21e3-4c19-96e5-75c838ca5921
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.17173.com
-  sni: www.17173.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 8-mXzYkKz20Ky5o_BWYYvFDBiFn6jPgG37dJ9A8c51g
-    short-id: d775f62d2182fd20
+- cipher: aes-256-gcm
+  name: SG_SS_19999_361
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.106.74
+  type: ss
+  country: SG
+- cipher: aes-256-gcm
+  name: SG_SS_19999_374
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.107.47
+  type: ss
+  country: SG
+- cipher: aes-256-gcm
+  name: SG_SS_19999_430
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.107.74
+  type: ss
   country: SG
 proxy-groups:
 - name: 🚀 节点选择
@@ -86,13 +70,12 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SG_SS_19999_364
-  - SG_SS_19999_369
-  - SG_SS_19999_363
-  - SG_VMESS_18000_374
-  - SG_VMESS_18000_407
-  - SG_VMESS_1270_552
-  - SG_VLESS_443_1803
+  - SG_VMESS_18000_399
+  - SG_VMESS_18000_369
+  - SG_VMESS_1270_547
+  - SG_SS_19999_361
+  - SG_SS_19999_374
+  - SG_SS_19999_430
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -105,13 +88,12 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SG_SS_19999_363
-  - SG_SS_19999_364
-  - SG_SS_19999_369
-  - SG_VMESS_18000_374
-  - SG_VMESS_18000_407
-  - SG_VMESS_1270_552
-  - SG_VLESS_443_1803
+  - SG_SS_19999_361
+  - SG_VMESS_18000_369
+  - SG_SS_19999_374
+  - SG_VMESS_18000_399
+  - SG_SS_19999_430
+  - SG_VMESS_1270_547
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -123,13 +105,12 @@ proxy-groups:
 - name: 🌍 SG
   type: url-test
   proxies:
-  - SG_SS_19999_364
-  - SG_SS_19999_369
-  - SG_SS_19999_363
-  - SG_VMESS_18000_374
-  - SG_VMESS_18000_407
-  - SG_VMESS_1270_552
-  - SG_VLESS_443_1803
+  - SG_VMESS_18000_399
+  - SG_VMESS_18000_369
+  - SG_VMESS_1270_547
+  - SG_SS_19999_361
+  - SG_SS_19999_374
+  - SG_SS_19999_430
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

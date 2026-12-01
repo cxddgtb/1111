@@ -5,23 +5,15 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: RO_HTTP_9002_693
+- name: RO_HTTP_9002_699
   port: 9002
-  server: 193.176.84.31
+  server: 193.176.84.30
   skip-cert-verify: true
   sni: www.bing.com
   tls: true
   type: http
   country: RO
-- name: RO_HTTP_9002_716
-  port: 9002
-  server: 193.176.84.36
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: RO
-- name: RO_HTTP_9002_690
+- name: RO_HTTP_9002_697
   password: None
   port: 9002
   server: 193.176.84.24
@@ -43,9 +35,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - RO_HTTP_9002_693
-  - RO_HTTP_9002_716
-  - RO_HTTP_9002_690
+  - RO_HTTP_9002_699
+  - RO_HTTP_9002_697
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -58,9 +49,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - RO_HTTP_9002_690
-  - RO_HTTP_9002_693
-  - RO_HTTP_9002_716
+  - RO_HTTP_9002_697
+  - RO_HTTP_9002_699
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -72,9 +62,8 @@ proxy-groups:
 - name: 🌍 RO
   type: url-test
   proxies:
-  - RO_HTTP_9002_693
-  - RO_HTTP_9002_716
-  - RO_HTTP_9002_690
+  - RO_HTTP_9002_699
+  - RO_HTTP_9002_697
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

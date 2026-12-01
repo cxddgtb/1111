@@ -5,49 +5,55 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
+- type: vless
+  name: JP_VLESS_443_2543
+  server: 23.27.11.86
+  port: 443
+  uuid: e8a346c2-e14c-4f82-876f-367dc19ee541
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: jp.burmy.xyz
+  sni: jp.burmy.xyz
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  country: JP
+- type: ss
+  name: JP_SS_443_223
+  server: 149.22.87.241
+  port: 443
+  password: shadowsocks
+  cipher: aes-128-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: true
+  country: JP
+- type: ss
+  name: JP_SS_443_222
+  server: 149.22.87.204
+  port: 443
+  password: shadowsocks
+  cipher: aes-128-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: true
+  country: JP
+- type: ss
+  name: JP_SS_443_219
+  server: 149.22.87.240
+  port: 443
+  password: shadowsocks
+  cipher: aes-128-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: true
+  country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_225
+  name: JP_SS_5555_227
   password: '123456'
   port: 5555
   server: 47.245.40.193
   type: ss
-  country: JP
-- cipher: aes-128-gcm
-  name: JP_SS_443_219
-  password: shadowsocks
-  port: 443
-  server: 149.22.87.204
-  type: ss
-  country: JP
-- cipher: aes-128-gcm
-  name: JP_SS_443_219_2
-  password: shadowsocks
-  port: 443
-  server: 149.22.87.240
-  type: ss
-  country: JP
-- cipher: aes-128-gcm
-  name: JP_SS_443_219_3
-  password: shadowsocks
-  port: 443
-  server: 149.22.87.241
-  type: ss
-  country: JP
-- type: vless
-  name: JP_VLESS_443_746
-  server: 107.148.2.39
-  port: 443
-  uuid: fc103ea8-750e-4fd5-8263-4cbf985537b1
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.17173.com
-  sni: www.17173.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: bV_aPGlygkKzS8pTeDnO5wMSKYyPPwMD-2onTzzFj2Y
-    short-id: 8cba9f8699227340
   country: JP
 proxy-groups:
 - name: 🚀 节点选择
@@ -62,11 +68,11 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - JP_SS_5555_225
+  - JP_VLESS_443_2543
+  - JP_SS_443_223
+  - JP_SS_443_222
   - JP_SS_443_219
-  - JP_SS_443_219_2
-  - JP_SS_443_219_3
-  - JP_VLESS_443_746
+  - JP_SS_5555_227
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -80,10 +86,10 @@ proxy-groups:
   type: fallback
   proxies:
   - JP_SS_443_219
-  - JP_SS_443_219_2
-  - JP_SS_443_219_3
-  - JP_SS_5555_225
-  - JP_VLESS_443_746
+  - JP_SS_443_222
+  - JP_SS_443_223
+  - JP_SS_5555_227
+  - JP_VLESS_443_2543
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -95,11 +101,11 @@ proxy-groups:
 - name: 🌍 JP
   type: url-test
   proxies:
-  - JP_SS_5555_225
+  - JP_VLESS_443_2543
+  - JP_SS_443_223
+  - JP_SS_443_222
   - JP_SS_443_219
-  - JP_SS_443_219_2
-  - JP_SS_443_219_3
-  - JP_VLESS_443_746
+  - JP_SS_5555_227
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
