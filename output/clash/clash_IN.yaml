@@ -5,66 +5,45 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- type: vmess
-  name: IN_VMESS_80_818
-  server: 152.67.8.205
-  port: 80
-  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
-  cipher: auto
-  alterId: 0
-  udp: true
-  tls: false
-  servername: 152.67.8.205
-  sni: 152.67.8.205
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 152.67.8.205
-  country: IN
-- type: vless
-  name: IN_VLESS_443_1568
+- name: IN_VLESS_443_1123
+  type: vless
   server: xray-ikmqcro3-rapid-river-6.cloady.io
   port: 443
   uuid: 213224a4-6cd1-b7f4-8bbc-4f50e5ed847b
-  udp: true
+  network: ws
   tls: true
   servername: xray-ikmqcro3-rapid-river-6.cloady.io
-  sni: xray-ikmqcro3-rapid-river-6.cloady.io
-  skip-cert-verify: true
-  network: ws
+  client-fingerprint: chrome
   ws-opts:
     path: /c54a815e676d9acc
+    headers:
+      Host: ''
   country: IN
-- type: vless
-  name: IN_VLESS_443_1574
+- name: IN_VLESS_443_1156
+  type: vless
   server: xray-dmr3b3hy-calm-maple-7.cloady.io
   port: 443
   uuid: 06a5afa1-2bbc-a5d1-1770-becd1089c636
-  udp: true
+  network: ws
   tls: true
   servername: xray-dmr3b3hy-calm-maple-7.cloady.io
-  sni: xray-dmr3b3hy-calm-maple-7.cloady.io
-  skip-cert-verify: true
   client-fingerprint: chrome
-  network: ws
   ws-opts:
     path: /0175469f14317d82
+    headers:
+      Host: xray-dmr3b3hy-calm-maple-7.cloady.io
   country: IN
-- name: IN_VLESS_14430_734
+- name: IN_VLESS_14430_603
   type: vless
+  network: ws
   server: 13.140.56.100
   port: 14430
   uuid: 68512eac-cd53-4de3-8d1e-08f6e04af1a9
-  network: ws
   tls: false
-  servername: ''
-  client-fingerprint: chrome
   ws-opts:
-    path: /vless
     headers:
       Host: 13.140.56.100
+    path: /vless
   country: IN
 proxy-groups:
 - name: 🚀 节点选择
@@ -79,10 +58,9 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - IN_VMESS_80_818
-  - IN_VLESS_443_1568
-  - IN_VLESS_443_1574
-  - IN_VLESS_14430_734
+  - IN_VLESS_443_1123
+  - IN_VLESS_443_1156
+  - IN_VLESS_14430_603
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -95,10 +73,9 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - IN_VLESS_14430_734
-  - IN_VMESS_80_818
-  - IN_VLESS_443_1568
-  - IN_VLESS_443_1574
+  - IN_VLESS_14430_603
+  - IN_VLESS_443_1123
+  - IN_VLESS_443_1156
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -110,10 +87,9 @@ proxy-groups:
 - name: 🌍 IN
   type: url-test
   proxies:
-  - IN_VMESS_80_818
-  - IN_VLESS_443_1568
-  - IN_VLESS_443_1574
-  - IN_VLESS_14430_734
+  - IN_VLESS_443_1123
+  - IN_VLESS_443_1156
+  - IN_VLESS_14430_603
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

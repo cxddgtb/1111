@@ -5,19 +5,13 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- type: vless
-  name: ID_VLESS_443_1211
-  server: id1vpn.jagoanip.my.id
-  port: 443
-  uuid: c3d91e48-6d7c-406d-aea3-b99c575dcd80
-  udp: true
-  tls: true
-  servername: id1vpn.jagoanip.my.id
-  sni: id1vpn.jagoanip.my.id
+- name: ID_SOCKS5_62000_1211
+  password: APJ7RmY9
+  port: 62000
+  server: 202.155.99.212
   skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /vless
+  type: socks5
+  username: gebHTLF6
   country: ID
 proxy-groups:
 - name: 🚀 节点选择
@@ -32,7 +26,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - ID_VLESS_443_1211
+  - ID_SOCKS5_62000_1211
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -45,7 +39,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - ID_VLESS_443_1211
+  - ID_SOCKS5_62000_1211
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -57,7 +51,7 @@ proxy-groups:
 - name: 🌍 ID
   type: url-test
   proxies:
-  - ID_VLESS_443_1211
+  - ID_SOCKS5_62000_1211
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

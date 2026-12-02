@@ -5,13 +5,45 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: MX_SOCKS5_62000_247
+- name: MX_SOCKS5_62000_315
+  password: lcFa8dTH
+  port: 62000
+  server: 94.194.165.96
+  skip-cert-verify: true
+  type: socks5
+  username: QyVdo5ks
+  country: MX
+- name: MX_SOCKS5_42000_294
+  password: KsPAxZGn
+  port: 42000
+  server: 94.194.166.52
+  skip-cert-verify: true
+  type: socks5
+  username: userLRgK
+  country: MX
+- name: MX_SOCKS5_62000_341
   password: VvUAFi2E
   port: 62000
-  server: 72.57.228.30
+  server: 72.57.228.87
   skip-cert-verify: true
   type: socks5
   username: UBXich0K
+  country: MX
+- name: MX_SOCKS5_62000_316
+  password: lcFa8dTH
+  port: 62000
+  server: 94.194.165.32
+  skip-cert-verify: true
+  type: socks5
+  username: QyVdo5ks
+  country: MX
+- name: MX_SOCKS5_62000_394
+  password: 2j7CCZQb
+  port: 62000
+  server: 94.194.164.203
+  skip-cert-verify: true
+  type: socks5
+  username: rVkkraqT
   country: MX
 proxy-groups:
 - name: 🚀 节点选择
@@ -26,7 +58,11 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - MX_SOCKS5_62000_247
+  - MX_SOCKS5_62000_315
+  - MX_SOCKS5_42000_294
+  - MX_SOCKS5_62000_341
+  - MX_SOCKS5_62000_316
+  - MX_SOCKS5_62000_394
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -39,7 +75,11 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - MX_SOCKS5_62000_247
+  - MX_SOCKS5_42000_294
+  - MX_SOCKS5_62000_315
+  - MX_SOCKS5_62000_316
+  - MX_SOCKS5_62000_341
+  - MX_SOCKS5_62000_394
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -51,7 +91,11 @@ proxy-groups:
 - name: 🌍 MX
   type: url-test
   proxies:
-  - MX_SOCKS5_62000_247
+  - MX_SOCKS5_62000_315
+  - MX_SOCKS5_42000_294
+  - MX_SOCKS5_62000_341
+  - MX_SOCKS5_62000_316
+  - MX_SOCKS5_62000_394
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

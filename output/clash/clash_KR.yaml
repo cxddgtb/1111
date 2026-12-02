@@ -5,39 +5,19 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- type: vmess
-  name: KR_VMESS_80_470
-  server: 132.145.80.230
-  port: 80
-  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
-  cipher: auto
+- name: KR_VMESS_443_401
+  type: vmess
+  server: 140.238.2.250
+  port: 443
+  uuid: 41a7089a-040b-4538-8b8d-010902405bde
   alterId: 0
-  udp: true
-  tls: false
-  servername: 132.145.80.230
-  sni: 132.145.80.230
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
-    headers:
-      Host: 132.145.80.230
-  country: KR
-- name: KR_VLESS_25555_1530
-  type: vless
-  server: 152.69.226.63
-  port: 25555
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  network: ws
+  cipher: auto
+  network: tcp
   tls: false
   servername: ''
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: ''
+  ws-opts: null
   country: KR
-- name: KR_VMESS_8888_348
+- name: KR_VMESS_8888_449
   type: vmess
   network: tcp
   server: 146.56.112.110
@@ -47,14 +27,24 @@ proxies:
   alterId: 0
   cipher: auto
   country: KR
+- name: KR_VLESS_25555_724
+  network: ws
+  port: 25555
+  server: 152.69.226.63
+  tls: false
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  ws-opts:
+    path: /
+  country: KR
 - cipher: aes-256-gcm
-  name: KR_SS_8388_341
+  name: KR_SS_8388_1485
   password: qpowi_vip_tunnel_2026_secure
   port: 8388
   server: 211.233.33.228
   type: ss
   country: KR
-- name: KR_SOCKS5_1080_594
+- name: KR_SOCKS5_1080_1075
   port: 1080
   server: 59.11.209.162
   skip-cert-verify: true
@@ -73,11 +63,11 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - KR_VMESS_80_470
-  - KR_VLESS_25555_1530
-  - KR_VMESS_8888_348
-  - KR_SS_8388_341
-  - KR_SOCKS5_1080_594
+  - KR_VMESS_443_401
+  - KR_VMESS_8888_449
+  - KR_VLESS_25555_724
+  - KR_SS_8388_1485
+  - KR_SOCKS5_1080_1075
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -90,11 +80,11 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - KR_SS_8388_341
-  - KR_VMESS_8888_348
-  - KR_VMESS_80_470
-  - KR_SOCKS5_1080_594
-  - KR_VLESS_25555_1530
+  - KR_VMESS_443_401
+  - KR_VMESS_8888_449
+  - KR_VLESS_25555_724
+  - KR_SOCKS5_1080_1075
+  - KR_SS_8388_1485
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -106,11 +96,11 @@ proxy-groups:
 - name: 🌍 KR
   type: url-test
   proxies:
-  - KR_VMESS_80_470
-  - KR_VLESS_25555_1530
-  - KR_VMESS_8888_348
-  - KR_SS_8388_341
-  - KR_SOCKS5_1080_594
+  - KR_VMESS_443_401
+  - KR_VMESS_8888_449
+  - KR_VLESS_25555_724
+  - KR_SS_8388_1485
+  - KR_SOCKS5_1080_1075
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

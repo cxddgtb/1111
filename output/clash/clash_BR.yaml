@@ -5,20 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: BR_VLESS_80_535
-  type: vless
-  network: ws
-  server: platform109.golnamakcert.top
-  port: 80
-  uuid: e13cf851-b4fd-413b-8d49-146e6eb8e5d4
-  tls: false
-  udp: true
-  ws-opts:
-    headers:
-      Host: platform109.halalkhor.info
-    path: /platform109
-  country: BR
-- name: BR_VMESS_1270_566
+- name: BR_VMESS_1270_378
   type: vmess
   network: tcp
   server: 103.88.232.55
@@ -29,7 +16,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: BR
-- name: BR_VMESS_1270_493
+- name: BR_VMESS_1270_1498
   type: vmess
   network: tcp
   server: 103.14.27.207
@@ -53,9 +40,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - BR_VLESS_80_535
-  - BR_VMESS_1270_566
-  - BR_VMESS_1270_493
+  - BR_VMESS_1270_378
+  - BR_VMESS_1270_1498
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -68,9 +54,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - BR_VMESS_1270_493
-  - BR_VLESS_80_535
-  - BR_VMESS_1270_566
+  - BR_VMESS_1270_378
+  - BR_VMESS_1270_1498
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -82,9 +67,8 @@ proxy-groups:
 - name: 🌍 BR
   type: url-test
   proxies:
-  - BR_VLESS_80_535
-  - BR_VMESS_1270_566
-  - BR_VMESS_1270_493
+  - BR_VMESS_1270_378
+  - BR_VMESS_1270_1498
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

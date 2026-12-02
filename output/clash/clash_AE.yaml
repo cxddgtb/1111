@@ -5,51 +5,20 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- type: vless
-  name: AE_VLESS_8443_455
-  server: 217.60.57.76
-  port: 8443
-  uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: glyphs.larchstatic.com
-  sni: glyphs.larchstatic.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 17-fqcIIoH1zjdxdokN-V7uOGx4aHzggiApZKyLXqQM
-    short-id: c41e35299956dfb4
-  country: AE
-- name: AE_VLESS_14430_666
+- name: AE_VLESS_14430_516
   type: vless
+  network: ws
   server: 95.174.68.188
   port: 14430
   uuid: 965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0
-  network: ws
-  tls: false
   servername: 95.174.68.188
-  client-fingerprint: chrome
+  tls: false
   ws-opts:
-    path: /vless
     headers:
       Host: 95.174.68.188
+    path: /vless
   country: AE
-- name: AE_VLESS_22573_747
-  type: vless
-  server: 84.235.244.108
-  port: 22573
-  uuid: 39947382-3212-41c9-bc3a-589574ac8b23
-  network: ws
-  tls: false
-  servername: uae.unixzone.us
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: uae.unixzone.us
-  country: AE
-- name: AE_HYSTERIA2_13337_450
+- name: AE_HYSTERIA2_13337_289
   password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
   port: 13337
   server: 128.254.186.163
@@ -57,7 +26,7 @@ proxies:
   tls: false
   type: hysteria2
   country: AE
-- name: AE_HYSTERIA2_13337_449
+- name: AE_HYSTERIA2_13337_279
   password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
   port: 13337
   server: 128.254.186.213
@@ -65,7 +34,7 @@ proxies:
   tls: false
   type: hysteria2
   country: AE
-- name: AE_HYSTERIA2_13337_465
+- name: AE_HYSTERIA2_13337_280
   password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
   port: 13337
   server: 128.254.186.222
@@ -73,7 +42,7 @@ proxies:
   tls: false
   type: hysteria2
   country: AE
-- name: AE_HYSTERIA2_13337_460
+- name: AE_HYSTERIA2_13337_284
   password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
   port: 13337
   server: 128.254.186.38
@@ -81,15 +50,7 @@ proxies:
   tls: false
   type: hysteria2
   country: AE
-- name: AE_HYSTERIA2_13337_462
-  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-  port: 13337
-  server: 128.254.186.57
-  sni: mother-earth.fyi
-  tls: false
-  type: hysteria2
-  country: AE
-- name: AE_HYSTERIA2_13337_448
+- name: AE_HYSTERIA2_13337_271
   password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
   port: 13337
   server: 128.254.186.82
@@ -98,7 +59,15 @@ proxies:
   tls: false
   type: hysteria2
   country: AE
-- name: AE_HYSTERIA2_13337_486
+- name: AE_HYSTERIA2_13337_283
+  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+  port: 13337
+  server: 128.254.186.57
+  sni: mother-earth.fyi
+  tls: false
+  type: hysteria2
+  country: AE
+- name: AE_HYSTERIA2_13337_321
   password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
   port: 13337
   server: uk-tube-01.stre4m.net
@@ -108,14 +77,14 @@ proxies:
   type: hysteria2
   country: AE
 - cipher: aes-256-gcm
-  name: AE_SS_19999_265
+  name: AE_SS_19999_194
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.241.19.36
   type: ss
   country: AE
 - cipher: aes-256-gcm
-  name: AE_SS_19999_270
+  name: AE_SS_19999_180
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.241.19.29
@@ -134,18 +103,16 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - AE_VLESS_8443_455
-  - AE_VLESS_14430_666
-  - AE_VLESS_22573_747
-  - AE_HYSTERIA2_13337_450
-  - AE_HYSTERIA2_13337_449
-  - AE_HYSTERIA2_13337_465
-  - AE_HYSTERIA2_13337_460
-  - AE_HYSTERIA2_13337_462
-  - AE_HYSTERIA2_13337_448
-  - AE_HYSTERIA2_13337_486
-  - AE_SS_19999_265
-  - AE_SS_19999_270
+  - AE_VLESS_14430_516
+  - AE_HYSTERIA2_13337_289
+  - AE_HYSTERIA2_13337_279
+  - AE_HYSTERIA2_13337_280
+  - AE_HYSTERIA2_13337_284
+  - AE_HYSTERIA2_13337_271
+  - AE_HYSTERIA2_13337_283
+  - AE_HYSTERIA2_13337_321
+  - AE_SS_19999_194
+  - AE_SS_19999_180
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -158,18 +125,16 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - AE_SS_19999_265
-  - AE_SS_19999_270
-  - AE_HYSTERIA2_13337_448
-  - AE_HYSTERIA2_13337_449
-  - AE_HYSTERIA2_13337_450
-  - AE_VLESS_8443_455
-  - AE_HYSTERIA2_13337_460
-  - AE_HYSTERIA2_13337_462
-  - AE_HYSTERIA2_13337_465
-  - AE_HYSTERIA2_13337_486
-  - AE_VLESS_14430_666
-  - AE_VLESS_22573_747
+  - AE_SS_19999_180
+  - AE_SS_19999_194
+  - AE_HYSTERIA2_13337_271
+  - AE_HYSTERIA2_13337_279
+  - AE_HYSTERIA2_13337_280
+  - AE_HYSTERIA2_13337_283
+  - AE_HYSTERIA2_13337_284
+  - AE_HYSTERIA2_13337_289
+  - AE_HYSTERIA2_13337_321
+  - AE_VLESS_14430_516
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -181,18 +146,16 @@ proxy-groups:
 - name: 🌍 AE
   type: url-test
   proxies:
-  - AE_VLESS_8443_455
-  - AE_VLESS_14430_666
-  - AE_VLESS_22573_747
-  - AE_HYSTERIA2_13337_450
-  - AE_HYSTERIA2_13337_449
-  - AE_HYSTERIA2_13337_465
-  - AE_HYSTERIA2_13337_460
-  - AE_HYSTERIA2_13337_462
-  - AE_HYSTERIA2_13337_448
-  - AE_HYSTERIA2_13337_486
-  - AE_SS_19999_265
-  - AE_SS_19999_270
+  - AE_VLESS_14430_516
+  - AE_HYSTERIA2_13337_289
+  - AE_HYSTERIA2_13337_279
+  - AE_HYSTERIA2_13337_280
+  - AE_HYSTERIA2_13337_284
+  - AE_HYSTERIA2_13337_271
+  - AE_HYSTERIA2_13337_283
+  - AE_HYSTERIA2_13337_321
+  - AE_SS_19999_194
+  - AE_SS_19999_180
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
