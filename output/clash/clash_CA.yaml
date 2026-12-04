@@ -5,27 +5,42 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- type: ss
-  name: CA_SS_443_162
-  server: 149.22.95.183
-  port: 443
-  password: shadowsocks
-  cipher: aes-128-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
+- cipher: aes-256-gcm
+  name: CA_SS_8882_31
+  password: kDWvXYZoTBcGkC4
+  port: 8882
+  server: 51.222.136.236
+  type: ss
   country: CA
-- type: ss
-  name: CA_SS_443_58
-  server: 134.195.198.163
-  port: 443
-  password: PmCqK98WqhSC
-  cipher: chacha20-ietf-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
+- cipher: aes-256-gcm
+  name: CA_SS_8118_103
+  password: cdBIDV42DCwnfIN
+  port: 8118
+  server: 51.79.85.185
+  type: ss
   country: CA
-- name: CA_VMESS_18000_80
+- cipher: aes-256-gcm
+  name: CA_SS_445_361
+  password: zDNVedRFPQexG9v
+  port: 445
+  server: 51.222.12.127
+  type: ss
+  country: CA
+- cipher: aes-256-gcm
+  name: CA_SS_5000_1178
+  password: Y6R9pAtvxxzmGC
+  port: 5000
+  server: 51.222.200.165
+  type: ss
+  country: CA
+- cipher: aes-256-gcm
+  name: CA_SS_5003_1390
+  password: g5MeD6Ft3CWlJId
+  port: 5003
+  server: 51.222.155.32
+  type: ss
+  country: CA
+- name: CA_VMESS_18000_47
   type: vmess
   network: tcp
   server: 23.162.200.198
@@ -35,7 +50,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: CA
-- name: CA_VMESS_18000_73
+- name: CA_VMESS_18000_47_2
   type: vmess
   network: tcp
   server: 134.195.196.211
@@ -45,40 +60,15 @@ proxies:
   alterId: 0
   cipher: auto
   country: CA
-- cipher: aes-256-gcm
-  name: CA_SS_8882_42
-  password: kDWvXYZoTBcGkC4
-  port: 8882
-  server: 51.222.136.236
-  type: ss
-  country: CA
-- cipher: aes-256-gcm
-  name: CA_SS_445_610
-  password: zDNVedRFPQexG9v
-  port: 445
-  server: 51.222.141.125
-  type: ss
-  country: CA
-- cipher: aes-256-gcm
-  name: CA_SS_445_485
-  password: zDNVedRFPQexG9v
-  port: 445
-  server: 51.222.12.127
-  type: ss
-  country: CA
-- name: CA_HTTP_443_109
+- type: ss
+  name: CA_SS_443_50
+  server: 134.195.198.163
   port: 443
-  server: 206.223.183.13
-  skip-cert-verify: true
-  tls: true
-  type: http
-  country: CA
-- cipher: aes-256-gcm
-  name: CA_SS_5601_2316
-  password: Y6R9pAtvxxzmGC
-  port: 5601
-  server: 51.222.155.113
-  type: ss
+  password: PmCqK98WqhSC
+  cipher: chacha20-ietf-poly1305
+  udp: true
+  tls: false
+  skip-cert-verify: false
   country: CA
 proxy-groups:
 - name: 🚀 节点选择
@@ -93,15 +83,14 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - CA_SS_443_162
-  - CA_SS_443_58
-  - CA_VMESS_18000_80
-  - CA_VMESS_18000_73
-  - CA_SS_8882_42
-  - CA_SS_445_610
-  - CA_SS_445_485
-  - CA_HTTP_443_109
-  - CA_SS_5601_2316
+  - CA_SS_8882_31
+  - CA_SS_8118_103
+  - CA_SS_445_361
+  - CA_SS_5000_1178
+  - CA_SS_5003_1390
+  - CA_VMESS_18000_47
+  - CA_VMESS_18000_47_2
+  - CA_SS_443_50
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -114,15 +103,14 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - CA_SS_8882_42
-  - CA_SS_443_58
-  - CA_VMESS_18000_73
-  - CA_VMESS_18000_80
-  - CA_HTTP_443_109
-  - CA_SS_443_162
-  - CA_SS_445_485
-  - CA_SS_445_610
-  - CA_SS_5601_2316
+  - CA_SS_8882_31
+  - CA_VMESS_18000_47
+  - CA_VMESS_18000_47_2
+  - CA_SS_443_50
+  - CA_SS_8118_103
+  - CA_SS_445_361
+  - CA_SS_5000_1178
+  - CA_SS_5003_1390
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -134,15 +122,14 @@ proxy-groups:
 - name: 🌍 CA
   type: url-test
   proxies:
-  - CA_SS_443_162
-  - CA_SS_443_58
-  - CA_VMESS_18000_80
-  - CA_VMESS_18000_73
-  - CA_SS_8882_42
-  - CA_SS_445_610
-  - CA_SS_445_485
-  - CA_HTTP_443_109
-  - CA_SS_5601_2316
+  - CA_SS_8882_31
+  - CA_SS_8118_103
+  - CA_SS_445_361
+  - CA_SS_5000_1178
+  - CA_SS_5003_1390
+  - CA_VMESS_18000_47
+  - CA_VMESS_18000_47_2
+  - CA_SS_443_50
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

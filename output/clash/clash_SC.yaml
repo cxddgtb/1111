@@ -5,29 +5,60 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- type: ss
-  name: SC_SS_443_145
-  server: 45.207.207.25
-  port: 443
-  password: gj1+XKulKV0nmw6IThckOkkJh5DSM7+C
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: SC
-- name: SC_VLESS_443_758
-  server: 196.242.3.9
+- name: SC_VLESS_443_406
+  server: 196.196.148.227
   port: 443
   type: vless
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
   tls: true
+  reality-opts:
+    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
+    short-id: 5d790b096b251cd7
+  servername: 6d0d3ct.se5.h1clayd.shop
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
+  country: SC
+- name: SC_VLESS_443_1874
+  type: vless
+  server: 196.242.3.9
+  port: 443
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  udp: true
+  tls: true
+  client-fingerprint: chrome
+  servername: c12d96t.es7.h1clayd.click
   reality-opts:
     public-key: 9XQoqN7-WFqEQyy7qCfnduEISTbInIc3O-JOCB7PM2w
     short-id: 81aa48dc17a132ee
-  servername: c12d96t.es7.h1clayd.click
-  client-fingerprint: chrome
+  country: SC
+- name: SC_VLESS_8443_329
+  type: vless
   network: tcp
+  server: 196.240.125.18
+  port: 8443
+  uuid: f961f022-999a-4ab0-b875-d19c03ad2c1c
+  servername: api-v1-6b0eb825.vmagnum.win
+  skip-cert-verify: false
+  tls: true
   udp: true
+  tfo: false
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  country: SC
+- name: SC_VLESS_8443_350
+  type: vless
+  network: tcp
+  server: 196.240.125.226
+  port: 8443
+  uuid: f961f022-999a-4ab0-b875-d19c03ad2c1c
+  servername: api-v1-6b0f0c5e.vmagnum.win
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
   country: SC
 proxy-groups:
 - name: 🚀 节点选择
@@ -42,8 +73,10 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SC_SS_443_145
-  - SC_VLESS_443_758
+  - SC_VLESS_443_406
+  - SC_VLESS_443_1874
+  - SC_VLESS_8443_329
+  - SC_VLESS_8443_350
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -56,8 +89,10 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SC_SS_443_145
-  - SC_VLESS_443_758
+  - SC_VLESS_8443_329
+  - SC_VLESS_8443_350
+  - SC_VLESS_443_406
+  - SC_VLESS_443_1874
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -69,8 +104,10 @@ proxy-groups:
 - name: 🌍 SC
   type: url-test
   proxies:
-  - SC_SS_443_145
-  - SC_VLESS_443_758
+  - SC_VLESS_443_406
+  - SC_VLESS_443_1874
+  - SC_VLESS_8443_329
+  - SC_VLESS_8443_350
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

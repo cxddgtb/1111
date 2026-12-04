@@ -5,7 +5,34 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: FI_VLESS_8009_1002
+- name: FI_VLESS_14430_344
+  network: ws
+  port: 14430
+  server: 45.144.234.157
+  tls: false
+  type: vless
+  uuid: 59b0d30e-9b29-4fda-a35c-b2901ec32db7
+  ws-opts:
+    headers:
+      Host: 45.144.234.157
+    path: /vless
+  country: FI
+- name: FI_VLESS_7823_1452
+  server: 92.242.165.207
+  port: 7823
+  type: vless
+  uuid: 6d9e8d45-d33f-49c4-9205-c89ee4144cd8
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: MAQju7q8wIeEznBQoDXP9l4SpuAkEs8CGDKaNNpKlHI
+    short-id: '4326'
+  servername: max.ru
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  country: FI
+- name: FI_VLESS_8009_441
   type: vless
   network: tcp
   server: 46.62.152.237
@@ -32,7 +59,9 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - FI_VLESS_8009_1002
+  - FI_VLESS_14430_344
+  - FI_VLESS_7823_1452
+  - FI_VLESS_8009_441
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -45,7 +74,9 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - FI_VLESS_8009_1002
+  - FI_VLESS_14430_344
+  - FI_VLESS_8009_441
+  - FI_VLESS_7823_1452
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -57,7 +88,9 @@ proxy-groups:
 - name: 🌍 FI
   type: url-test
   proxies:
-  - FI_VLESS_8009_1002
+  - FI_VLESS_14430_344
+  - FI_VLESS_7823_1452
+  - FI_VLESS_8009_441
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

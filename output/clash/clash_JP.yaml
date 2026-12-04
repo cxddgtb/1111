@@ -5,99 +5,19 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: JP_VMESS_80_2669
-  type: vmess
-  server: 168.138.43.75
-  port: 80
-  uuid: 11c3627f-31e8-4695-dfbd-34076e2f1f5d
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  servername: 168.138.43.75
-  ws-opts:
-    path: /cctv13.m3u8
-    headers:
-      Host: 168.138.43.75
-  country: JP
-- type: ss
-  name: JP_SS_443_307
-  server: 149.22.87.241
-  port: 443
-  password: shadowsocks
-  cipher: aes-128-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: JP
-- type: ss
-  name: JP_SS_443_307_2
-  server: 149.22.87.240
-  port: 443
-  password: shadowsocks
-  cipher: aes-128-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: JP
-- type: ss
-  name: JP_SS_443_329
-  server: 149.22.87.204
-  port: 443
-  password: shadowsocks
-  cipher: aes-128-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: JP
-- name: JP_VLESS_443_1024
-  type: vless
-  network: ws
-  server: 45.153.245.181
-  port: 443
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  tls: true
-  udp: true
-  tfo: false
-  client-fingerprint: unsafe
-  ws-opts:
-    headers:
-      Host: jp3.yohototo.top
-    path: /tyxyws
-  country: JP
-- name: JP_VLESS_443_2467
-  type: vless
-  network: ws
-  server: 152.69.200.216
-  port: 443
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  tls: true
-  udp: true
-  tfo: false
-  client-fingerprint: unsafe
-  ws-opts:
-    headers:
-      Host: jp3.yohototo.top
-    path: /tyxyws
-  country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_324
+  name: JP_SS_5555_321
   password: '123456'
   port: 5555
   server: 47.245.40.193
   type: ss
   country: JP
-- name: JP_SOCKS5_42000_901
-  password: J5rM2xL9
-  port: 42000
-  server: 103.248.150.238
-  skip-cert-verify: true
-  type: socks5
-  username: tB4vN7qP
+- cipher: aes-256-gcm
+  name: JP_SS_80_703
+  password: 3eOFeNssde7PYYMv
+  port: 80
+  server: 84.247.155.196
+  type: ss
   country: JP
 proxy-groups:
 - name: 🚀 节点选择
@@ -112,14 +32,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - JP_VMESS_80_2669
-  - JP_SS_443_307
-  - JP_SS_443_307_2
-  - JP_SS_443_329
-  - JP_VLESS_443_1024
-  - JP_VLESS_443_2467
-  - JP_SS_5555_324
-  - JP_SOCKS5_42000_901
+  - JP_SS_5555_321
+  - JP_SS_80_703
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -132,14 +46,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - JP_SS_443_307
-  - JP_SS_443_307_2
-  - JP_SS_5555_324
-  - JP_SS_443_329
-  - JP_SOCKS5_42000_901
-  - JP_VLESS_443_1024
-  - JP_VLESS_443_2467
-  - JP_VMESS_80_2669
+  - JP_SS_5555_321
+  - JP_SS_80_703
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -151,14 +59,8 @@ proxy-groups:
 - name: 🌍 JP
   type: url-test
   proxies:
-  - JP_VMESS_80_2669
-  - JP_SS_443_307
-  - JP_SS_443_307_2
-  - JP_SS_443_329
-  - JP_VLESS_443_1024
-  - JP_VLESS_443_2467
-  - JP_SS_5555_324
-  - JP_SOCKS5_42000_901
+  - JP_SS_5555_321
+  - JP_SS_80_703
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

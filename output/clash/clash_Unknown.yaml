@@ -5,81 +5,36 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: Unknown_VMESS_443_2868
-  type: vmess
-  server: www.shopify.com
+- client-fingerprint: unsafe
+  encryption: none
+  name: Unknown_VLESS_443_2263
+  network: ws
   port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  servername: guanwang.awsno.com
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-  country: Unknown
-- name: Unknown_VMESS_443_2916
-  type: vmess
-  server: 172.64.145.93
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  servername: guanwang.awsno.com
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-  country: Unknown
-- name: Unknown_VLESS_443_1916
-  type: vless
-  network: ws
-  server: 188.114.97.1
-  port: 443
-  uuid: 7f3a9c21-4b8e-4d01-a502-1a2b3c4d0311
-  servername: orc.a56.me
-  tls: true
-  client-fingerprint: chrome
-  ws-opts:
-    headers:
-      Host: orc.a56.me
-    path: /cdnws
-  country: Unknown
-- name: Unknown_VLESS_443_1973
-  type: vless
-  network: ws
   server: 104.18.153.10
-  port: 443
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
   servername: jp3.yohototo.top
   tls: true
-  client-fingerprint: unsafe
-  encryption: none
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
   ws-opts:
     headers:
       Host: jp3.yohototo.top
     path: /tyxyws
   country: Unknown
-- name: Unknown_VMESS_443_680
-  type: vmess
+- client-fingerprint: chrome
+  name: Unknown_VLESS_443_2106
   network: ws
-  server: 104.18.42.163
   port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  skip-cert-verify: true
+  server: 188.114.97.1
+  servername: orc.a56.me
   tls: true
-  alterId: 0
-  cipher: auto
+  type: vless
+  uuid: 7f3a9c21-4b8e-4d01-a502-1a2b3c4d0311
   ws-opts:
     headers:
-      Host: guanwang.awsno.com
-    path: /hls/cctv5phd.m3u8
+      Host: orc.a56.me
+    path: /cdnws
   country: Unknown
-- name: Unknown_HTTP_443_34
+- name: Unknown_HTTP_443_19
   port: 443
   server: 172.64.69.89
   skip-cert-verify: true
@@ -87,173 +42,221 @@ proxies:
   type: http
   udp: true
   country: Unknown
-- name: Unknown_HTTP_443_44
-  password: 'null'
+- name: Unknown_VLESS_443_231
+  server: cdn-411946.poiskfilma.org
   port: 443
-  server: 172.64.68.89
+  type: vless
+  uuid: ab92c3c2-8ffa-4818-a54b-d901b00e348b
+  tls: true
+  servername: cdn-411946.poiskfilma.org
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /assets-sync-7f9dbe2a/
+    host: cdn-411946.poiskfilma.org
+    mode: packet-up
+    sc-max-each-post-bytes: 16384
+    sc-min-posts-interval-ms: 10
+  udp: true
+  country: Unknown
+- name: Unknown_VLESS_443_327
+  server: cdn-411225.poiskfilma.org
+  port: 443
+  type: vless
+  uuid: ab92c3c2-8ffa-4818-a54b-d901b00e348b
+  tls: true
+  servername: cdn-411225.poiskfilma.org
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /assets-sync-7f9dbe2a/
+    host: cdn-411225.poiskfilma.org
+    mode: packet-up
+    sc-max-each-post-bytes: 16384
+    sc-min-posts-interval-ms: 10
+  udp: true
+  country: Unknown
+- name: Unknown_VLESS_8080_907
+  server: 8.6.112.86
+  port: 8080
+  type: vless
+  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
+  tls: false
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: free.nadun.store
+  udp: true
+  country: Unknown
+- name: Unknown_VMESS_443_433
+  type: vmess
+  server: 172.67.190.164
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: guanwang.awsno.com
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+  country: Unknown
+- name: Unknown_VMESS_443_883
+  type: vmess
+  server: 104.18.42.163
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: guanwang.awsno.com
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+  country: Unknown
+- name: Unknown_VMESS_443_903
+  type: vmess
+  server: 172.64.145.93
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: guanwang.awsno.com
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+  country: Unknown
+- name: Unknown_VMESS_443_961
+  type: vmess
+  server: www.shopify.com
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: guanwang.awsno.com
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+  country: Unknown
+- name: Unknown_VMESS_443_906
+  type: vmess
+  server: 188.114.99.137
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: guanwang.awsno.com
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+  country: Unknown
+- name: Unknown_VLESS_443_2635
+  type: vless
+  network: xhttp
+  server: d.666866666.xyz
+  port: 443
+  uuid: 33275620-4a54-4c21-b7e2-4297f07ee92d
+  servername: d.666866666.xyz
+  tls: true
+  udp: true
+  client-fingerprint: chrome
+  xhttp-opts:
+    host: d.666866666.xyz
+    mode: auto
+    path: /nD2OP0o6gTVDnxlb
+  country: Unknown
+- name: Unknown_VLESS_443_2758
+  type: vless
+  network: xhttp
+  server: 172.67.221.9
+  port: 443
+  uuid: 33275620-4a54-4c21-b7e2-4297f07ee92d
+  servername: ddddddd.666866666.xyz
+  tls: true
+  udp: true
+  client-fingerprint: firefox
+  xhttp-opts:
+    host: ddddddd.666866666.xyz
+    path: /nD2OP0o6gTVDnxlb
+  country: Unknown
+- name: Unknown_VLESS_443_2774
+  type: vless
+  network: xhttp
+  server: 104.21.24.238
+  port: 443
+  uuid: 33275620-4a54-4c21-b7e2-4297f07ee92d
+  servername: d.666866666.xyz
+  tls: true
+  udp: true
+  client-fingerprint: firefox
+  xhttp-opts:
+    host: d.666866666.xyz
+    path: /nD2OP0o6gTVDnxlb
+  country: Unknown
+- name: Unknown_VLESS_8443_184
+  type: vless
+  network: xhttp
+  server: 172.64.155.209
+  port: 8443
+  uuid: 55b3fd10-3658-40a2-8951-ec90932d1d30
+  servername: sinavm2.soft10.ir
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  country: Unknown
+- name: Unknown_VLESS_8443_1573
+  type: vless
+  network: xhttp
+  server: 104.18.32.47
+  port: 8443
+  uuid: 55b3fd10-3658-40a2-8951-ec90932d1d30
+  servername: sinavm2.soft10.ir
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  country: Unknown
+- name: Unknown_VMESS_8443_2188
+  type: vmess
+  network: ws
+  server: 104.17.77.77
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
   skip-cert-verify: true
   tls: true
-  type: http
-  username: 'null'
-  country: Unknown
-- ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
-  mtu: 1280
-  name: Unknown_WIREGUARD_8742_113
-  password: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
-  port: 8742
-  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 0
-  - 0
-  - 0
-  server: 8.6.112.207
-  skip-cert-verify: false
-  tls: false
-  type: wireguard
-  country: Unknown
-- ip: 172.16.0.2/32
-  keepalive: '5'
-  mtu: 1280
-  name: Unknown_WIREGUARD_4500_75
-  persistent-keepalive: '5'
-  port: 4500
-  private-key: 2DpN1E4RZmiBm7x2vlr6vFcIkjixfcTYZtGMlKYPZEM=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 125
-  - 168
-  - 120
-  server: 162.159.192.7
-  type: wireguard
-  udp: true
-  wnoise: quic
-  wnoisecount: '5'
-  wnoisedelay: '5'
-  wpayloadsize: 40-90
-  country: Unknown
-- ip: 172.16.0.2/32
-  keepalive: '5'
-  mtu: 1280
-  name: Unknown_WIREGUARD_4500_160
-  persistent-keepalive: '5'
-  port: 4500
-  private-key: QB+xyMCK7DvH59ditStC1knU3bhSVJfbzpgvbSj/plI=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 111
-  - 85
-  - 82
-  server: 162.159.192.5
-  type: wireguard
-  udp: true
-  wnoise: quic
-  wnoisecount: '5'
-  wnoisedelay: '5'
-  wpayloadsize: 40-90
-  country: Unknown
-- alpn:
-  - http/1.1
-  client-fingerprint: android
-  name: Unknown_VLESS_443_1161
-  network: xhttp
-  port: 443
-  server: cccccccc.88-02.kdns.fr
-  servername: cccccccc.88-02.kdns.fr
-  tls: true
-  type: vless
-  udp: true
-  uuid: 33275620-4a54-4c21-b7e2-4297f07ee92d
-  xhttp-opts:
-    host: cccccccc.88-02.kdns.fr
-    mode: auto
-    path: /1GW9HhXbMLBqRcqr4PeJdwP0bZt
-  country: Unknown
-- alpn:
-  - http/1.1
-  client-fingerprint: android
-  name: Unknown_VLESS_443_895
-  network: xhttp
-  port: 443
-  server: ooooo.000-3.kdns.fr
-  servername: ooooo.000-3.kdns.fr
-  tls: true
-  type: vless
-  udp: true
-  uuid: 33275620-4a54-4c21-b7e2-4297f07ee92d
-  xhttp-opts:
-    host: ooooo.000-3.kdns.fr
-    mode: auto
-    path: /1GW9HhXbMLBqRcqr4PeJdwP0bZt
-  country: Unknown
-- alpn:
-  - http/1.1
-  client-fingerprint: android
-  name: Unknown_VLESS_443_1167
-  network: xhttp
-  port: 443
-  server: cc.88-02.kdns.fr
-  servername: cc.88-02.kdns.fr
-  tls: true
-  type: vless
-  udp: true
-  uuid: 33275620-4a54-4c21-b7e2-4297f07ee92d
-  xhttp-opts:
-    host: cc.88-02.kdns.fr
-    mode: auto
-    path: /1GW9HhXbMLBqRcqr4PeJdwP0bZt
-  country: Unknown
-- name: Unknown_VLESS_443_659
-  server: ddddddd.5t-5g.kdns.fr
-  port: 443
-  type: vless
-  uuid: 9174f62f-cf1a-44b1-a37d-5459ef05880d
-  tls: true
-  alpn:
-  - http/1.1
-  servername: ddddddd.5t-5g.kdns.fr
-  client-fingerprint: android
-  network: xhttp
-  xhttp-opts:
-    path: /LajgtoSYLrSRcs0
-    host: ddddddd.5t-5g.kdns.fr
-    mode: auto
-  udp: true
-  country: Unknown
-- name: Unknown_VLESS_443_758
-  server: ddd.5t-5g.kdns.fr
-  port: 443
-  type: vless
-  uuid: 9174f62f-cf1a-44b1-a37d-5459ef05880d
-  tls: true
-  alpn:
-  - http/1.1
-  servername: ddd.5t-5g.kdns.fr
-  client-fingerprint: android
-  network: xhttp
-  xhttp-opts:
-    path: /LajgtoSYLrSRcs0
-    host: ddd.5t-5g.kdns.fr
-    mode: auto
-  udp: true
-  country: Unknown
-- name: Unknown_VLESS_443_1563
-  server: dddddd.5t-5g.kdns.fr
-  port: 443
-  type: vless
-  uuid: 9174f62f-cf1a-44b1-a37d-5459ef05880d
-  tls: true
-  alpn:
-  - http/1.1
-  servername: dddddd.5t-5g.kdns.fr
-  client-fingerprint: android
-  network: xhttp
-  xhttp-opts:
-    path: /LajgtoSYLrSRcs0
-    host: dddddd.5t-5g.kdns.fr
-    mode: auto
-  udp: true
+  alterId: 0
+  cipher: none
+  ws-opts:
+    headers:
+      Host: v2ray1.dozapp.xyz
+    path: /lMnsZUN4/
   country: Unknown
 proxy-groups:
 - name: 🚀 节点选择
@@ -268,22 +271,23 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - Unknown_VMESS_443_2868
-  - Unknown_VMESS_443_2916
-  - Unknown_VLESS_443_1916
-  - Unknown_VLESS_443_1973
-  - Unknown_VMESS_443_680
-  - Unknown_HTTP_443_34
-  - Unknown_HTTP_443_44
-  - Unknown_WIREGUARD_8742_113
-  - Unknown_WIREGUARD_4500_75
-  - Unknown_WIREGUARD_4500_160
-  - Unknown_VLESS_443_1161
-  - Unknown_VLESS_443_895
-  - Unknown_VLESS_443_1167
-  - Unknown_VLESS_443_659
-  - Unknown_VLESS_443_758
-  - Unknown_VLESS_443_1563
+  - Unknown_VLESS_443_2263
+  - Unknown_VLESS_443_2106
+  - Unknown_HTTP_443_19
+  - Unknown_VLESS_443_231
+  - Unknown_VLESS_443_327
+  - Unknown_VLESS_8080_907
+  - Unknown_VMESS_443_433
+  - Unknown_VMESS_443_883
+  - Unknown_VMESS_443_903
+  - Unknown_VMESS_443_961
+  - Unknown_VMESS_443_906
+  - Unknown_VLESS_443_2635
+  - Unknown_VLESS_443_2758
+  - Unknown_VLESS_443_2774
+  - Unknown_VLESS_8443_184
+  - Unknown_VLESS_8443_1573
+  - Unknown_VMESS_8443_2188
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -296,22 +300,23 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - Unknown_HTTP_443_34
-  - Unknown_HTTP_443_44
-  - Unknown_WIREGUARD_4500_75
-  - Unknown_WIREGUARD_8742_113
-  - Unknown_WIREGUARD_4500_160
-  - Unknown_VLESS_443_659
-  - Unknown_VMESS_443_680
-  - Unknown_VLESS_443_758
-  - Unknown_VLESS_443_895
-  - Unknown_VLESS_443_1161
-  - Unknown_VLESS_443_1167
-  - Unknown_VLESS_443_1563
-  - Unknown_VLESS_443_1916
-  - Unknown_VLESS_443_1973
-  - Unknown_VMESS_443_2868
-  - Unknown_VMESS_443_2916
+  - Unknown_HTTP_443_19
+  - Unknown_VLESS_8443_184
+  - Unknown_VLESS_443_231
+  - Unknown_VLESS_443_327
+  - Unknown_VMESS_443_433
+  - Unknown_VMESS_443_883
+  - Unknown_VMESS_443_903
+  - Unknown_VMESS_443_906
+  - Unknown_VLESS_8080_907
+  - Unknown_VMESS_443_961
+  - Unknown_VLESS_8443_1573
+  - Unknown_VLESS_443_2106
+  - Unknown_VMESS_8443_2188
+  - Unknown_VLESS_443_2263
+  - Unknown_VLESS_443_2635
+  - Unknown_VLESS_443_2758
+  - Unknown_VLESS_443_2774
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -323,22 +328,23 @@ proxy-groups:
 - name: 🌍 Unknown
   type: url-test
   proxies:
-  - Unknown_VMESS_443_2868
-  - Unknown_VMESS_443_2916
-  - Unknown_VLESS_443_1916
-  - Unknown_VLESS_443_1973
-  - Unknown_VMESS_443_680
-  - Unknown_HTTP_443_34
-  - Unknown_HTTP_443_44
-  - Unknown_WIREGUARD_8742_113
-  - Unknown_WIREGUARD_4500_75
-  - Unknown_WIREGUARD_4500_160
-  - Unknown_VLESS_443_1161
-  - Unknown_VLESS_443_895
-  - Unknown_VLESS_443_1167
-  - Unknown_VLESS_443_659
-  - Unknown_VLESS_443_758
-  - Unknown_VLESS_443_1563
+  - Unknown_VLESS_443_2263
+  - Unknown_VLESS_443_2106
+  - Unknown_HTTP_443_19
+  - Unknown_VLESS_443_231
+  - Unknown_VLESS_443_327
+  - Unknown_VLESS_8080_907
+  - Unknown_VMESS_443_433
+  - Unknown_VMESS_443_883
+  - Unknown_VMESS_443_903
+  - Unknown_VMESS_443_961
+  - Unknown_VMESS_443_906
+  - Unknown_VLESS_443_2635
+  - Unknown_VLESS_443_2758
+  - Unknown_VLESS_443_2774
+  - Unknown_VLESS_8443_184
+  - Unknown_VLESS_8443_1573
+  - Unknown_VMESS_8443_2188
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
