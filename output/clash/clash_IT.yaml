@@ -5,76 +5,89 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- cipher: aes-256-gcm
-  name: IT_SS_19999_224
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
+- type: ss
+  name: IT_SS_19999_202
   server: 202.50.253.72
-  type: ss
-  country: IT
-- cipher: aes-256-gcm
-  name: IT_SS_19999_218
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 202.50.253.36
-  type: ss
-  country: IT
-- cipher: aes-256-gcm
-  name: IT_SS_19999_201
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  tls: false
+  skip-cert-verify: false
+  country: IT
+- type: ss
+  name: IT_SS_19999_204
+  server: 202.50.253.54
   port: 19999
-  server: 202.50.253.81
-  type: ss
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  tls: false
+  skip-cert-verify: false
+  country: IT
+- type: ss
+  name: IT_SS_19999_205
+  server: 202.50.253.27
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  tls: false
+  skip-cert-verify: false
+  country: IT
+- type: ss
+  name: IT_SS_19999_200
+  server: 202.50.253.18
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  tls: false
+  skip-cert-verify: false
+  country: IT
+- type: ss
+  name: IT_SS_19999_228
+  server: 202.50.253.45
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  tls: false
+  skip-cert-verify: false
+  country: IT
+- type: ss
+  name: IT_SS_19999_210
+  server: 202.50.253.99
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  tls: false
+  skip-cert-verify: false
   country: IT
 - cipher: aes-256-gcm
   name: IT_SS_19999_203
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 202.50.253.63
+  server: 202.50.253.36
   type: ss
   udp: true
   country: IT
 - cipher: aes-256-gcm
-  name: IT_SS_19999_201_2
+  name: IT_SS_19999_200_2
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 202.50.253.99
+  server: 202.50.253.81
   type: ss
+  udp: true
   country: IT
 - cipher: aes-256-gcm
-  name: IT_SS_19999_200
+  name: IT_SS_19999_199
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.90
   type: ss
-  country: IT
-- cipher: aes-256-gcm
-  name: IT_SS_19999_216
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.45
-  type: ss
-  country: IT
-- cipher: aes-256-gcm
-  name: IT_SS_19999_202
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.54
-  type: ss
   udp: true
   country: IT
 - cipher: aes-256-gcm
-  name: IT_SS_19999_218_2
+  name: IT_SS_19999_213
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 202.50.253.27
-  type: ss
-  country: IT
-- cipher: aes-256-gcm
-  name: IT_SS_19999_223
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.18
+  server: 202.50.253.63
   type: ss
   udp: true
   country: IT
@@ -91,16 +104,16 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - IT_SS_19999_224
-  - IT_SS_19999_218
-  - IT_SS_19999_201
-  - IT_SS_19999_203
-  - IT_SS_19999_201_2
-  - IT_SS_19999_200
-  - IT_SS_19999_216
   - IT_SS_19999_202
-  - IT_SS_19999_218_2
-  - IT_SS_19999_223
+  - IT_SS_19999_204
+  - IT_SS_19999_205
+  - IT_SS_19999_200
+  - IT_SS_19999_228
+  - IT_SS_19999_210
+  - IT_SS_19999_203
+  - IT_SS_19999_200_2
+  - IT_SS_19999_199
+  - IT_SS_19999_213
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -113,16 +126,16 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
+  - IT_SS_19999_199
   - IT_SS_19999_200
-  - IT_SS_19999_201
-  - IT_SS_19999_201_2
+  - IT_SS_19999_200_2
   - IT_SS_19999_202
   - IT_SS_19999_203
-  - IT_SS_19999_216
-  - IT_SS_19999_218
-  - IT_SS_19999_218_2
-  - IT_SS_19999_223
-  - IT_SS_19999_224
+  - IT_SS_19999_204
+  - IT_SS_19999_205
+  - IT_SS_19999_210
+  - IT_SS_19999_213
+  - IT_SS_19999_228
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -134,16 +147,16 @@ proxy-groups:
 - name: 🌍 IT
   type: url-test
   proxies:
-  - IT_SS_19999_224
-  - IT_SS_19999_218
-  - IT_SS_19999_201
-  - IT_SS_19999_203
-  - IT_SS_19999_201_2
-  - IT_SS_19999_200
-  - IT_SS_19999_216
   - IT_SS_19999_202
-  - IT_SS_19999_218_2
-  - IT_SS_19999_223
+  - IT_SS_19999_204
+  - IT_SS_19999_205
+  - IT_SS_19999_200
+  - IT_SS_19999_228
+  - IT_SS_19999_210
+  - IT_SS_19999_203
+  - IT_SS_19999_200_2
+  - IT_SS_19999_199
+  - IT_SS_19999_213
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

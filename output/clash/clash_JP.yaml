@@ -5,19 +5,99 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
+- client-fingerprint: unsafe
+  name: JP_VLESS_443_1173
+  network: ws
+  port: 443
+  server: 193.111.30.37
+  servername: jp3.yohototo.top
+  tls: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  ws-opts:
+    headers:
+      Host: jp3.yohototo.top
+    path: /tyxyws
+  country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_321
+  name: JP_SS_5555_331
   password: '123456'
   port: 5555
   server: 47.245.40.193
   type: ss
   country: JP
+- cipher: aes-128-gcm
+  name: JP_SS_443_361
+  password: nz5ZH0UdJ3ETvoF48hSwtxbp
+  port: 443
+  server: a.xstupid.com
+  type: ss
+  country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_80_703
+  name: JP_SS_80_632
   password: 3eOFeNssde7PYYMv
   port: 80
   server: 84.247.155.196
   type: ss
+  country: JP
+- name: JP_HTTP_443_749
+  port: 443
+  server: fan.571589.xyz
+  skip-cert-verify: true
+  tls: true
+  type: http
+  country: JP
+- name: JP_SOCKS5_42000_850
+  password: J5rM2xL9
+  port: 42000
+  server: 103.248.150.238
+  skip-cert-verify: true
+  type: socks5
+  username: tB4vN7qP
+  country: JP
+- name: JP_VLESS_443_2157
+  type: vless
+  network: ws
+  server: 185.200.66.193
+  port: 443
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: unsafe
+  ws-opts:
+    headers:
+      Host: jp3.yohototo.top
+    path: /tyxyws
+  country: JP
+- name: JP_VLESS_443_2581
+  type: vless
+  network: ws
+  server: 62.106.75.37
+  port: 443
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: unsafe
+  ws-opts:
+    headers:
+      Host: jp3.yohototo.top
+    path: /tyxyws
+  country: JP
+- type: hysteria2
+  name: JP_HYSTERIA2_443_559
+  server: cn2.jp.fastline0927.com
+  port: 443
+  password: h_JYIv3UPQtWnndOyzshsUNJ
+  udp: true
+  servername: cn2.jp.fastline0927.com
+  sni: cn2.jp.fastline0927.com
+  skip-cert-verify: false
   country: JP
 proxy-groups:
 - name: 🚀 节点选择
@@ -32,8 +112,15 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - JP_SS_5555_321
-  - JP_SS_80_703
+  - JP_VLESS_443_1173
+  - JP_SS_5555_331
+  - JP_SS_443_361
+  - JP_SS_80_632
+  - JP_HTTP_443_749
+  - JP_SOCKS5_42000_850
+  - JP_VLESS_443_2157
+  - JP_VLESS_443_2581
+  - JP_HYSTERIA2_443_559
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -46,8 +133,15 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - JP_SS_5555_321
-  - JP_SS_80_703
+  - JP_SS_5555_331
+  - JP_SS_443_361
+  - JP_HYSTERIA2_443_559
+  - JP_SS_80_632
+  - JP_HTTP_443_749
+  - JP_SOCKS5_42000_850
+  - JP_VLESS_443_1173
+  - JP_VLESS_443_2157
+  - JP_VLESS_443_2581
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -59,8 +153,15 @@ proxy-groups:
 - name: 🌍 JP
   type: url-test
   proxies:
-  - JP_SS_5555_321
-  - JP_SS_80_703
+  - JP_VLESS_443_1173
+  - JP_SS_5555_331
+  - JP_SS_443_361
+  - JP_SS_80_632
+  - JP_HTTP_443_749
+  - JP_SOCKS5_42000_850
+  - JP_VLESS_443_2157
+  - JP_VLESS_443_2581
+  - JP_HYSTERIA2_443_559
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

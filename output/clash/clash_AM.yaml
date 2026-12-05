@@ -5,19 +5,22 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: AM_TROJAN_443_1258
-  type: trojan
+- name: AM_VLESS_8443_1172
+  type: vless
   network: ws
-  server: 88.218.92.205
-  port: 443
-  password: humanity
-  skip-cert-verify: true
+  server: 88.218.92.157
+  port: 8443
+  uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+  servername: v2n4.11676767.xyz
+  skip-cert-verify: false
+  tls: true
   udp: true
-  sni: www.cordweave.com
+  tfo: false
+  client-fingerprint: chrome
   ws-opts:
     headers:
-      Host: www.cordweave.com
-    path: /assignment
+      Host: v2n4.11676767.xyz
+    path: /resource/topics
   country: AM
 proxy-groups:
 - name: 🚀 节点选择
@@ -32,7 +35,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - AM_TROJAN_443_1258
+  - AM_VLESS_8443_1172
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -45,7 +48,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - AM_TROJAN_443_1258
+  - AM_VLESS_8443_1172
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -57,7 +60,7 @@ proxy-groups:
 - name: 🌍 AM
   type: url-test
   proxies:
-  - AM_TROJAN_443_1258
+  - AM_VLESS_8443_1172
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

@@ -5,24 +5,10 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- cipher: aes-256-gcm
-  name: CH_SS_19999_202
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 186.190.215.251
-  type: ss
-  country: CH
-- cipher: aes-256-gcm
-  name: CH_SS_19999_215
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 23.166.88.127
-  type: ss
-  country: CH
 - client-fingerprint: firefox
   grpc-opts:
     grpc-service-name: 138-124-86-230-sslip-io
-  name: CH_VLESS_48115_969
+  name: CH_VLESS_48115_352
   network: grpc
   port: 48115
   server: 138.124.86.230
@@ -32,32 +18,40 @@ proxies:
   uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
   country: CH
 - cipher: aes-256-gcm
-  name: CH_SS_19999_385
+  name: CH_SS_19999_204
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 23.166.88.127
+  type: ss
+  country: CH
+- cipher: aes-256-gcm
+  name: CH_SS_19999_202
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 186.190.215.251
+  type: ss
+  country: CH
+- cipher: aes-256-gcm
+  name: CH_SS_19999_202_2
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 79.127.184.104
   type: ss
   country: CH
-- name: CH_VMESS_1270_305
-  type: vmess
-  network: tcp
-  server: 186.190.215.4
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: CH
-- type: ss
-  name: CH_SS_443_205
-  server: 208.69.78.133
+- name: CH_VLESS_443_1330
+  server: 194.147.173.117
   port: 443
-  password: ncIkubmoDGslAA
-  cipher: chacha20-ietf-poly1305
+  type: vless
+  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
+  tls: true
+  servername: uk1.connectsuite.org
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /cdn-cgi/ws
+    headers:
+      Host: uk1.connectsuite.org
   udp: true
-  tls: false
-  skip-cert-verify: false
   country: CH
 proxy-groups:
 - name: 🚀 节点选择
@@ -72,12 +66,11 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
+  - CH_VLESS_48115_352
+  - CH_SS_19999_204
   - CH_SS_19999_202
-  - CH_SS_19999_215
-  - CH_VLESS_48115_969
-  - CH_SS_19999_385
-  - CH_VMESS_1270_305
-  - CH_SS_443_205
+  - CH_SS_19999_202_2
+  - CH_VLESS_443_1330
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -91,11 +84,10 @@ proxy-groups:
   type: fallback
   proxies:
   - CH_SS_19999_202
-  - CH_SS_443_205
-  - CH_SS_19999_215
-  - CH_VMESS_1270_305
-  - CH_SS_19999_385
-  - CH_VLESS_48115_969
+  - CH_SS_19999_202_2
+  - CH_SS_19999_204
+  - CH_VLESS_48115_352
+  - CH_VLESS_443_1330
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -107,12 +99,11 @@ proxy-groups:
 - name: 🌍 CH
   type: url-test
   proxies:
+  - CH_VLESS_48115_352
+  - CH_SS_19999_204
   - CH_SS_19999_202
-  - CH_SS_19999_215
-  - CH_VLESS_48115_969
-  - CH_SS_19999_385
-  - CH_VMESS_1270_305
-  - CH_SS_443_205
+  - CH_SS_19999_202_2
+  - CH_VLESS_443_1330
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

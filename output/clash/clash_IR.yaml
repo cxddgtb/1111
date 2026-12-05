@@ -5,15 +5,18 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: IR_VMESS_2080_1762
+- name: IR_VMESS_2087_878
+  server: fw.amazingworld.cfd
+  port: 2087
   type: vmess
-  network: tcp
-  server: 109.94.164.74
-  port: 2080
-  uuid: b7e3e8af-d1ca-45da-a95f-8b9ad77398b1
-  skip-cert-verify: true
+  uuid: 7f3829ae-01c3-47f6-a98b-27e892669167
   alterId: 0
   cipher: auto
+  tls: false
+  alpn:
+  - ''
+  skip-cert-verify: true
+  udp: true
   country: IR
 proxy-groups:
 - name: 🚀 节点选择
@@ -28,7 +31,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - IR_VMESS_2080_1762
+  - IR_VMESS_2087_878
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -41,7 +44,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - IR_VMESS_2080_1762
+  - IR_VMESS_2087_878
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -53,7 +56,7 @@ proxy-groups:
 - name: 🌍 IR
   type: url-test
   proxies:
-  - IR_VMESS_2080_1762
+  - IR_VMESS_2087_878
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

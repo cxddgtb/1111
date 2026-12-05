@@ -5,10 +5,30 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
+- name: DE_VLESS_49313_195
+  port: 49313
+  server: 159.195.207.238
+  tls: false
+  type: vless
+  uuid: 855c7aaa-e7d6-463e-971e-d36032744428
+  country: DE
+- encryption: none
+  name: DE_VLESS_80_278
+  network: ws
+  port: 80
+  server: 57.129.41.216
+  tls: false
+  type: vless
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
+  ws-opts:
+    headers:
+      Host: ov-germany1.09vpn.com
+    path: /vless/
+  country: DE
 - client-fingerprint: firefox
   grpc-opts:
     grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
-  name: DE_VLESS_443_563
+  name: DE_VLESS_443_348
   network: grpc
   port: 443
   server: 179.254.166.8
@@ -20,7 +40,7 @@ proxies:
 - client-fingerprint: firefox
   grpc-opts:
     grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
-  name: DE_VLESS_443_1177
+  name: DE_VLESS_443_355
   network: grpc
   port: 443
   server: 179.254.166.6
@@ -30,42 +50,57 @@ proxies:
   uuid: adbd32cd-5086-413b-bb93-66b01ac33f7c
   country: DE
 - cipher: 2022-blake3-chacha20-poly1305
-  name: DE_SS_443_246
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  port: 443
-  server: 47.254.149.216
-  type: ss
-  country: DE
-- cipher: 2022-blake3-chacha20-poly1305
-  name: DE_SS_443_363
+  name: DE_SS_443_190
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
   port: 443
   server: 47.254.128.109
   type: ss
   country: DE
 - cipher: 2022-blake3-chacha20-poly1305
-  name: DE_SS_443_774
+  name: DE_SS_443_186
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
   port: 443
   server: 47.254.170.95
   type: ss
   country: DE
+- cipher: 2022-blake3-chacha20-poly1305
+  name: DE_SS_443_306
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  port: 443
+  server: 47.254.149.216
+  type: ss
+  udp: true
+  country: DE
 - cipher: chacha20-ietf-poly1305
-  name: DE_SS_51628_212
+  name: DE_SS_8388_336
+  password: NcAXc0UZI6yQJE1p8QmOv8
+  port: 8388
+  server: 57.129.113.16
+  type: ss
+  country: DE
+- cipher: 2022-blake3-chacha20-poly1305
+  name: DE_SS_443_472
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  port: 443
+  server: 47.254.171.1
+  type: ss
+  country: DE
+- cipher: chacha20-ietf-poly1305
+  name: DE_SS_51628_194
   password: 29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF
   port: 51628
   server: 156.67.120.205
   type: ss
   country: DE
 - cipher: 2022-blake3-chacha20-poly1305
-  name: DE_SS_443_231
+  name: DE_SS_443_193
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
   port: 443
-  server: 47.254.171.1
+  server: 47.254.183.65
   type: ss
   udp: true
   country: DE
-- name: DE_HTTP_443_382
+- name: DE_HTTP_443_371
   password: None
   port: 443
   server: 149.36.50.1
@@ -74,7 +109,7 @@ proxies:
   type: http
   udp: true
   country: DE
-- name: DE_HTTP_9002_391
+- name: DE_HTTP_9002_387
   port: 9002
   server: 158.173.154.1
   skip-cert-verify: true
@@ -82,7 +117,7 @@ proxies:
   type: http
   udp: true
   country: DE
-- name: DE_HTTP_9002_403
+- name: DE_HTTP_9002_386
   password: None
   port: 9002
   server: 158.173.154.4
@@ -91,7 +126,21 @@ proxies:
   type: http
   udp: true
   country: DE
-- name: DE_HTTP_9002_398
+- name: DE_HTTP_443_409
+  port: 443
+  server: 213.109.163.119
+  skip-cert-verify: true
+  tls: true
+  type: http
+  country: DE
+- cipher: 2022-blake3-chacha20-poly1305
+  name: DE_SS_443_2589
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  port: 443
+  server: 47.254.143.169
+  type: ss
+  country: DE
+- name: DE_HTTP_9002_413
   port: 9002
   server: 158.173.154.5
   skip-cert-verify: true
@@ -99,7 +148,21 @@ proxies:
   type: http
   udp: true
   country: DE
-- name: DE_VLESS_443_322
+- name: DE_VLESS_443_325
+  server: 179.254.166.7
+  port: 443
+  type: vless
+  uuid: a5ab68e6-705d-4df6-af68-a6968d11f0bb
+  tls: true
+  servername: slotsecondary.cleanfoodshop.org
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-mode: gun
+    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
+  udp: true
+  country: DE
+- name: DE_VLESS_443_316
   server: 185.134.203.106
   port: 443
   type: vless
@@ -114,7 +177,7 @@ proxies:
   network: tcp
   udp: true
   country: DE
-- name: DE_SS_443_260
+- name: DE_SS_443_206
   type: ss
   server: 47.254.149.88
   port: 443
@@ -122,66 +185,50 @@ proxies:
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
   udp: true
   country: DE
-- name: DE_VLESS_443_322_2
+- name: DE_VLESS_443_653
   type: vless
-  server: edge.bookmai.com
+  server: 46.247.109.135
   port: 443
-  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+  uuid: e5827b6d-aa77-4ab8-a670-24193cfd1ec5
+  udp: true
+  tls: true
+  client-fingerprint: firefox
+  servername: graff.cosmograff.com
+  reality-opts:
+    public-key: K41mxSIT1WcM8QEiZQxs7n_qOroaPucFMHamzWICKVQ
+  country: DE
+- name: DE_VLESS_443_965
+  type: vless
+  server: 79.182.39.180
+  port: 443
+  uuid: eb49d7c0-b97f-470a-86eb-323587467980
   flow: xtls-rprx-vision
   udp: true
   tls: true
   client-fingerprint: chrome
-  servername: mother-earth.fyi
+  servername: cdn-us.floweb.club
   reality-opts:
-    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+    public-key: thpva6AKawoGN-yTuPIf4X2coLyJgUFNEc68wVPhCE0
+    short-id: d5f229ca5b84385c
   country: DE
-- name: DE_VLESS_80_354
-  type: vless
-  server: ov-germany1.09vpn.com
-  port: 80
-  uuid: 7d74eae4-8a06-4306-a923-ad686f30bf26
-  network: ws
-  tls: false
-  servername: OV-Germany1.09vpn.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: ''
-  country: DE
-- name: DE_VLESS_443_2434
-  server: 46.247.109.135
+- name: DE_VLESS_443_1997
+  server: 153.56.230.6
   port: 443
   type: vless
-  uuid: e5827b6d-aa77-4ab8-a670-24193cfd1ec5
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
   tls: true
   reality-opts:
-    public-key: K41mxSIT1WcM8QEiZQxs7n_qOroaPucFMHamzWICKVQ
-  servername: graff.cosmograff.com
-  client-fingerprint: firefox
-  network: tcp
+    public-key: cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk
+    short-id: bd8f712209a9c283
+  servername: 0592efg.us8.h1clayd.click
+  client-fingerprint: edge
+  network: grpc
+  grpc-opts:
+    grpc-mode: gun
+    grpc-service-name: 99f2107b03f8
   udp: true
   country: DE
-- name: DE_SS_443_2754
-  type: ss
-  server: 8.211.50.195
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  udp: true
-  country: DE
-- name: DE_VLESS_49313_212
-  type: vless
-  server: 159.195.207.238
-  port: 49313
-  uuid: 855c7aaa-e7d6-463e-971e-d36032744428
-  network: tcp
-  tls: false
-  servername: ''
-  client-fingerprint: chrome
-  ws-opts: null
-  country: DE
-- name: DE_VLESS_80_284
+- name: DE_VLESS_80_313
   type: vless
   network: ws
   server: OV-Germany1.09vpn.com
@@ -197,7 +244,17 @@ proxies:
       Host: OV-Germany1.09vpn.com
     path: /vless/
   country: DE
-- name: DE_VMESS_1270_268
+- name: DE_VMESS_4443_227
+  type: vmess
+  network: tcp
+  server: 178.105.180.142
+  port: 4443
+  uuid: b99e21ea-def6-4645-ae5b-a304f906f32b
+  skip-cert-verify: true
+  alterId: 0
+  cipher: auto
+  country: DE
+- name: DE_VMESS_1270_265
   type: vmess
   network: tcp
   server: 193.108.117.61
@@ -208,315 +265,73 @@ proxies:
   alterId: 0
   cipher: auto
   country: DE
-- type: ss
-  name: DE_SS_443_278
-  server: 8.211.8.225
+- name: DE_VLESS_993_413
+  type: vless
+  network: ws
+  server: 91.107.182.189
+  port: 993
+  uuid: 978d2a58-bd01-4b61-b953-dc8e66728460
+  servername: hw8.iranichergh.com.
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  flow: ''
+  ws-opts:
+    headers:
+      Host: hw8.iranichergh.com.
+  country: DE
+- name: DE_VLESS_443_478
+  type: vless
+  network: ws
+  server: 109.237.97.238
   port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
+  servername: v5-4b5.pages.dev
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  ws-opts:
+    headers:
+      Host: v5-4b5.pages.dev
+    path: /
+  country: DE
+- type: ss
+  name: DE_SS_443_200
+  server: 107.151.141.238
+  port: 443
+  password: hoP8ftzPtTdmxjHsMrlUUfttNki14By/4IjOBl8mF0o=
   cipher: 2022-blake3-chacha20-poly1305
   udp: true
   tls: false
   skip-cert-verify: false
   country: DE
-- type: ss
-  name: DE_SS_443_250
-  server: 8.220.81.25
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
+- type: hysteria2
+  name: DE_HYSTERIA2_8443_329
+  server: 49.12.106.247
+  port: 8443
+  password: psTOQC1Rs6ZB2B69qPpZjopKqI_uiy6BA9VLJYHx3bY
   udp: true
-  tls: false
+  servername: 49.12.106.247
+  sni: 49.12.106.247
   skip-cert-verify: false
+  obfs: salamander
+  obfs-password: bGsXvXtL2Zg6qOCqIm1G9-sqr9qOcpsxZdnohYMUJdI
   country: DE
-- type: ss
-  name: DE_SS_443_293
-  server: 47.91.74.232
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
+- type: hysteria2
+  name: DE_HYSTERIA2_42672_350
+  server: api.live-weather.cloud
+  port: 42672
+  password: mGNjLC25Ma
   udp: true
-  tls: false
+  servername: api.live-weather.cloud
+  sni: api.live-weather.cloud
   skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_336
-  server: 8.209.72.224
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_290
-  server: 47.245.167.223
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_217
-  server: 8.220.90.125
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_295
-  server: 47.245.173.25
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_274
-  server: 8.211.56.24
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_288
-  server: 47.254.169.3
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_472
-  server: 47.254.174.203
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_297
-  server: 47.245.174.186
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_399
-  server: 47.254.143.251
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_744
-  server: 8.209.119.127
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_454
-  server: 8.209.73.203
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_762
-  server: 8.209.106.54
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_287
-  server: 8.209.115.219
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_288_2
-  server: 47.245.174.67
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_1296
-  server: 8.211.56.98
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_746
-  server: 8.211.53.194
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_679
-  server: 47.91.73.73
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_283
-  server: 47.245.170.82
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_1346
-  server: 47.91.77.165
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_383
-  server: 8.209.96.89
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_589
-  server: 8.211.56.132
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_800
-  server: 8.209.80.18
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_403
-  server: 136.176.66.193
-  port: 443
-  password: SWBJ2eOCrLJkAAA
-  cipher: chacha20-ietf-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_894
-  server: 8.209.117.187
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_1424
-  server: 8.209.119.13
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_1482
-  server: 8.211.38.164
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_1070
-  server: 8.211.38.49
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: DE
-- type: ss
-  name: DE_SS_443_1613
-  server: 8.209.80.17
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
+  obfs: salamander
+  obfs-password: 01f5c8f2d10e8cc359a207b56f88295abc59ee0250257b73b4491e6bafaa570c
   country: DE
 proxy-groups:
 - name: 🚀 节点选择
@@ -531,57 +346,37 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - DE_VLESS_443_563
-  - DE_VLESS_443_1177
-  - DE_SS_443_246
-  - DE_SS_443_363
-  - DE_SS_443_774
-  - DE_SS_51628_212
-  - DE_SS_443_231
-  - DE_HTTP_443_382
-  - DE_HTTP_9002_391
-  - DE_HTTP_9002_403
-  - DE_HTTP_9002_398
-  - DE_VLESS_443_322
-  - DE_SS_443_260
-  - DE_VLESS_443_322_2
-  - DE_VLESS_80_354
-  - DE_VLESS_443_2434
-  - DE_SS_443_2754
-  - DE_VLESS_49313_212
-  - DE_VLESS_80_284
-  - DE_VMESS_1270_268
-  - DE_SS_443_278
-  - DE_SS_443_250
-  - DE_SS_443_293
-  - DE_SS_443_336
-  - DE_SS_443_290
-  - DE_SS_443_217
-  - DE_SS_443_295
-  - DE_SS_443_274
-  - DE_SS_443_288
+  - DE_VLESS_49313_195
+  - DE_VLESS_80_278
+  - DE_VLESS_443_348
+  - DE_VLESS_443_355
+  - DE_SS_443_190
+  - DE_SS_443_186
+  - DE_SS_443_306
+  - DE_SS_8388_336
   - DE_SS_443_472
-  - DE_SS_443_297
-  - DE_SS_443_399
-  - DE_SS_443_744
-  - DE_SS_443_454
-  - DE_SS_443_762
-  - DE_SS_443_287
-  - DE_SS_443_288_2
-  - DE_SS_443_1296
-  - DE_SS_443_746
-  - DE_SS_443_679
-  - DE_SS_443_283
-  - DE_SS_443_1346
-  - DE_SS_443_383
-  - DE_SS_443_589
-  - DE_SS_443_800
-  - DE_SS_443_403
-  - DE_SS_443_894
-  - DE_SS_443_1424
-  - DE_SS_443_1482
-  - DE_SS_443_1070
-  - DE_SS_443_1613
+  - DE_SS_51628_194
+  - DE_SS_443_193
+  - DE_HTTP_443_371
+  - DE_HTTP_9002_387
+  - DE_HTTP_9002_386
+  - DE_HTTP_443_409
+  - DE_SS_443_2589
+  - DE_HTTP_9002_413
+  - DE_VLESS_443_325
+  - DE_VLESS_443_316
+  - DE_SS_443_206
+  - DE_VLESS_443_653
+  - DE_VLESS_443_965
+  - DE_VLESS_443_1997
+  - DE_VLESS_80_313
+  - DE_VMESS_4443_227
+  - DE_VMESS_1270_265
+  - DE_VLESS_993_413
+  - DE_VLESS_443_478
+  - DE_SS_443_200
+  - DE_HYSTERIA2_8443_329
+  - DE_HYSTERIA2_42672_350
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -594,57 +389,37 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - DE_SS_51628_212
-  - DE_VLESS_49313_212
-  - DE_SS_443_217
-  - DE_SS_443_231
-  - DE_SS_443_246
-  - DE_SS_443_250
-  - DE_SS_443_260
-  - DE_VMESS_1270_268
-  - DE_SS_443_274
-  - DE_SS_443_278
-  - DE_SS_443_283
-  - DE_VLESS_80_284
-  - DE_SS_443_287
-  - DE_SS_443_288
-  - DE_SS_443_288_2
-  - DE_SS_443_290
-  - DE_SS_443_293
-  - DE_SS_443_295
-  - DE_SS_443_297
-  - DE_VLESS_443_322
-  - DE_VLESS_443_322_2
-  - DE_SS_443_336
-  - DE_VLESS_80_354
-  - DE_SS_443_363
-  - DE_HTTP_443_382
-  - DE_SS_443_383
-  - DE_HTTP_9002_391
-  - DE_HTTP_9002_398
-  - DE_SS_443_399
-  - DE_HTTP_9002_403
-  - DE_SS_443_403
-  - DE_SS_443_454
+  - DE_SS_443_186
+  - DE_SS_443_190
+  - DE_SS_443_193
+  - DE_SS_51628_194
+  - DE_VLESS_49313_195
+  - DE_SS_443_200
+  - DE_SS_443_206
+  - DE_VMESS_4443_227
+  - DE_VMESS_1270_265
+  - DE_VLESS_80_278
+  - DE_SS_443_306
+  - DE_VLESS_80_313
+  - DE_VLESS_443_316
+  - DE_VLESS_443_325
+  - DE_HYSTERIA2_8443_329
+  - DE_SS_8388_336
+  - DE_VLESS_443_348
+  - DE_HYSTERIA2_42672_350
+  - DE_VLESS_443_355
+  - DE_HTTP_443_371
+  - DE_HTTP_9002_386
+  - DE_HTTP_9002_387
+  - DE_HTTP_443_409
+  - DE_HTTP_9002_413
+  - DE_VLESS_993_413
   - DE_SS_443_472
-  - DE_VLESS_443_563
-  - DE_SS_443_589
-  - DE_SS_443_679
-  - DE_SS_443_744
-  - DE_SS_443_746
-  - DE_SS_443_762
-  - DE_SS_443_774
-  - DE_SS_443_800
-  - DE_SS_443_894
-  - DE_SS_443_1070
-  - DE_VLESS_443_1177
-  - DE_SS_443_1296
-  - DE_SS_443_1346
-  - DE_SS_443_1424
-  - DE_SS_443_1482
-  - DE_SS_443_1613
-  - DE_VLESS_443_2434
-  - DE_SS_443_2754
+  - DE_VLESS_443_478
+  - DE_VLESS_443_653
+  - DE_VLESS_443_965
+  - DE_VLESS_443_1997
+  - DE_SS_443_2589
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -656,57 +431,37 @@ proxy-groups:
 - name: 🌍 DE
   type: url-test
   proxies:
-  - DE_VLESS_443_563
-  - DE_VLESS_443_1177
-  - DE_SS_443_246
-  - DE_SS_443_363
-  - DE_SS_443_774
-  - DE_SS_51628_212
-  - DE_SS_443_231
-  - DE_HTTP_443_382
-  - DE_HTTP_9002_391
-  - DE_HTTP_9002_403
-  - DE_HTTP_9002_398
-  - DE_VLESS_443_322
-  - DE_SS_443_260
-  - DE_VLESS_443_322_2
-  - DE_VLESS_80_354
-  - DE_VLESS_443_2434
-  - DE_SS_443_2754
-  - DE_VLESS_49313_212
-  - DE_VLESS_80_284
-  - DE_VMESS_1270_268
-  - DE_SS_443_278
-  - DE_SS_443_250
-  - DE_SS_443_293
-  - DE_SS_443_336
-  - DE_SS_443_290
-  - DE_SS_443_217
-  - DE_SS_443_295
-  - DE_SS_443_274
-  - DE_SS_443_288
+  - DE_VLESS_49313_195
+  - DE_VLESS_80_278
+  - DE_VLESS_443_348
+  - DE_VLESS_443_355
+  - DE_SS_443_190
+  - DE_SS_443_186
+  - DE_SS_443_306
+  - DE_SS_8388_336
   - DE_SS_443_472
-  - DE_SS_443_297
-  - DE_SS_443_399
-  - DE_SS_443_744
-  - DE_SS_443_454
-  - DE_SS_443_762
-  - DE_SS_443_287
-  - DE_SS_443_288_2
-  - DE_SS_443_1296
-  - DE_SS_443_746
-  - DE_SS_443_679
-  - DE_SS_443_283
-  - DE_SS_443_1346
-  - DE_SS_443_383
-  - DE_SS_443_589
-  - DE_SS_443_800
-  - DE_SS_443_403
-  - DE_SS_443_894
-  - DE_SS_443_1424
-  - DE_SS_443_1482
-  - DE_SS_443_1070
-  - DE_SS_443_1613
+  - DE_SS_51628_194
+  - DE_SS_443_193
+  - DE_HTTP_443_371
+  - DE_HTTP_9002_387
+  - DE_HTTP_9002_386
+  - DE_HTTP_443_409
+  - DE_SS_443_2589
+  - DE_HTTP_9002_413
+  - DE_VLESS_443_325
+  - DE_VLESS_443_316
+  - DE_SS_443_206
+  - DE_VLESS_443_653
+  - DE_VLESS_443_965
+  - DE_VLESS_443_1997
+  - DE_VLESS_80_313
+  - DE_VMESS_4443_227
+  - DE_VMESS_1270_265
+  - DE_VLESS_993_413
+  - DE_VLESS_443_478
+  - DE_SS_443_200
+  - DE_HYSTERIA2_8443_329
+  - DE_HYSTERIA2_42672_350
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

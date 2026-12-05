@@ -5,58 +5,85 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- client-fingerprint: random
-  grpc-opts:
-    grpc-service-name: grpc-ru
-  name: RU_VLESS_443_606
-  network: grpc
-  port: 443
-  server: xssite.webredirect.org
-  servername: xssite.webredirect.org
-  tls: true
-  type: vless
-  uuid: c90395e6-2140-47ad-a54d-9b166729d3ef
+- cipher: chacha20-ietf-poly1305
+  name: RU_SS_43558_332
+  password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
+  port: 43558
+  server: 130.49.189.158
+  type: ss
   country: RU
-- name: RU_VLESS_25566_526
-  server: 37.252.23.227
-  port: 25566
+- name: RU_VLESS_443_336
+  server: 145.249.109.248
+  port: 443
   type: vless
-  uuid: 0bbc360d-0fb5-431d-9fc1-98184ebba8c1
+  uuid: 85efb161-05b3-4329-a061-4a9acf11cd0c
   tls: true
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: qB_eMu3ZO_wGITnyIqJ7Kt39-h9oHFnHlQQEqA-r3VA
-    short-id: 43dcff53849b81e6
-  servername: kookas.fi
+    public-key: gM_rANbedeIHB3Y1ltLG60xS1i2TuYt0PKgAgC1TzR4
+    short-id: 29455a3a790acbd0
+  servername: mcsp.67resserv67.info
   client-fingerprint: firefox
   network: tcp
   udp: true
   country: RU
-- name: RU_VLESS_443_490
-  server: 90.156.210.113
+- name: RU_VLESS_443_482
+  server: mcsp.67resserv67.info
   port: 443
   type: vless
-  uuid: d6e78fde-772f-4124-90c6-7d83ff55ee4c
+  uuid: 85efb161-05b3-4329-a061-4a9acf11cd0c
   tls: true
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: _qqNAJTeout0pIp1JdGbxHYEQjJdKaWkMWOeFa7uchM
-    short-id: 3f8f63d4b2a5226f
-  servername: edge.copperkiln.top
+    public-key: gM_rANbedeIHB3Y1ltLG60xS1i2TuYt0PKgAgC1TzR4
+    short-id: 29455a3a790acbd0
+  servername: mcsp.67resserv67.info
   client-fingerprint: firefox
   network: tcp
   udp: true
   country: RU
-- name: RU_VLESS_443_2561
-  type: vless
-  server: 176.114.83.135
+- name: RU_VLESS_443_635
+  server: 81.17.154.38
   port: 443
-  uuid: 00000000-0000-0001-0000-000000000000
-  network: tcp
+  type: vless
+  uuid: 8b068a65-22c3-47bc-9adf-177cb7b96b8d
   tls: true
-  servername: hhilnutrflfrukmlno.fcloudservices.site
+  servername: ru-nltw1.wemakecode.ru
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /api/v2/nl-xhttp/
+    host: ru-nltw1.wemakecode.ru
+    mode: auto
+  udp: true
+  country: RU
+- name: RU_VLESS_443_857
+  server: ru-nltw1.wemakecode.ru
+  port: 443
+  type: vless
+  uuid: 8b068a65-22c3-47bc-9adf-177cb7b96b8d
+  tls: true
+  servername: ru-nltw1.wemakecode.ru
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /api/v2/nl-xhttp/
+    host: ru-nltw1.wemakecode.ru
+    mode: auto
+  udp: true
+  country: RU
+- name: RU_VLESS_443_379
+  type: vless
+  server: edge.bookmai.com
+  port: 443
+  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
   client-fingerprint: chrome
-  ws-opts: null
+  servername: mother-earth.fyi
+  reality-opts:
+    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
   country: RU
 proxy-groups:
 - name: 🚀 节点选择
@@ -71,10 +98,12 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - RU_VLESS_443_606
-  - RU_VLESS_25566_526
-  - RU_VLESS_443_490
-  - RU_VLESS_443_2561
+  - RU_SS_43558_332
+  - RU_VLESS_443_336
+  - RU_VLESS_443_482
+  - RU_VLESS_443_635
+  - RU_VLESS_443_857
+  - RU_VLESS_443_379
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -87,10 +116,12 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - RU_VLESS_443_490
-  - RU_VLESS_25566_526
-  - RU_VLESS_443_606
-  - RU_VLESS_443_2561
+  - RU_SS_43558_332
+  - RU_VLESS_443_336
+  - RU_VLESS_443_379
+  - RU_VLESS_443_482
+  - RU_VLESS_443_635
+  - RU_VLESS_443_857
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -102,10 +133,12 @@ proxy-groups:
 - name: 🌍 RU
   type: url-test
   proxies:
-  - RU_VLESS_443_606
-  - RU_VLESS_25566_526
-  - RU_VLESS_443_490
-  - RU_VLESS_443_2561
+  - RU_SS_43558_332
+  - RU_VLESS_443_336
+  - RU_VLESS_443_482
+  - RU_VLESS_443_635
+  - RU_VLESS_443_857
+  - RU_VLESS_443_379
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

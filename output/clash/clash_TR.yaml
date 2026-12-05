@@ -5,23 +5,20 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  name: TR_VLESS_50738_432
-  network: tcp
-  port: 50738
-  server: turkey-ip1.mmdaqaorg.xyz
-  servername: turkey-ip1.mmdaqaorg.xyz
-  tls: true
+- name: TR_VLESS_443_664
+  server: d6ae3ft.pl4.nodegate.club
+  port: 443
   type: vless
+  uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: Q5IWzeQE1M2PctmDG25MT_De3eMjeSryfUQR4mtsgw0
+    short-id: 187fa174c9540a27
+  servername: d6ae3ft.pl4.nodegate.club
+  client-fingerprint: firefox
+  network: tcp
   udp: true
-  uuid: 56665684-5ac0-4ba9-9d49-8b258fb57974
-  ws-opts:
-    headers:
-      Host: turkey-ip1.mmdaqaorg.xyz
-    path: /
   country: TR
 proxy-groups:
 - name: 🚀 节点选择
@@ -36,7 +33,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - TR_VLESS_50738_432
+  - TR_VLESS_443_664
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -49,7 +46,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - TR_VLESS_50738_432
+  - TR_VLESS_443_664
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -61,7 +58,7 @@ proxy-groups:
 - name: 🌍 TR
   type: url-test
   proxies:
-  - TR_VLESS_50738_432
+  - TR_VLESS_443_664
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

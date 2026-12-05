@@ -5,18 +5,26 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: LT_VLESS_443_1279
-  type: vless
+- name: LT_HTTP_443_500
+  port: 443
+  server: 89.124.11.9
+  skip-cert-verify: true
+  tls: true
+  type: http
+  country: LT
+- name: LT_VLESS_443_2018
   server: 89.40.0.183
   port: 443
+  type: vless
   uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
-  udp: true
   tls: true
-  client-fingerprint: firefox
-  servername: bdc5a0t.lt3.h1clayd.click
   reality-opts:
     public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
     short-id: 0b7a02ad3ef5b4e3
+  servername: bdc5a0t.lt3.h1clayd.click
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
   country: LT
 proxy-groups:
 - name: 🚀 节点选择
@@ -31,7 +39,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - LT_VLESS_443_1279
+  - LT_HTTP_443_500
+  - LT_VLESS_443_2018
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -44,7 +53,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - LT_VLESS_443_1279
+  - LT_HTTP_443_500
+  - LT_VLESS_443_2018
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -56,7 +66,8 @@ proxy-groups:
 - name: 🌍 LT
   type: url-test
   proxies:
-  - LT_VLESS_443_1279
+  - LT_HTTP_443_500
+  - LT_VLESS_443_2018
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

@@ -6,13 +6,13 @@ log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
 - cipher: chacha20-ietf-poly1305
-  name: AT_SS_8388_222
+  name: AT_SS_8388_224
   password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx
   port: 8388
   server: 152.53.1.57
   type: ss
   country: AT
-- name: AT_VMESS_1270_1414
+- name: AT_VMESS_1270_326
   type: vmess
   network: tcp
   server: 154.47.19.225
@@ -22,6 +22,23 @@ proxies:
   tls: true
   alterId: 0
   cipher: auto
+  country: AT
+- name: AT_VLESS_443_453
+  type: vless
+  network: ws
+  server: 185.175.58.196
+  port: 443
+  uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
+  servername: v5-4b5.pages.dev
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  ws-opts:
+    headers:
+      Host: v5-4b5.pages.dev
+    path: /
   country: AT
 proxy-groups:
 - name: 🚀 节点选择
@@ -36,8 +53,9 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - AT_SS_8388_222
-  - AT_VMESS_1270_1414
+  - AT_SS_8388_224
+  - AT_VMESS_1270_326
+  - AT_VLESS_443_453
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -50,8 +68,9 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - AT_SS_8388_222
-  - AT_VMESS_1270_1414
+  - AT_SS_8388_224
+  - AT_VMESS_1270_326
+  - AT_VLESS_443_453
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -63,8 +82,9 @@ proxy-groups:
 - name: 🌍 AT
   type: url-test
   proxies:
-  - AT_SS_8388_222
-  - AT_VMESS_1270_1414
+  - AT_SS_8388_224
+  - AT_VMESS_1270_326
+  - AT_VLESS_443_453
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
