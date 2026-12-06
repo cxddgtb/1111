@@ -8,7 +8,7 @@ proxies:
 - client-fingerprint: firefox
   grpc-opts:
     grpc-service-name: 138-124-86-230-sslip-io
-  name: CH_VLESS_48115_352
+  name: CH_VLESS_48115_353
   network: grpc
   port: 48115
   server: 138.124.86.230
@@ -18,40 +18,39 @@ proxies:
   uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
   country: CH
 - cipher: aes-256-gcm
-  name: CH_SS_19999_204
+  name: CH_SS_19999_215
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 23.166.88.127
   type: ss
   country: CH
 - cipher: aes-256-gcm
-  name: CH_SS_19999_202
+  name: CH_SS_19999_219
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 186.190.215.251
   type: ss
   country: CH
 - cipher: aes-256-gcm
-  name: CH_SS_19999_202_2
+  name: CH_SS_19999_212
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 79.127.184.104
   type: ss
   country: CH
-- name: CH_VLESS_443_1330
-  server: 194.147.173.117
-  port: 443
-  type: vless
-  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
-  tls: true
-  servername: uk1.connectsuite.org
-  client-fingerprint: chrome
+- name: CH_TROJAN_443_1039
   network: ws
-  ws-opts:
-    path: /cdn-cgi/ws
-    headers:
-      Host: uk1.connectsuite.org
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: 179.43.156.121
+  skip-cert-verify: true
+  sni: 44-ml-2.ccc4vortex.top
+  type: trojan
   udp: true
+  ws-opts:
+    headers:
+      Host: 44-ml-2.ccc4vortex.top
+    path: /images
   country: CH
 proxy-groups:
 - name: 🚀 节点选择
@@ -66,11 +65,11 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - CH_VLESS_48115_352
-  - CH_SS_19999_204
-  - CH_SS_19999_202
-  - CH_SS_19999_202_2
-  - CH_VLESS_443_1330
+  - CH_VLESS_48115_353
+  - CH_SS_19999_215
+  - CH_SS_19999_219
+  - CH_SS_19999_212
+  - CH_TROJAN_443_1039
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -83,11 +82,11 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - CH_SS_19999_202
-  - CH_SS_19999_202_2
-  - CH_SS_19999_204
-  - CH_VLESS_48115_352
-  - CH_VLESS_443_1330
+  - CH_SS_19999_212
+  - CH_SS_19999_215
+  - CH_SS_19999_219
+  - CH_VLESS_48115_353
+  - CH_TROJAN_443_1039
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -99,11 +98,11 @@ proxy-groups:
 - name: 🌍 CH
   type: url-test
   proxies:
-  - CH_VLESS_48115_352
-  - CH_SS_19999_204
-  - CH_SS_19999_202
-  - CH_SS_19999_202_2
-  - CH_VLESS_443_1330
+  - CH_VLESS_48115_353
+  - CH_SS_19999_215
+  - CH_SS_19999_219
+  - CH_SS_19999_212
+  - CH_TROJAN_443_1039
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

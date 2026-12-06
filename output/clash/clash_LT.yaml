@@ -5,25 +5,21 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: LT_HTTP_443_500
-  port: 443
-  server: 89.124.11.9
-  skip-cert-verify: true
-  tls: true
-  type: http
-  country: LT
-- name: LT_VLESS_443_2018
-  server: 89.40.0.183
+- name: LT_VLESS_443_661
+  server: 6484e3g.ch3.nodegate.club
   port: 443
   type: vless
-  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
+  uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
   tls: true
   reality-opts:
-    public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
-    short-id: 0b7a02ad3ef5b4e3
-  servername: bdc5a0t.lt3.h1clayd.click
+    public-key: KU7TWBmytfGqIiWd2aDB-3O4yvxy0hUevSCy0WKjOkI
+    short-id: f385d1e19e771e35
+  servername: 6484e3g.ch3.nodegate.club
   client-fingerprint: firefox
-  network: tcp
+  network: grpc
+  grpc-opts:
+    grpc-mode: gun
+    grpc-service-name: fbc9077ac9ef
   udp: true
   country: LT
 proxy-groups:
@@ -39,8 +35,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - LT_HTTP_443_500
-  - LT_VLESS_443_2018
+  - LT_VLESS_443_661
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -53,8 +48,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - LT_HTTP_443_500
-  - LT_VLESS_443_2018
+  - LT_VLESS_443_661
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -66,8 +60,7 @@ proxy-groups:
 - name: 🌍 LT
   type: url-test
   proxies:
-  - LT_HTTP_443_500
-  - LT_VLESS_443_2018
+  - LT_VLESS_443_661
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

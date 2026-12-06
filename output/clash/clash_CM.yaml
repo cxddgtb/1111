@@ -5,8 +5,8 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: CM_HTTP_8084_1015
-  port: 8084
+- name: CM_HTTP_8090_861
+  port: 8090
   server: 102.244.78.61
   skip-cert-verify: true
   type: http
@@ -24,7 +24,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - CM_HTTP_8084_1015
+  - CM_HTTP_8090_861
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -37,7 +37,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - CM_HTTP_8084_1015
+  - CM_HTTP_8090_861
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -49,7 +49,7 @@ proxy-groups:
 - name: 🌍 CM
   type: url-test
   proxies:
-  - CM_HTTP_8084_1015
+  - CM_HTTP_8090_861
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

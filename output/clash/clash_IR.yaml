@@ -5,18 +5,28 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: IR_VMESS_2087_878
-  server: fw.amazingworld.cfd
-  port: 2087
-  type: vmess
-  uuid: 7f3829ae-01c3-47f6-a98b-27e892669167
-  alterId: 0
-  cipher: auto
+- name: IR_VLESS_80_1175
+  network: ws
+  port: 80
+  server: gery.dimoby.ir
   tls: false
-  alpn:
-  - ''
-  skip-cert-verify: true
-  udp: true
+  type: vless
+  uuid: 3b91c6b2-d867-43ff-be4b-5d0fea797110
+  ws-opts:
+    headers:
+      Host: gery.dimoby.ir
+    path: /WEbSOCKLET
+  country: IR
+- name: IR_VLESS_443_987
+  type: vless
+  server: v5p.sabermusic.ir
+  port: 443
+  uuid: eaeb9077-b90c-45e3-a52c-da847f5f86d7
+  network: tcp
+  tls: true
+  servername: ''
+  client-fingerprint: chrome
+  ws-opts: null
   country: IR
 proxy-groups:
 - name: 🚀 节点选择
@@ -31,7 +41,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - IR_VMESS_2087_878
+  - IR_VLESS_80_1175
+  - IR_VLESS_443_987
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -44,7 +55,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - IR_VMESS_2087_878
+  - IR_VLESS_443_987
+  - IR_VLESS_80_1175
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -56,7 +68,8 @@ proxy-groups:
 - name: 🌍 IR
   type: url-test
   proxies:
-  - IR_VMESS_2087_878
+  - IR_VLESS_80_1175
+  - IR_VLESS_443_987
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

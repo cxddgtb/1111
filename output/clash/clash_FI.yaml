@@ -5,7 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: FI_VLESS_14430_356
+- name: FI_VLESS_14430_378
   network: ws
   port: 14430
   server: 45.144.234.157
@@ -16,34 +16,6 @@ proxies:
     headers:
       Host: 45.144.234.157
     path: /vless
-  country: FI
-- name: FI_VLESS_443_907
-  server: a7dc6bg.pl7.nodegate.club
-  port: 443
-  type: vless
-  uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
-  tls: true
-  reality-opts:
-    public-key: e_DBXMJpVp1FfGFvggVtOIrwXmQQQ7s7Hitd5qAah1U
-    short-id: 2e09998233273745
-  servername: a7dc6bg.pl7.nodegate.club
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-  country: FI
-- name: FI_VLESS_8009_419
-  type: vless
-  network: tcp
-  server: 46.62.152.237
-  port: 8009
-  uuid: d5d738da-85e7-5ed0-fad0-491488c77ccf
-  servername: hy.cksurge.ir
-  skip-cert-verify: false
-  tls: true
-  udp: true
-  tfo: false
-  client-fingerprint: chrome
-  flow: ''
   country: FI
 proxy-groups:
 - name: 🚀 节点选择
@@ -58,9 +30,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - FI_VLESS_14430_356
-  - FI_VLESS_443_907
-  - FI_VLESS_8009_419
+  - FI_VLESS_14430_378
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -73,9 +43,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - FI_VLESS_14430_356
-  - FI_VLESS_8009_419
-  - FI_VLESS_443_907
+  - FI_VLESS_14430_378
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -87,9 +55,7 @@ proxy-groups:
 - name: 🌍 FI
   type: url-test
   proxies:
-  - FI_VLESS_14430_356
-  - FI_VLESS_443_907
-  - FI_VLESS_8009_419
+  - FI_VLESS_14430_378
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

@@ -5,19 +5,12 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: VN_VLESS_2086_560
+- name: VN_VLESS_2086_580
   port: 2086
   server: 150.95.109.109
   tls: false
   type: vless
   uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
-  country: VN
-- name: VN_HTTP_443_1011
-  port: 443
-  server: 14.225.71.128
-  skip-cert-verify: true
-  tls: true
-  type: http
   country: VN
 proxy-groups:
 - name: 🚀 节点选择
@@ -32,8 +25,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - VN_VLESS_2086_560
-  - VN_HTTP_443_1011
+  - VN_VLESS_2086_580
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -46,8 +38,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - VN_VLESS_2086_560
-  - VN_HTTP_443_1011
+  - VN_VLESS_2086_580
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -59,8 +50,7 @@ proxy-groups:
 - name: 🌍 VN
   type: url-test
   proxies:
-  - VN_VLESS_2086_560
-  - VN_HTTP_443_1011
+  - VN_VLESS_2086_580
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

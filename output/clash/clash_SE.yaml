@@ -5,7 +5,15 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: SE_HYSTERIA2_443_498
+- name: SE_HYSTERIA2_443_378
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  port: 443
+  server: 2.27.23.242
+  sni: se-reserv.alderfield.apruxdomain.xyz
+  tls: false
+  type: hysteria2
+  country: SE
+- name: SE_HYSTERIA2_443_512
   password: d4ca9415f0eac7897472e1e5b86d2e96
   port: 443
   server: promo.betust.net
@@ -14,49 +22,39 @@ proxies:
   type: hysteria2
   country: SE
 - cipher: aes-256-gcm
-  name: SE_SS_19999_222
+  name: SE_SS_19999_232
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 138.199.55.243
   type: ss
   country: SE
-- name: SE_VLESS_14430_2406
-  network: ws
-  port: 14430
-  server: 5.178.109.174
-  tls: false
-  type: vless
-  uuid: 80de563a-cac8-40ea-8cb0-4cb082dd92f9
-  ws-opts:
-    headers:
-      Host: 5.178.109.174
-    path: /vless
-  country: SE
-- name: SE_VLESS_443_326
-  server: 94.185.83.38
+- name: SE_TROJAN_443_1354
+  server: 89.22.233.52
   port: 443
-  type: vless
-  uuid: e7fcb8cf-318b-0002-bf77-890dda2ca769
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 6VMgXXhZdJCiOG05EyK_zTHh00kpFGrZJeZIEPgqhjY
-    short-id: 1c3e8241a8743df9
-  servername: key-master-saver.com
-  client-fingerprint: chrome
-  network: tcp
+  type: trojan
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: uuu-2-8uuu.ccc3cosmo.top
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /images
+    headers:
+      Host: uuu-2-8uuu.ccc3cosmo.top
   udp: true
   country: SE
-- name: SE_VMESS_1270_335
-  type: vmess
-  network: tcp
-  server: 62.93.166.184
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
+- name: SE_VLESS_443_1313
+  type: vless
+  server: 70.34.214.205
+  port: 443
+  uuid: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  network: ws
   tls: true
-  alterId: 0
-  cipher: auto
+  servername: eeeccc.ttttlefjljl.xyz
+  client-fingerprint: chrome
+  ws-opts:
+    path: /images
+    headers:
+      Host: eeeccc.ttttlefjljl.xyz
   country: SE
 proxy-groups:
 - name: 🚀 节点选择
@@ -71,11 +69,11 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SE_HYSTERIA2_443_498
-  - SE_SS_19999_222
-  - SE_VLESS_14430_2406
-  - SE_VLESS_443_326
-  - SE_VMESS_1270_335
+  - SE_HYSTERIA2_443_378
+  - SE_HYSTERIA2_443_512
+  - SE_SS_19999_232
+  - SE_TROJAN_443_1354
+  - SE_VLESS_443_1313
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -88,11 +86,11 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SE_SS_19999_222
-  - SE_VLESS_443_326
-  - SE_VMESS_1270_335
-  - SE_HYSTERIA2_443_498
-  - SE_VLESS_14430_2406
+  - SE_SS_19999_232
+  - SE_HYSTERIA2_443_378
+  - SE_HYSTERIA2_443_512
+  - SE_VLESS_443_1313
+  - SE_TROJAN_443_1354
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -104,11 +102,11 @@ proxy-groups:
 - name: 🌍 SE
   type: url-test
   proxies:
-  - SE_HYSTERIA2_443_498
-  - SE_SS_19999_222
-  - SE_VLESS_14430_2406
-  - SE_VLESS_443_326
-  - SE_VMESS_1270_335
+  - SE_HYSTERIA2_443_378
+  - SE_HYSTERIA2_443_512
+  - SE_SS_19999_232
+  - SE_TROJAN_443_1354
+  - SE_VLESS_443_1313
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
