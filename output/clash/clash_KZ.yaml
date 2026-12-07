@@ -5,20 +5,19 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: KZ_VLESS_443_950
+- name: KZ_VLESS_8443_470
   type: vless
-  network: grpc
-  server: 46.247.41.18
-  port: 443
-  uuid: 81c91c05-179f-4b87-95ca-3306677fb310
-  servername: g-it-3.newdomainreska.beer
+  network: tcp
+  server: 196.198.111.212
+  port: 8443
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
   tls: true
   udp: true
-  client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: g3x
-  encryption: none
-  xudp: true
+  tfo: false
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
   country: KZ
 proxy-groups:
 - name: 🚀 节点选择
@@ -33,7 +32,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - KZ_VLESS_443_950
+  - KZ_VLESS_8443_470
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -46,7 +45,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - KZ_VLESS_443_950
+  - KZ_VLESS_8443_470
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -58,7 +57,7 @@ proxy-groups:
 - name: 🌍 KZ
   type: url-test
   proxies:
-  - KZ_VLESS_443_950
+  - KZ_VLESS_8443_470
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

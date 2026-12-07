@@ -5,7 +5,35 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: NL_HYSTERIA2_42848_272
+- name: NL_VMESS_1270_266
+  type: vmess
+  network: tcp
+  server: 209.38.42.238
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: NL
+- name: NL_VLESS_443_497
+  type: vless
+  network: ws
+  server: fr-free.fastestrelay.com
+  port: 443
+  uuid: 364D2D52-E61E-4E52-80EC-2BC6BDF15349
+  servername: fr-free.fastestrelay.com
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  flow: ''
+  ws-opts:
+    headers:
+      Host: fr-free.fastestrelay.com
+    path: /700gvl?ed
+  country: NL
+- name: NL_HYSTERIA2_42848_263
   password: 04920673-035c-410d-94e4-5b1469d3fb6f
   port: 42848
   server: 171.22.183.158
@@ -14,7 +42,49 @@ proxies:
   tls: false
   type: hysteria2
   country: NL
-- name: NL_HTTP_9002_397
+- name: NL_HTTP_9002_380
+  password: 'null'
+  port: 9002
+  server: 84.17.47.148
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: 'null'
+  country: NL
+- name: NL_HTTP_443_380
+  port: 443
+  server: 149.36.51.129
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: NL
+- name: NL_HTTP_9002_382
+  port: 9002
+  server: 84.17.47.124
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: NL
+- name: NL_HTTP_443_375
+  password: 'null'
+  port: 443
+  server: 185.140.209.235
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+  country: NL
+- name: NL_HTTP_9002_384
+  port: 9002
+  server: 84.17.47.149
+  skip-cert-verify: true
+  tls: true
+  type: http
+  country: NL
+- name: NL_HTTP_9002_392
   password: 'null'
   port: 9002
   server: 84.17.47.125
@@ -24,58 +94,25 @@ proxies:
   udp: true
   username: 'null'
   country: NL
-- name: NL_HTTP_9002_403
-  password: None
-  port: 9002
-  server: 84.17.47.148
-  skip-cert-verify: true
-  tls: true
-  type: http
+- type: ss
+  name: NL_SS_8080_206
+  server: 193.29.139.168
+  port: 8080
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  cipher: chacha20-ietf-poly1305
   udp: true
+  tls: false
+  skip-cert-verify: false
   country: NL
-- name: NL_HTTP_9002_416
-  port: 9002
-  server: 84.17.47.124
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: NL
-- name: NL_HTTP_9002_391
+- name: NL_HTTP_9002_386
   password: 'null'
   port: 9002
   server: 84.17.47.147
   skip-cert-verify: true
-  sni: 84.17.47.147
   tls: true
   type: http
   udp: true
   username: 'null'
-  country: NL
-- cipher: chacha20-ietf-poly1305
-  name: NL_SS_1080_931
-  password: h4DvY5AJqopnzop4dSuyaegyGqOKNkNz
-  port: 1080
-  server: 213.176.16.147
-  type: ss
-  udp: true
-  country: NL
-- name: NL_HTTP_443_378
-  port: 443
-  server: 149.36.51.129
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: NL
-- name: NL_HTTP_9002_381
-  password: None
-  port: 9002
-  server: 84.17.47.149
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
   country: NL
 - name: NL_HTTP_9002_394
   password: None
@@ -86,54 +123,35 @@ proxies:
   type: http
   udp: true
   country: NL
-- name: NL_VLESS_443_459
-  server: c2a3fcg.de27.hopnode.icu
+- type: ss
+  name: NL_SS_443_198
+  server: 193.29.139.235
   port: 443
-  type: vless
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  tls: true
-  reality-opts:
-    public-key: l9xUk5kMSafuW-cA6mn1lGqS4cgIL58RP-zv90C3j1s
-    short-id: 54a479e84023e8c0
-  servername: c2a3fcg.de27.hopnode.icu
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: 7b9452553f64
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  cipher: chacha20-ietf-poly1305
   udp: true
+  tls: false
+  skip-cert-verify: false
   country: NL
-- name: NL_VLESS_443_640
-  server: 13.141.36.136
+- type: ss
+  name: NL_SS_443_175
+  server: 108.181.124.226
   port: 443
-  type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  reality-opts:
-    public-key: dtO7khFLUkpFDQOtNzo4Th4hJKLoPSY2VtD_9k4Hgiw
-    short-id: 7b2b1a14a6e0630d
-  servername: fc82dfx.nl8.h1clayd.click
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /0616f2d729aa
-    host: fc82dfx.nl8.h1clayd.click
-    mode: auto
+  password: 6daLqV3AjUb3
+  cipher: chacha20-ietf-poly1305
   udp: true
+  tls: false
+  skip-cert-verify: false
   country: NL
-- name: NL_VLESS_443_1125
-  type: vless
-  server: 72.56.99.67
-  port: 443
-  uuid: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  network: ws
-  tls: true
-  servername: eeeccc.ttttlefjljl.xyz
-  client-fingerprint: chrome
-  ws-opts:
-    path: /images
-    headers:
-      Host: eeeccc.ttttlefjljl.xyz
+- type: ss
+  name: NL_SS_8080_452
+  server: 193.29.139.234
+  port: 8080
+  password: 4a2rfixophdjffa8KVA4Aa
+  cipher: chacha20-ietf-poly1305
+  udp: true
+  tls: false
+  skip-cert-verify: false
   country: NL
 proxy-groups:
 - name: 🚀 节点选择
@@ -148,18 +166,21 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - NL_HYSTERIA2_42848_272
-  - NL_HTTP_9002_397
-  - NL_HTTP_9002_403
-  - NL_HTTP_9002_416
-  - NL_HTTP_9002_391
-  - NL_SS_1080_931
-  - NL_HTTP_443_378
-  - NL_HTTP_9002_381
+  - NL_VMESS_1270_266
+  - NL_VLESS_443_497
+  - NL_HYSTERIA2_42848_263
+  - NL_HTTP_9002_380
+  - NL_HTTP_443_380
+  - NL_HTTP_9002_382
+  - NL_HTTP_443_375
+  - NL_HTTP_9002_384
+  - NL_HTTP_9002_392
+  - NL_SS_8080_206
+  - NL_HTTP_9002_386
   - NL_HTTP_9002_394
-  - NL_VLESS_443_459
-  - NL_VLESS_443_640
-  - NL_VLESS_443_1125
+  - NL_SS_443_198
+  - NL_SS_443_175
+  - NL_SS_8080_452
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -172,18 +193,21 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - NL_HYSTERIA2_42848_272
-  - NL_HTTP_443_378
-  - NL_HTTP_9002_381
-  - NL_HTTP_9002_391
+  - NL_SS_443_175
+  - NL_SS_443_198
+  - NL_SS_8080_206
+  - NL_HYSTERIA2_42848_263
+  - NL_VMESS_1270_266
+  - NL_HTTP_443_375
+  - NL_HTTP_9002_380
+  - NL_HTTP_443_380
+  - NL_HTTP_9002_382
+  - NL_HTTP_9002_384
+  - NL_HTTP_9002_386
+  - NL_HTTP_9002_392
   - NL_HTTP_9002_394
-  - NL_HTTP_9002_397
-  - NL_HTTP_9002_403
-  - NL_HTTP_9002_416
-  - NL_VLESS_443_459
-  - NL_VLESS_443_640
-  - NL_SS_1080_931
-  - NL_VLESS_443_1125
+  - NL_SS_8080_452
+  - NL_VLESS_443_497
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -195,18 +219,21 @@ proxy-groups:
 - name: 🌍 NL
   type: url-test
   proxies:
-  - NL_HYSTERIA2_42848_272
-  - NL_HTTP_9002_397
-  - NL_HTTP_9002_403
-  - NL_HTTP_9002_416
-  - NL_HTTP_9002_391
-  - NL_SS_1080_931
-  - NL_HTTP_443_378
-  - NL_HTTP_9002_381
+  - NL_VMESS_1270_266
+  - NL_VLESS_443_497
+  - NL_HYSTERIA2_42848_263
+  - NL_HTTP_9002_380
+  - NL_HTTP_443_380
+  - NL_HTTP_9002_382
+  - NL_HTTP_443_375
+  - NL_HTTP_9002_384
+  - NL_HTTP_9002_392
+  - NL_SS_8080_206
+  - NL_HTTP_9002_386
   - NL_HTTP_9002_394
-  - NL_VLESS_443_459
-  - NL_VLESS_443_640
-  - NL_VLESS_443_1125
+  - NL_SS_443_198
+  - NL_SS_443_175
+  - NL_SS_8080_452
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

@@ -5,15 +5,15 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: TH_SOCKS5_62000_1276
-  password: YlRoWvE0dL_cUqS94wPeKnA4
-  port: 62000
-  server: 87.84.49.206
+- name: TH_SOCKS5_42000_1277
+  password: VAwyJQX0iKMJiyCw5UVK9wGH
+  port: 42000
+  server: 103.14.164.30
   skip-cert-verify: true
   type: socks5
-  username: ks878449260d
+  username: route164JIa2CBPxfy
   country: TH
-- name: TH_SOCKS5_42000_1275
+- name: TH_SOCKS5_42000_1330
   password: VAwyJQX0iKMJiyCw5UVK9wGH
   port: 42000
   server: 103.14.164.202
@@ -34,8 +34,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - TH_SOCKS5_62000_1276
-  - TH_SOCKS5_42000_1275
+  - TH_SOCKS5_42000_1277
+  - TH_SOCKS5_42000_1330
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -48,8 +48,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - TH_SOCKS5_42000_1275
-  - TH_SOCKS5_62000_1276
+  - TH_SOCKS5_42000_1277
+  - TH_SOCKS5_42000_1330
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -61,8 +61,8 @@ proxy-groups:
 - name: 🌍 TH
   type: url-test
   proxies:
-  - TH_SOCKS5_62000_1276
-  - TH_SOCKS5_42000_1275
+  - TH_SOCKS5_42000_1277
+  - TH_SOCKS5_42000_1330
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
