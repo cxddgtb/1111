@@ -5,21 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: SE_VLESS_14430_343
-  type: vless
-  server: 5.178.109.174
-  port: 14430
-  uuid: 80de563a-cac8-40ea-8cb0-4cb082dd92f9
-  network: ws
-  tls: false
-  servername: ''
-  client-fingerprint: chrome
-  ws-opts:
-    path: /vless
-    headers:
-      Host: 5.178.109.174
-  country: SE
-- name: SE_VMESS_1270_349
+- name: SE_VMESS_1270_512
   type: vmess
   network: tcp
   server: 62.93.166.184
@@ -30,7 +16,24 @@ proxies:
   alterId: 0
   cipher: auto
   country: SE
-- name: SE_HYSTERIA2_443_267
+- name: SE_VLESS_443_1011
+  type: vless
+  network: ws
+  server: 177.3.209.36
+  port: 443
+  uuid: 31bb50c4-06cf-43f0-a599-71cc3e76dc10
+  servername: se3.mmgse.dynv6.net
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  ws-opts:
+    headers:
+      Host: se3.mmgse.dynv6.net
+    path: /ws-direct-se3
+  country: SE
+- name: SE_HYSTERIA2_443_456
   password: d4ca9415f0eac7897472e1e5b86d2e96
   port: 443
   server: 50.7.38.243
@@ -39,7 +42,7 @@ proxies:
   tls: false
   type: hysteria2
   country: SE
-- name: SE_HYSTERIA2_443_408
+- name: SE_HYSTERIA2_443_756
   password: d4ca9415f0eac7897472e1e5b86d2e96
   port: 443
   server: promo.betust.net
@@ -48,11 +51,35 @@ proxies:
   type: hysteria2
   country: SE
 - cipher: aes-256-gcm
-  name: SE_SS_19999_234
+  name: SE_SS_19999_361
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 138.199.55.243
   type: ss
+  country: SE
+- name: SE_HTTP_443_657
+  port: 443
+  server: 149.50.216.65
+  skip-cert-verify: true
+  tls: true
+  type: http
+  country: SE
+- name: SE_HTTP_8443_758
+  port: 8443
+  server: 77.221.136.60
+  skip-cert-verify: true
+  tls: true
+  type: http
+  country: SE
+- auth: 7ce0ea0c-34d8-4e4b-b4ed-cac22487e158
+  name: SE_HYSTERIA2_14443_686
+  password: 7ce0ea0c-34d8-4e4b-b4ed-cac22487e158
+  port: 14443
+  server: nl.angelinavpn.com
+  skip-cert-verify: true
+  sni: top8hs.online
+  tls: false
+  type: hysteria2
   country: SE
 proxy-groups:
 - name: 🚀 节点选择
@@ -67,11 +94,14 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SE_VLESS_14430_343
-  - SE_VMESS_1270_349
-  - SE_HYSTERIA2_443_267
-  - SE_HYSTERIA2_443_408
-  - SE_SS_19999_234
+  - SE_VMESS_1270_512
+  - SE_VLESS_443_1011
+  - SE_HYSTERIA2_443_456
+  - SE_HYSTERIA2_443_756
+  - SE_SS_19999_361
+  - SE_HTTP_443_657
+  - SE_HTTP_8443_758
+  - SE_HYSTERIA2_14443_686
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -84,11 +114,14 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SE_SS_19999_234
-  - SE_HYSTERIA2_443_267
-  - SE_VLESS_14430_343
-  - SE_VMESS_1270_349
-  - SE_HYSTERIA2_443_408
+  - SE_SS_19999_361
+  - SE_HYSTERIA2_443_456
+  - SE_VMESS_1270_512
+  - SE_HTTP_443_657
+  - SE_HYSTERIA2_14443_686
+  - SE_HYSTERIA2_443_756
+  - SE_HTTP_8443_758
+  - SE_VLESS_443_1011
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -100,11 +133,14 @@ proxy-groups:
 - name: 🌍 SE
   type: url-test
   proxies:
-  - SE_VLESS_14430_343
-  - SE_VMESS_1270_349
-  - SE_HYSTERIA2_443_267
-  - SE_HYSTERIA2_443_408
-  - SE_SS_19999_234
+  - SE_VMESS_1270_512
+  - SE_VLESS_443_1011
+  - SE_HYSTERIA2_443_456
+  - SE_HYSTERIA2_443_756
+  - SE_SS_19999_361
+  - SE_HTTP_443_657
+  - SE_HTTP_8443_758
+  - SE_HYSTERIA2_14443_686
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

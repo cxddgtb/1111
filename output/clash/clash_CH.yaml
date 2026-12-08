@@ -5,7 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: CH_VMESS_1270_313
+- name: CH_VMESS_1270_505
   type: vmess
   network: tcp
   server: 186.190.215.4
@@ -16,36 +16,22 @@ proxies:
   alterId: 0
   cipher: auto
   country: CH
-- name: CH_VLESS_443_1844
-  type: vless
-  server: 194.147.173.117
-  port: 443
-  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
-  network: ws
-  tls: true
-  servername: uk1.connectsuite.org
-  client-fingerprint: chrome
-  ws-opts:
-    path: /cdn-cgi/ws
-    headers:
-      Host: uk1.connectsuite.org
-  country: CH
 - cipher: aes-256-gcm
-  name: CH_SS_19999_206
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 23.166.88.127
-  type: ss
-  country: CH
-- cipher: aes-256-gcm
-  name: CH_SS_19999_206_2
+  name: CH_SS_19999_337
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 186.190.215.251
   type: ss
   country: CH
 - cipher: aes-256-gcm
-  name: CH_SS_19999_204
+  name: CH_SS_19999_350
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 23.166.88.127
+  type: ss
+  country: CH
+- cipher: aes-256-gcm
+  name: CH_SS_19999_380
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 79.127.184.104
@@ -64,11 +50,10 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - CH_VMESS_1270_313
-  - CH_VLESS_443_1844
-  - CH_SS_19999_206
-  - CH_SS_19999_206_2
-  - CH_SS_19999_204
+  - CH_VMESS_1270_505
+  - CH_SS_19999_337
+  - CH_SS_19999_350
+  - CH_SS_19999_380
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -81,11 +66,10 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - CH_SS_19999_204
-  - CH_SS_19999_206
-  - CH_SS_19999_206_2
-  - CH_VMESS_1270_313
-  - CH_VLESS_443_1844
+  - CH_SS_19999_337
+  - CH_SS_19999_350
+  - CH_SS_19999_380
+  - CH_VMESS_1270_505
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -97,11 +81,10 @@ proxy-groups:
 - name: 🌍 CH
   type: url-test
   proxies:
-  - CH_VMESS_1270_313
-  - CH_VLESS_443_1844
-  - CH_SS_19999_206
-  - CH_SS_19999_206_2
-  - CH_SS_19999_204
+  - CH_VMESS_1270_505
+  - CH_SS_19999_337
+  - CH_SS_19999_350
+  - CH_SS_19999_380
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

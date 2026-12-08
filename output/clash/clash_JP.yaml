@@ -5,21 +5,63 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
+- type: vless
+  name: JP_VLESS_443_328
+  server: 23.175.24.80
+  port: 443
+  uuid: 1666cdd5-b83f-4dfd-bc46-3af4325e5d87
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.apple.com
+  sni: www.apple.com
+  skip-cert-verify: false
+  client-fingerprint: safari
+  reality-opts:
+    public-key: Nb6KtUoSPcJeZHjPLVto3FRbS3nhNrHRT_0_7H9h-QE
+    short-id: 9c29d5bf24cadfba
+  country: JP
+- type: ss
+  name: JP_SS_5555_210
+  server: 8.216.8.135
+  port: 5555
+  password: '123456'
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  country: JP
+- type: hysteria2
+  name: JP_HYSTERIA2_443_340
+  server: tk-006.xiaoxiaobujidao.xyz
+  port: 443
+  password: ff664ac3-e1e8-4d3a-aa47-b76b89a1930e
+  udp: true
+  servername: tk-006.xiaoxiaobujidao.xyz
+  sni: tk-006.xiaoxiaobujidao.xyz
+  skip-cert-verify: false
+  country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_330
+  name: JP_SS_5555_209
   password: '123456'
   port: 5555
   server: 47.245.40.193
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_80_356
+  name: JP_SS_80_391
   password: 3eOFeNssde7PYYMv
   port: 80
   server: 84.247.155.196
   type: ss
   country: JP
-- name: JP_SOCKS5_42000_1311
+- name: JP_HTTP_443_574
+  port: 443
+  server: fan.571589.xyz
+  tls: true
+  type: http
+  country: JP
+- name: JP_SOCKS5_42000_555
   password: J5rM2xL9
   port: 42000
   server: 103.248.150.238
@@ -27,33 +69,13 @@ proxies:
   type: socks5
   username: tB4vN7qP
   country: JP
-- name: JP_SOCKS5_42000_1302
+- name: JP_SOCKS5_42000_554
   password: EGJDy5Kg
   port: 42000
   server: 103.248.150.50
   skip-cert-verify: true
   type: socks5
   username: paZFN3JA
-  country: JP
-- type: ss
-  name: JP_SS_5555_331
-  server: 47.91.15.175
-  port: 5555
-  password: '123456'
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: JP
-- type: ss
-  name: JP_SS_443_488
-  server: 84.247.155.196
-  port: 443
-  password: 3eOFeNssde7PYYMv
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
   country: JP
 proxy-groups:
 - name: 🚀 节点选择
@@ -68,12 +90,14 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - JP_SS_5555_330
-  - JP_SS_80_356
-  - JP_SOCKS5_42000_1311
-  - JP_SOCKS5_42000_1302
-  - JP_SS_5555_331
-  - JP_SS_443_488
+  - JP_VLESS_443_328
+  - JP_SS_5555_210
+  - JP_HYSTERIA2_443_340
+  - JP_SS_5555_209
+  - JP_SS_80_391
+  - JP_HTTP_443_574
+  - JP_SOCKS5_42000_555
+  - JP_SOCKS5_42000_554
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -86,12 +110,14 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - JP_SS_5555_330
-  - JP_SS_5555_331
-  - JP_SS_80_356
-  - JP_SS_443_488
-  - JP_SOCKS5_42000_1302
-  - JP_SOCKS5_42000_1311
+  - JP_SS_5555_209
+  - JP_SS_5555_210
+  - JP_VLESS_443_328
+  - JP_HYSTERIA2_443_340
+  - JP_SS_80_391
+  - JP_SOCKS5_42000_554
+  - JP_SOCKS5_42000_555
+  - JP_HTTP_443_574
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -103,12 +129,14 @@ proxy-groups:
 - name: 🌍 JP
   type: url-test
   proxies:
-  - JP_SS_5555_330
-  - JP_SS_80_356
-  - JP_SOCKS5_42000_1311
-  - JP_SOCKS5_42000_1302
-  - JP_SS_5555_331
-  - JP_SS_443_488
+  - JP_VLESS_443_328
+  - JP_SS_5555_210
+  - JP_HYSTERIA2_443_340
+  - JP_SS_5555_209
+  - JP_SS_80_391
+  - JP_HTTP_443_574
+  - JP_SOCKS5_42000_555
+  - JP_SOCKS5_42000_554
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

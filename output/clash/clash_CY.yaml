@@ -5,26 +5,20 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: CY_HTTP_9443_545
-  port: 9443
-  server: 46.199.75.105
-  skip-cert-verify: true
-  tls: true
-  type: http
-  country: CY
-- name: CY_VLESS_443_1998
-  server: e60764t.pl2.safetunn.shop
+- type: vless
+  name: CY_VLESS_443_2232
+  server: 45.15.179.54
   port: 443
-  type: vless
-  uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
-  tls: true
-  reality-opts:
-    public-key: PELR6pxfhmhxKDgNzqGSF8TmZvlPs4qTzy6kPHcfDxU
-    short-id: e28362d4f89cc20d
-  servername: e60764t.pl2.safetunn.shop
-  client-fingerprint: chrome
-  network: tcp
+  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
   udp: true
+  tls: true
+  servername: bdc5a0t.lt4.h1clayd.click
+  sni: bdc5a0t.lt4.h1clayd.click
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
+    short-id: 0b7a02ad3ef5b4e3
   country: CY
 proxy-groups:
 - name: 🚀 节点选择
@@ -39,8 +33,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - CY_HTTP_9443_545
-  - CY_VLESS_443_1998
+  - CY_VLESS_443_2232
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -53,8 +46,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - CY_HTTP_9443_545
-  - CY_VLESS_443_1998
+  - CY_VLESS_443_2232
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -66,8 +58,7 @@ proxy-groups:
 - name: 🌍 CY
   type: url-test
   proxies:
-  - CY_HTTP_9443_545
-  - CY_VLESS_443_1998
+  - CY_VLESS_443_2232
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

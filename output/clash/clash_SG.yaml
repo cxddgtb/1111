@@ -5,7 +5,24 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: SG_VMESS_18000_461
+- type: vless
+  name: SG_VLESS_443_1499
+  server: 43.170.8.95
+  port: 443
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  udp: true
+  tls: true
+  servername: jp3.yohototo.top
+  sni: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: unsafe
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+  country: SG
+- name: SG_VMESS_18000_338
   type: vmess
   network: tcp
   server: 149.88.23.202
@@ -15,7 +32,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: SG
-- name: SG_VMESS_18000_462
+- name: SG_VMESS_18000_334
   type: vmess
   network: tcp
   server: 149.88.23.207
@@ -25,7 +42,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: SG
-- name: SG_VMESS_1270_688
+- name: SG_VMESS_1270_911
   type: vmess
   network: tcp
   server: 149.88.107.51
@@ -37,32 +54,25 @@ proxies:
   cipher: auto
   country: SG
 - cipher: aes-256-gcm
-  name: SG_SS_19999_463
+  name: SG_SS_19999_351
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.106.74
+  type: ss
+  country: SG
+- cipher: aes-256-gcm
+  name: SG_SS_19999_333
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 149.88.107.74
   type: ss
   country: SG
 - cipher: aes-256-gcm
-  name: SG_SS_19999_463_2
+  name: SG_SS_19999_331
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 149.88.107.47
   type: ss
-  country: SG
-- cipher: aes-256-gcm
-  name: SG_SS_19999_469
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.88.106.74
-  type: ss
-  country: SG
-- name: SG_HTTP_443_1210
-  port: 443
-  server: 154.26.139.24
-  skip-cert-verify: true
-  tls: true
-  type: http
   country: SG
 proxy-groups:
 - name: 🚀 节点选择
@@ -77,13 +87,13 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SG_VMESS_18000_461
-  - SG_VMESS_18000_462
-  - SG_VMESS_1270_688
-  - SG_SS_19999_463
-  - SG_SS_19999_463_2
-  - SG_SS_19999_469
-  - SG_HTTP_443_1210
+  - SG_VLESS_443_1499
+  - SG_VMESS_18000_338
+  - SG_VMESS_18000_334
+  - SG_VMESS_1270_911
+  - SG_SS_19999_351
+  - SG_SS_19999_333
+  - SG_SS_19999_331
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -96,13 +106,13 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SG_VMESS_18000_461
-  - SG_VMESS_18000_462
-  - SG_SS_19999_463
-  - SG_SS_19999_463_2
-  - SG_SS_19999_469
-  - SG_VMESS_1270_688
-  - SG_HTTP_443_1210
+  - SG_SS_19999_331
+  - SG_SS_19999_333
+  - SG_VMESS_18000_334
+  - SG_VMESS_18000_338
+  - SG_SS_19999_351
+  - SG_VMESS_1270_911
+  - SG_VLESS_443_1499
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -114,13 +124,13 @@ proxy-groups:
 - name: 🌍 SG
   type: url-test
   proxies:
-  - SG_VMESS_18000_461
-  - SG_VMESS_18000_462
-  - SG_VMESS_1270_688
-  - SG_SS_19999_463
-  - SG_SS_19999_463_2
-  - SG_SS_19999_469
-  - SG_HTTP_443_1210
+  - SG_VLESS_443_1499
+  - SG_VMESS_18000_338
+  - SG_VMESS_18000_334
+  - SG_VMESS_1270_911
+  - SG_SS_19999_351
+  - SG_SS_19999_333
+  - SG_SS_19999_331
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
