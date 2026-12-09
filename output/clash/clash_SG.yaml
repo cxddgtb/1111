@@ -5,24 +5,36 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- type: vless
-  name: SG_VLESS_443_1499
-  server: 43.170.8.95
-  port: 443
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  udp: true
-  tls: true
-  servername: jp3.yohototo.top
-  sni: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: unsafe
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
+- cipher: aes-256-gcm
+  name: SG_SS_19999_359
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.107.74
+  type: ss
   country: SG
-- name: SG_VMESS_18000_338
+- cipher: aes-256-gcm
+  name: SG_SS_19999_335
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.107.47
+  type: ss
+  country: SG
+- cipher: aes-256-gcm
+  name: SG_SS_19999_378
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.106.74
+  type: ss
+  country: SG
+- name: SG_SOCKS5_62000_825
+  password: c0a34a
+  port: 62000
+  server: 66.80.2.252
+  skip-cert-verify: true
+  type: socks5
+  username: usereb7d
+  country: SG
+- name: SG_VMESS_18000_345
   type: vmess
   network: tcp
   server: 149.88.23.202
@@ -32,7 +44,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: SG
-- name: SG_VMESS_18000_334
+- name: SG_VMESS_18000_358
   type: vmess
   network: tcp
   server: 149.88.23.207
@@ -41,38 +53,6 @@ proxies:
   udp: true
   alterId: 0
   cipher: auto
-  country: SG
-- name: SG_VMESS_1270_911
-  type: vmess
-  network: tcp
-  server: 149.88.107.51
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: SG
-- cipher: aes-256-gcm
-  name: SG_SS_19999_351
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.88.106.74
-  type: ss
-  country: SG
-- cipher: aes-256-gcm
-  name: SG_SS_19999_333
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.88.107.74
-  type: ss
-  country: SG
-- cipher: aes-256-gcm
-  name: SG_SS_19999_331
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.88.107.47
-  type: ss
   country: SG
 proxy-groups:
 - name: 🚀 节点选择
@@ -87,13 +67,12 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SG_VLESS_443_1499
-  - SG_VMESS_18000_338
-  - SG_VMESS_18000_334
-  - SG_VMESS_1270_911
-  - SG_SS_19999_351
-  - SG_SS_19999_333
-  - SG_SS_19999_331
+  - SG_SS_19999_359
+  - SG_SS_19999_335
+  - SG_SS_19999_378
+  - SG_SOCKS5_62000_825
+  - SG_VMESS_18000_345
+  - SG_VMESS_18000_358
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -106,13 +85,12 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SG_SS_19999_331
-  - SG_SS_19999_333
-  - SG_VMESS_18000_334
-  - SG_VMESS_18000_338
-  - SG_SS_19999_351
-  - SG_VMESS_1270_911
-  - SG_VLESS_443_1499
+  - SG_SS_19999_335
+  - SG_VMESS_18000_345
+  - SG_VMESS_18000_358
+  - SG_SS_19999_359
+  - SG_SS_19999_378
+  - SG_SOCKS5_62000_825
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -124,13 +102,12 @@ proxy-groups:
 - name: 🌍 SG
   type: url-test
   proxies:
-  - SG_VLESS_443_1499
-  - SG_VMESS_18000_338
-  - SG_VMESS_18000_334
-  - SG_VMESS_1270_911
-  - SG_SS_19999_351
-  - SG_SS_19999_333
-  - SG_SS_19999_331
+  - SG_SS_19999_359
+  - SG_SS_19999_335
+  - SG_SS_19999_378
+  - SG_SOCKS5_62000_825
+  - SG_VMESS_18000_345
+  - SG_VMESS_18000_358
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
