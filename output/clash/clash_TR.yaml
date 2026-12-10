@@ -5,15 +5,22 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- type: ss
-  name: TR_SS_443_492
-  server: 194.87.41.228
-  port: 443
-  password: JU2q16VbzePsdasZEbPXWT
-  cipher: chacha20-ietf-poly1305
-  udp: true
+- name: TR_VLESS_8443_1617
+  type: vless
+  network: http
+  server: tr.subscriptionservice.ir
+  port: 8443
+  uuid: 3e45751e-f658-4de4-a2da-66a2f0f18cee
   tls: false
-  skip-cert-verify: false
+  udp: true
+  encryption: mlkem768x25519plus.native.0rtt.i-mCIgozdUXjdnvwa_1h7C1tM-A4lq45e1XfJTCQawk
+  http-opts:
+    headers:
+      Host:
+      - play.googleapis.com
+    method: GET
+    path:
+    - /
   country: TR
 proxy-groups:
 - name: 🚀 节点选择
@@ -28,7 +35,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - TR_SS_443_492
+  - TR_VLESS_8443_1617
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -41,7 +48,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - TR_SS_443_492
+  - TR_VLESS_8443_1617
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -53,7 +60,7 @@ proxy-groups:
 - name: 🌍 TR
   type: url-test
   proxies:
-  - TR_SS_443_492
+  - TR_VLESS_8443_1617
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

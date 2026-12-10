@@ -5,22 +5,58 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- cipher: aes-256-gcm
-  name: CH_SS_19999_337
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 23.166.88.127
-  type: ss
+- name: CH_VLESS_48115_409
+  type: vless
+  network: grpc
+  server: 138.124.86.230
+  port: 48115
+  uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
+  servername: 138-124-86-230.sslip.io
+  tls: true
+  client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: 138-124-86-230-sslip-io
+  country: CH
+- name: CH_VMESS_1270_368
+  type: vmess
+  network: tcp
+  server: 186.190.215.4
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: CH
+- name: CH_VLESS_29004_745
+  type: vless
+  network: xhttp
+  server: ch4.timingsupport.ir
+  port: 29004
+  uuid: 9eb74f46-a4d2-4776-8298-35b6dbb218e4
+  servername: chtls.timingsupport.ir
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
   country: CH
 - cipher: aes-256-gcm
-  name: CH_SS_19999_332
+  name: CH_SS_19999_235
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 186.190.215.251
   type: ss
   country: CH
 - cipher: aes-256-gcm
-  name: CH_SS_19999_337_2
+  name: CH_SS_19999_246
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 23.166.88.127
+  type: ss
+  country: CH
+- cipher: aes-256-gcm
+  name: CH_SS_19999_270
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 79.127.184.104
@@ -39,9 +75,12 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - CH_SS_19999_337
-  - CH_SS_19999_332
-  - CH_SS_19999_337_2
+  - CH_VLESS_48115_409
+  - CH_VMESS_1270_368
+  - CH_VLESS_29004_745
+  - CH_SS_19999_235
+  - CH_SS_19999_246
+  - CH_SS_19999_270
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -54,9 +93,12 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - CH_SS_19999_332
-  - CH_SS_19999_337
-  - CH_SS_19999_337_2
+  - CH_SS_19999_235
+  - CH_SS_19999_246
+  - CH_SS_19999_270
+  - CH_VMESS_1270_368
+  - CH_VLESS_48115_409
+  - CH_VLESS_29004_745
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -68,9 +110,12 @@ proxy-groups:
 - name: 🌍 CH
   type: url-test
   proxies:
-  - CH_SS_19999_337
-  - CH_SS_19999_332
-  - CH_SS_19999_337_2
+  - CH_VLESS_48115_409
+  - CH_VMESS_1270_368
+  - CH_VLESS_29004_745
+  - CH_SS_19999_235
+  - CH_SS_19999_246
+  - CH_SS_19999_270
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

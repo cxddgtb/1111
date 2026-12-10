@@ -5,36 +5,17 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- cipher: aes-256-gcm
-  name: SG_SS_19999_359
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.88.107.74
-  type: ss
-  country: SG
-- cipher: aes-256-gcm
-  name: SG_SS_19999_335
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.88.107.47
-  type: ss
-  country: SG
-- cipher: aes-256-gcm
-  name: SG_SS_19999_378
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.88.106.74
-  type: ss
-  country: SG
-- name: SG_SOCKS5_62000_825
-  password: c0a34a
-  port: 62000
-  server: 66.80.2.252
+- name: SG_TROJAN_27110_1028
+  type: trojan
+  network: tcp
+  server: hkff.fzvip1.com
+  port: 27110
+  password: 9ec9f3de-cb43-418e-9377-22e5e404c784
   skip-cert-verify: true
-  type: socks5
-  username: usereb7d
+  udp: true
+  sni: www.biliimg.com
   country: SG
-- name: SG_VMESS_18000_345
+- name: SG_VMESS_18000_427
   type: vmess
   network: tcp
   server: 149.88.23.202
@@ -44,7 +25,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: SG
-- name: SG_VMESS_18000_358
+- name: SG_VMESS_18000_419
   type: vmess
   network: tcp
   server: 149.88.23.207
@@ -53,6 +34,70 @@ proxies:
   udp: true
   alterId: 0
   cipher: auto
+  country: SG
+- name: SG_VMESS_1270_625
+  type: vmess
+  network: tcp
+  server: 149.88.107.51
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: SG
+- alpn:
+  - h3
+  name: SG_HYSTERIA2_443_684
+  password: ff7af332-575f-4078-b4cc-0c6945a90fa6
+  port: 443
+  server: 66.90.116.144
+  sni: app.streamru30.net
+  tls: false
+  type: hysteria2
+  country: SG
+- cipher: aes-256-gcm
+  name: SG_SS_19999_420
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.106.74
+  type: ss
+  country: SG
+- cipher: aes-256-gcm
+  name: SG_SS_19999_416
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.107.47
+  type: ss
+  country: SG
+- cipher: aes-256-gcm
+  name: SG_SS_19999_475
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.107.74
+  type: ss
+  country: SG
+- down: ''
+  fingerprint: ''
+  name: SG_HYSTERIA2_443_1221
+  obfs: ''
+  obfs-password: ''
+  password: 0456b119-77f5-4262-9220-a4ce928de66a
+  port: 443
+  server: sin1.nihaoschool.space
+  skip-cert-verify: false
+  sni: sin1.nihaoschool.space
+  type: hysteria2
+  up: ''
+  country: SG
+- name: SG_HYSTERIA2_443_1203
+  server: starlink-fsg7.6send.com
+  port: 443
+  type: hysteria2
+  password: G56238Q0EQESm3j5LFzql2DR
+  auth: G56238Q0EQESm3j5LFzql2DR
+  sni: www.cloudflare.com
+  skip-cert-verify: true
   country: SG
 proxy-groups:
 - name: 🚀 节点选择
@@ -67,12 +112,16 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SG_SS_19999_359
-  - SG_SS_19999_335
-  - SG_SS_19999_378
-  - SG_SOCKS5_62000_825
-  - SG_VMESS_18000_345
-  - SG_VMESS_18000_358
+  - SG_TROJAN_27110_1028
+  - SG_VMESS_18000_427
+  - SG_VMESS_18000_419
+  - SG_VMESS_1270_625
+  - SG_HYSTERIA2_443_684
+  - SG_SS_19999_420
+  - SG_SS_19999_416
+  - SG_SS_19999_475
+  - SG_HYSTERIA2_443_1221
+  - SG_HYSTERIA2_443_1203
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -85,12 +134,16 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SG_SS_19999_335
-  - SG_VMESS_18000_345
-  - SG_VMESS_18000_358
-  - SG_SS_19999_359
-  - SG_SS_19999_378
-  - SG_SOCKS5_62000_825
+  - SG_SS_19999_416
+  - SG_VMESS_18000_419
+  - SG_SS_19999_420
+  - SG_VMESS_18000_427
+  - SG_SS_19999_475
+  - SG_VMESS_1270_625
+  - SG_HYSTERIA2_443_684
+  - SG_TROJAN_27110_1028
+  - SG_HYSTERIA2_443_1203
+  - SG_HYSTERIA2_443_1221
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -102,12 +155,16 @@ proxy-groups:
 - name: 🌍 SG
   type: url-test
   proxies:
-  - SG_SS_19999_359
-  - SG_SS_19999_335
-  - SG_SS_19999_378
-  - SG_SOCKS5_62000_825
-  - SG_VMESS_18000_345
-  - SG_VMESS_18000_358
+  - SG_TROJAN_27110_1028
+  - SG_VMESS_18000_427
+  - SG_VMESS_18000_419
+  - SG_VMESS_1270_625
+  - SG_HYSTERIA2_443_684
+  - SG_SS_19999_420
+  - SG_SS_19999_416
+  - SG_SS_19999_475
+  - SG_HYSTERIA2_443_1221
+  - SG_HYSTERIA2_443_1203
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

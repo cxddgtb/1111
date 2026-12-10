@@ -5,72 +5,10 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- auth: 9f1c560b-441f-40a4-a5fd-14b81b53838e
-  name: RO_HYSTERIA2_443_646
-  password: 9f1c560b-441f-40a4-a5fd-14b81b53838e
-  port: 443
-  server: 72.5.43.195
-  skip-cert-verify: true
-  sni: buch-3.turbo-tunnel.com
-  tls: false
-  type: hysteria2
-  country: RO
-- name: RO_HTTP_9002_878
-  password: 'null'
-  port: 9002
-  server: 193.176.84.26
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: 'null'
-  country: RO
-- name: RO_HTTP_9002_910
-  password: None
+- name: RO_HTTP_9002_597
   port: 9002
   server: 193.176.84.24
   skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: RO
-- name: RO_HTTP_9002_852
-  password: 'null'
-  port: 9002
-  server: 193.176.84.19
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: 'null'
-  country: RO
-- name: RO_HTTP_9002_869
-  password: 'null'
-  port: 9002
-  server: 193.176.84.27
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: 'null'
-  country: RO
-- name: RO_HTTP_9002_845
-  port: 9002
-  server: 193.176.84.20
-  skip-cert-verify: true
-  tls: true
-  type: http
-  country: RO
-- name: RO_HTTP_9002_786
-  port: 9002
-  server: 193.176.84.30
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: http
-  country: RO
-- name: RO_HTTP_9002_850
-  port: 9002
-  server: 193.176.84.17
-  skip-cert-verify: true
-  sni: www.bing.com
   tls: true
   type: http
   country: RO
@@ -87,14 +25,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - RO_HYSTERIA2_443_646
-  - RO_HTTP_9002_878
-  - RO_HTTP_9002_910
-  - RO_HTTP_9002_852
-  - RO_HTTP_9002_869
-  - RO_HTTP_9002_845
-  - RO_HTTP_9002_786
-  - RO_HTTP_9002_850
+  - RO_HTTP_9002_597
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -107,14 +38,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - RO_HYSTERIA2_443_646
-  - RO_HTTP_9002_786
-  - RO_HTTP_9002_845
-  - RO_HTTP_9002_850
-  - RO_HTTP_9002_852
-  - RO_HTTP_9002_869
-  - RO_HTTP_9002_878
-  - RO_HTTP_9002_910
+  - RO_HTTP_9002_597
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -126,14 +50,7 @@ proxy-groups:
 - name: 🌍 RO
   type: url-test
   proxies:
-  - RO_HYSTERIA2_443_646
-  - RO_HTTP_9002_878
-  - RO_HTTP_9002_910
-  - RO_HTTP_9002_852
-  - RO_HTTP_9002_869
-  - RO_HTTP_9002_845
-  - RO_HTTP_9002_786
-  - RO_HTTP_9002_850
+  - RO_HTTP_9002_597
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

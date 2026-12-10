@@ -5,10 +5,10 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: KZ_VLESS_8443_580
+- name: KZ_VLESS_8443_501
   type: vless
   network: tcp
-  server: 196.198.111.244
+  server: 196.198.111.197
   port: 8443
   uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
   servername: 6b128932-v4.cervantes.org.uk
@@ -19,7 +19,21 @@ proxies:
   client-fingerprint: chrome
   flow: xtls-rprx-vision
   country: KZ
-- name: KZ_VLESS_8443_1176
+- name: KZ_VLESS_8443_505
+  type: vless
+  network: tcp
+  server: 196.198.111.198
+  port: 8443
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  country: KZ
+- name: KZ_VLESS_8443_901
   type: vless
   network: tcp
   server: 196.198.111.212
@@ -32,6 +46,34 @@ proxies:
   tfo: false
   client-fingerprint: chrome
   flow: xtls-rprx-vision
+  country: KZ
+- type: vmess
+  name: KZ_VMESS_80_864
+  server: 3h-kazakhstan1.09vpn.com
+  port: 80
+  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /vmess/
+  country: KZ
+- type: vless
+  name: KZ_VLESS_8443_1239
+  server: 38.107.234.57
+  port: 8443
+  uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
+  udp: true
+  tls: true
+  servername: 3h-kazakhstan1.09vpn.com
+  sni: 3h-kazakhstan1.09vpn.com
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /vless/
   country: KZ
 proxy-groups:
 - name: 🚀 节点选择
@@ -46,8 +88,11 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - KZ_VLESS_8443_580
-  - KZ_VLESS_8443_1176
+  - KZ_VLESS_8443_501
+  - KZ_VLESS_8443_505
+  - KZ_VLESS_8443_901
+  - KZ_VMESS_80_864
+  - KZ_VLESS_8443_1239
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -60,8 +105,11 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - KZ_VLESS_8443_580
-  - KZ_VLESS_8443_1176
+  - KZ_VLESS_8443_501
+  - KZ_VLESS_8443_505
+  - KZ_VMESS_80_864
+  - KZ_VLESS_8443_901
+  - KZ_VLESS_8443_1239
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -73,8 +121,11 @@ proxy-groups:
 - name: 🌍 KZ
   type: url-test
   proxies:
-  - KZ_VLESS_8443_580
-  - KZ_VLESS_8443_1176
+  - KZ_VLESS_8443_501
+  - KZ_VLESS_8443_505
+  - KZ_VLESS_8443_901
+  - KZ_VMESS_80_864
+  - KZ_VLESS_8443_1239
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
