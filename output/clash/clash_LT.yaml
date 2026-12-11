@@ -5,17 +5,15 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- type: vless
-  name: LT_VLESS_443_2284
-  server: bdc5a0t.lt3.h1clayd.click
+- name: LT_VLESS_443_2437
+  type: vless
+  server: 185.81.164.139
   port: 443
   uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
   udp: true
   tls: true
-  servername: bdc5a0t.lt3.h1clayd.click
-  sni: bdc5a0t.lt3.h1clayd.click
-  skip-cert-verify: false
   client-fingerprint: firefox
+  servername: bdc5a0t.lt3.h1clayd.click
   reality-opts:
     public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
     short-id: 0b7a02ad3ef5b4e3
@@ -33,7 +31,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - LT_VLESS_443_2284
+  - LT_VLESS_443_2437
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -46,7 +44,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - LT_VLESS_443_2284
+  - LT_VLESS_443_2437
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -58,7 +56,7 @@ proxy-groups:
 - name: 🌍 LT
   type: url-test
   proxies:
-  - LT_VLESS_443_2284
+  - LT_VLESS_443_2437
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

@@ -5,51 +5,87 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
+- name: JP_VLESS_443_684
+  type: vless
+  network: ws
+  server: 207.65.189.9
+  port: 443
+  uuid: 57715fc4-f787-4e90-9eb2-53fa515fbf37
+  servername: spsudu.pages.dev
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  ws-opts:
+    headers:
+      Host: spsudu.pages.dev
+    path: /
+  country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_303
+  name: JP_SS_5555_322
   password: '123456'
   port: 5555
   server: 47.245.40.193
   type: ss
   country: JP
-- cipher: aes-256-gcm
-  name: JP_SS_80_423
-  password: 3eOFeNssde7PYYMv
-  port: 80
-  server: 84.247.155.196
-  type: ss
-  country: JP
-- cipher: aes-256-gcm
-  name: JP_SS_5555_294
-  password: '123456'
-  port: 5555
-  server: 8.216.8.135
-  type: ss
-  udp: true
-  country: JP
-- name: JP_TROJAN_25476_1761
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  port: 25476
-  server: ddrr2.tube-cat.com
-  skip-cert-verify: true
-  sni: r.KR3.cat.bilibili.com
-  type: trojan
-  country: JP
-- type: vless
-  name: JP_VLESS_443_435
-  server: 116.206.93.33
-  port: 443
-  uuid: 6860a77e-bade-46f9-a014-07a9d5403e1f
-  flow: xtls-rprx-vision
-  udp: true
+- name: JP_VLESS_8443_611
+  server: 151.244.134.185
+  port: 8443
+  type: vless
+  uuid: 09ed0bcd-3b5c-4b76-aa63-5ce0cf66738d
   tls: true
-  servername: www.apple.com
-  sni: www.apple.com
-  skip-cert-verify: false
-  client-fingerprint: safari
+  flow: xtls-rprx-vision
   reality-opts:
-    public-key: QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI
-    short-id: 9b395e284c122848
+    public-key: 4oWOmRsu5E2xyNBDK-uTDO4-tHwYvyEze9RD-bx35yI
+    short-id: 5b51257edbef6d67
+  servername: www.kernel.org
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  country: JP
+- name: JP_VLESS_443_652
+  server: jp-03.xinghang.org
+  port: 443
+  type: vless
+  uuid: 9954bea0-c285-466a-a202-56be02073c0a
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: Oq_lAVgXJInOOyrmsG92EIGX3kCLJN8YWWyeTz5RLTo
+    short-id: 4fef1ceba530f593
+  servername: jp-03.xinghang.org
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  country: JP
+- name: JP_VLESS_443_659
+  server: jp-04.xinghang.org
+  port: 443
+  type: vless
+  uuid: 9954bea0-c285-466a-a202-56be02073c0a
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: nEM6WTxBnW4ZABbfcJ_qOjz4gMyygybhR-RuUB6nbQo
+    short-id: 030f3e53ac56f327
+  servername: jp-04.xinghang.org
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  country: JP
+- name: JP_VLESS_443_976
+  type: vless
+  server: 62.106.70.68
+  port: 443
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  network: ws
+  tls: true
+  servername: jp3.yohototo.top
+  client-fingerprint: chrome
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
   country: JP
 proxy-groups:
 - name: 🚀 节点选择
@@ -64,11 +100,12 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - JP_SS_5555_303
-  - JP_SS_80_423
-  - JP_SS_5555_294
-  - JP_TROJAN_25476_1761
-  - JP_VLESS_443_435
+  - JP_VLESS_443_684
+  - JP_SS_5555_322
+  - JP_VLESS_8443_611
+  - JP_VLESS_443_652
+  - JP_VLESS_443_659
+  - JP_VLESS_443_976
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -81,11 +118,12 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - JP_SS_5555_294
-  - JP_SS_5555_303
-  - JP_SS_80_423
-  - JP_VLESS_443_435
-  - JP_TROJAN_25476_1761
+  - JP_SS_5555_322
+  - JP_VLESS_8443_611
+  - JP_VLESS_443_652
+  - JP_VLESS_443_659
+  - JP_VLESS_443_684
+  - JP_VLESS_443_976
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -97,11 +135,12 @@ proxy-groups:
 - name: 🌍 JP
   type: url-test
   proxies:
-  - JP_SS_5555_303
-  - JP_SS_80_423
-  - JP_SS_5555_294
-  - JP_TROJAN_25476_1761
-  - JP_VLESS_443_435
+  - JP_VLESS_443_684
+  - JP_SS_5555_322
+  - JP_VLESS_8443_611
+  - JP_VLESS_443_652
+  - JP_VLESS_443_659
+  - JP_VLESS_443_976
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

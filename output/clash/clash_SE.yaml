@@ -5,7 +5,20 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: SE_VMESS_1270_380
+- name: SE_VLESS_443_340
+  type: vless
+  server: 136.148.219.215
+  port: 443
+  uuid: d15522ca-4673-47a8-8b05-fdbb00cc2ab1
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  client-fingerprint: firefox
+  servername: samtalsrum.mooo.com
+  reality-opts:
+    public-key: W_Gh2SipeptUT6nDrxghHTWJRx4Je0A0VWEa3GZZmDc
+  country: SE
+- name: SE_VMESS_1270_358
   type: vmess
   network: tcp
   server: 62.93.166.184
@@ -16,7 +29,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: SE
-- name: SE_HYSTERIA2_443_319
+- name: SE_HYSTERIA2_443_267
   password: d4ca9415f0eac7897472e1e5b86d2e96
   port: 443
   server: 50.7.38.243
@@ -26,37 +39,11 @@ proxies:
   type: hysteria2
   country: SE
 - cipher: aes-256-gcm
-  name: SE_SS_19999_251
+  name: SE_SS_19999_248
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 138.199.55.243
   type: ss
-  country: SE
-- name: SE_HTTP_443_471
-  port: 443
-  server: 146.70.242.130
-  skip-cert-verify: true
-  sni: 146.70.242.130
-  tls: true
-  type: http
-  country: SE
-- type: vless
-  name: SE_VLESS_443_405
-  server: 88.216.130.35
-  port: 443
-  uuid: 8b557c27-da14-4947-92d5-bbb75283c1b4
-  udp: true
-  tls: true
-  servername: store.shiftsforge.com
-  sni: store.shiftsforge.com
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: YbYk6IadxlJdeIXtZdTiMYqy1rSXUpUYcKzZJKzVjRg
-    short-id: 1ffa7edc68cbee82
-  network: grpc
-  grpc-opts:
-    grpc-service-name: sync.v1.RelayService
   country: SE
 proxy-groups:
 - name: 🚀 节点选择
@@ -71,11 +58,10 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SE_VMESS_1270_380
-  - SE_HYSTERIA2_443_319
-  - SE_SS_19999_251
-  - SE_HTTP_443_471
-  - SE_VLESS_443_405
+  - SE_VLESS_443_340
+  - SE_VMESS_1270_358
+  - SE_HYSTERIA2_443_267
+  - SE_SS_19999_248
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -88,11 +74,10 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SE_SS_19999_251
-  - SE_HYSTERIA2_443_319
-  - SE_VMESS_1270_380
-  - SE_VLESS_443_405
-  - SE_HTTP_443_471
+  - SE_SS_19999_248
+  - SE_HYSTERIA2_443_267
+  - SE_VLESS_443_340
+  - SE_VMESS_1270_358
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -104,11 +89,10 @@ proxy-groups:
 - name: 🌍 SE
   type: url-test
   proxies:
-  - SE_VMESS_1270_380
-  - SE_HYSTERIA2_443_319
-  - SE_SS_19999_251
-  - SE_HTTP_443_471
-  - SE_VLESS_443_405
+  - SE_VLESS_443_340
+  - SE_VMESS_1270_358
+  - SE_HYSTERIA2_443_267
+  - SE_SS_19999_248
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

@@ -5,7 +5,23 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: FR_VMESS_1270_361
+- name: FR_VLESS_80_292
+  type: vless
+  network: ws
+  server: OV-France1.09vpn.com
+  port: 80
+  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
+  skip-cert-verify: false
+  tls: false
+  udp: true
+  encryption: none
+  packet-encoding: xudp
+  ws-opts:
+    headers:
+      Host: OV-France1.09vpn.com
+    path: /vless/
+  country: FR
+- name: FR_VMESS_1270_279
   type: vmess
   network: tcp
   server: 162.19.82.57
@@ -16,18 +32,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: FR
-- name: FR_VMESS_1270_319
-  type: vmess
-  network: tcp
-  server: 46.105.222.155
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: FR
-- name: FR_VMESS_1270_318
+- name: FR_VMESS_1270_276
   type: vmess
   network: tcp
   server: 46.105.222.156
@@ -38,7 +43,18 @@ proxies:
   alterId: 0
   cipher: auto
   country: FR
-- name: FR_VMESS_1270_307
+- name: FR_VMESS_1270_278
+  type: vmess
+  network: tcp
+  server: 46.105.222.155
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: FR
+- name: FR_VMESS_1270_279_2
   type: vmess
   network: tcp
   server: 46.105.222.157
@@ -49,7 +65,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: FR
-- name: FR_HYSTERIA2_22000_335
+- name: FR_HYSTERIA2_22000_408
   password: dongtaiwang.com
   port: 22000
   server: 62.210.124.146
@@ -62,7 +78,7 @@ proxies:
   - h3
   auth-str: dongtaiwang.com
   down: 55 Mbps
-  name: FR_HYSTERIA_24667_2080
+  name: FR_HYSTERIA_24667_2261
   port: 24667
   protocol: udp
   server: 62.210.70.191
@@ -72,142 +88,54 @@ proxies:
   up: 11 Mbps
   country: FR
 - cipher: aes-256-gcm
-  name: FR_SS_19999_215
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 167.17.64.22
-  type: ss
-  country: FR
-- cipher: aes-256-gcm
-  name: FR_SS_19999_227
+  name: FR_SS_19999_209
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 38.109.228.110
   type: ss
   country: FR
 - cipher: aes-256-gcm
-  name: FR_SS_19999_238
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 23.162.152.22
-  type: ss
-  country: FR
-- cipher: aes-256-gcm
-  name: FR_SS_19999_232
+  name: FR_SS_19999_200
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 167.17.64.27
   type: ss
   country: FR
 - cipher: aes-256-gcm
-  name: FR_SS_19999_234
+  name: FR_SS_19999_209_2
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 167.17.64.175
+  type: ss
+  country: FR
+- cipher: aes-256-gcm
+  name: FR_SS_19999_195
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 167.17.64.22
+  type: ss
+  country: FR
+- cipher: aes-256-gcm
+  name: FR_SS_19999_383
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 172.99.189.142
   type: ss
   country: FR
 - cipher: aes-256-gcm
-  name: FR_SS_19999_236
+  name: FR_SS_19999_1694
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 167.17.64.175
+  server: 23.162.152.22
   type: ss
   country: FR
-- cipher: 2022-blake3-chacha20-poly1305
-  name: FR_SS_443_274
-  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
-  port: 443
-  server: 15.237.186.144
-  type: ss
-  udp: true
-  country: FR
-- name: FR_HTTP_6103_411
+- name: FR_HTTP_6103_387
   port: 6103
   server: 87.98.174.157
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  country: FR
-- name: FR_HYSTERIA2_443_492
-  server: starlink-ffr2.251313.xyz
-  port: 443
-  type: hysteria2
-  password: 224KGDpajJ8B4SYqxtC-lfh2
-  auth: 224KGDpajJ8B4SYqxtC-lfh2
-  sni: www.cloudflare.com
-  skip-cert-verify: true
-  country: FR
-- name: FR_HYSTERIA2_443_836
-  server: starlink-ffr1.251313.xyz
-  port: 443
-  type: hysteria2
-  password: V_PzBLuAVI339iLj3pn7Opbd
-  auth: V_PzBLuAVI339iLj3pn7Opbd
-  sni: www.cloudflare.com
-  skip-cert-verify: true
-  country: FR
-- type: vless
-  name: FR_VLESS_443_361
-  server: 194.122.84.180
-  port: 443
-  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: fr3.starmy.store
-  sni: fr3.starmy.store
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 7KmX7ziCeEfp7FL1KrkPToi8LCI3HdVMq3C30_BZdj0
-    short-id: ee91aef543760cea
-  country: FR
-- type: vless
-  name: FR_VLESS_443_435
-  server: fr3.starmy.store
-  port: 443
-  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: fr3.starmy.store
-  sni: fr3.starmy.store
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 7KmX7ziCeEfp7FL1KrkPToi8LCI3HdVMq3C30_BZdj0
-    short-id: ee91aef543760cea
-  country: FR
-- type: ss
-  name: FR_SS_443_335
-  server: 35.180.210.22
-  port: 443
-  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: FR
-- type: ss
-  name: FR_SS_443_527
-  server: 15.224.222.136
-  port: 443
-  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  country: FR
-- type: ss
-  name: FR_SS_443_505
-  server: 13.38.77.84
-  port: 443
-  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  tls: false
-  skip-cert-verify: false
   country: FR
 proxy-groups:
 - name: 🚀 节点选择
@@ -222,27 +150,20 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - FR_VMESS_1270_361
-  - FR_VMESS_1270_319
-  - FR_VMESS_1270_318
-  - FR_VMESS_1270_307
-  - FR_HYSTERIA2_22000_335
-  - FR_HYSTERIA_24667_2080
-  - FR_SS_19999_215
-  - FR_SS_19999_227
-  - FR_SS_19999_238
-  - FR_SS_19999_232
-  - FR_SS_19999_234
-  - FR_SS_19999_236
-  - FR_SS_443_274
-  - FR_HTTP_6103_411
-  - FR_HYSTERIA2_443_492
-  - FR_HYSTERIA2_443_836
-  - FR_VLESS_443_361
-  - FR_VLESS_443_435
-  - FR_SS_443_335
-  - FR_SS_443_527
-  - FR_SS_443_505
+  - FR_VLESS_80_292
+  - FR_VMESS_1270_279
+  - FR_VMESS_1270_276
+  - FR_VMESS_1270_278
+  - FR_VMESS_1270_279_2
+  - FR_HYSTERIA2_22000_408
+  - FR_HYSTERIA_24667_2261
+  - FR_SS_19999_209
+  - FR_SS_19999_200
+  - FR_SS_19999_209_2
+  - FR_SS_19999_195
+  - FR_SS_19999_383
+  - FR_SS_19999_1694
+  - FR_HTTP_6103_387
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -255,27 +176,20 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - FR_SS_19999_215
-  - FR_SS_19999_227
-  - FR_SS_19999_232
-  - FR_SS_19999_234
-  - FR_SS_19999_236
-  - FR_SS_19999_238
-  - FR_SS_443_274
-  - FR_VMESS_1270_307
-  - FR_VMESS_1270_318
-  - FR_VMESS_1270_319
-  - FR_HYSTERIA2_22000_335
-  - FR_SS_443_335
-  - FR_VMESS_1270_361
-  - FR_VLESS_443_361
-  - FR_HTTP_6103_411
-  - FR_VLESS_443_435
-  - FR_HYSTERIA2_443_492
-  - FR_SS_443_505
-  - FR_SS_443_527
-  - FR_HYSTERIA2_443_836
-  - FR_HYSTERIA_24667_2080
+  - FR_SS_19999_195
+  - FR_SS_19999_200
+  - FR_SS_19999_209
+  - FR_SS_19999_209_2
+  - FR_VMESS_1270_276
+  - FR_VMESS_1270_278
+  - FR_VMESS_1270_279
+  - FR_VMESS_1270_279_2
+  - FR_VLESS_80_292
+  - FR_SS_19999_383
+  - FR_HTTP_6103_387
+  - FR_HYSTERIA2_22000_408
+  - FR_SS_19999_1694
+  - FR_HYSTERIA_24667_2261
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -287,27 +201,20 @@ proxy-groups:
 - name: 🌍 FR
   type: url-test
   proxies:
-  - FR_VMESS_1270_361
-  - FR_VMESS_1270_319
-  - FR_VMESS_1270_318
-  - FR_VMESS_1270_307
-  - FR_HYSTERIA2_22000_335
-  - FR_HYSTERIA_24667_2080
-  - FR_SS_19999_215
-  - FR_SS_19999_227
-  - FR_SS_19999_238
-  - FR_SS_19999_232
-  - FR_SS_19999_234
-  - FR_SS_19999_236
-  - FR_SS_443_274
-  - FR_HTTP_6103_411
-  - FR_HYSTERIA2_443_492
-  - FR_HYSTERIA2_443_836
-  - FR_VLESS_443_361
-  - FR_VLESS_443_435
-  - FR_SS_443_335
-  - FR_SS_443_527
-  - FR_SS_443_505
+  - FR_VLESS_80_292
+  - FR_VMESS_1270_279
+  - FR_VMESS_1270_276
+  - FR_VMESS_1270_278
+  - FR_VMESS_1270_279_2
+  - FR_HYSTERIA2_22000_408
+  - FR_HYSTERIA_24667_2261
+  - FR_SS_19999_209
+  - FR_SS_19999_200
+  - FR_SS_19999_209_2
+  - FR_SS_19999_195
+  - FR_SS_19999_383
+  - FR_SS_19999_1694
+  - FR_HTTP_6103_387
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
