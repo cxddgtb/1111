@@ -5,33 +5,46 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: RU_VLESS_443_811
+- name: RU_VLESS_443_745
+  type: vless
+  server: 80.66.79.158
+  port: 443
+  uuid: 70dbe40d-1974-49ab-a293-cf6063298321
+  udp: true
+  tls: true
+  client-fingerprint: firefox
+  servername: 90ac46t.msk1.safetunn.shop
+  reality-opts:
+    public-key: Xvy11cxX-uOLKEGpc7l-UMGuyNDPqh7xfknjsurMs24
+    short-id: ec25ece1e3a2ca63
+  country: RU
+- name: RU_VLESS_443_2083
   type: vless
   server: 45.92.143.22
   port: 443
   uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
   udp: true
   tls: true
-  client-fingerprint: chrome
+  client-fingerprint: firefox
   servername: 95e489t.pl17.hopnode.icu
   reality-opts:
     public-key: tLuVW5LqFhQhjS23o7qxFzBABF_wqm_IOz_G9oKcoz4
     short-id: 1463e3da6fb051f8
   country: RU
-- name: RU_VLESS_443_2965
+- name: RU_VLESS_443_1995
   type: vless
   server: 45.15.179.54
   port: 443
   uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
   udp: true
   tls: true
-  client-fingerprint: firefox
+  client-fingerprint: chrome
   servername: bdc5a0t.lt4.h1clayd.click
   reality-opts:
     public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
     short-id: 0b7a02ad3ef5b4e3
   country: RU
-- name: RU_HYSTERIA2_25443_1037
+- name: RU_HYSTERIA2_25443_1166
   password: BAB6yev8LDJAh6sRhyjSsAT5eXMt_bfsZ6CAM_bHTxPhLXnZRIYIGaq3RLHA9yOceCA
   port: 25443
   server: hy2.u-xo.ru
@@ -39,15 +52,89 @@ proxies:
   tls: false
   type: hysteria2
   country: RU
+- cipher: chacha20-ietf-poly1305
+  name: RU_SS_43558_797
+  password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
+  port: 43558
+  server: 130.49.189.158
+  type: ss
+  country: RU
 - auth: 41edb44c8e
-  name: RU_HYSTERIA2_11592_469
+  name: RU_HYSTERIA2_11592_608
   password: 41edb44c8e
   port: 11592
   server: 103.88.243.142
   skip-cert-verify: true
   sni: srv-17e124.21freedom.net
-  tls: false
   type: hysteria2
+  country: RU
+- client-fingerprint: chrome
+  name: RU_VLESS_443_1273
+  network: xhttp
+  port: 443
+  server: ru-nltw1.wemakecode.ru
+  servername: ru-nltw1.wemakecode.ru
+  tls: true
+  type: vless
+  udp: true
+  uuid: 8b068a65-22c3-47bc-9adf-177cb7b96b8d
+  xhttp-opts:
+    host: ru-nltw1.wemakecode.ru
+    mode: auto
+    path: /api/v2/nl-xhttp/
+  country: RU
+- name: RU_VLESS_443_1156
+  type: vless
+  server: sienna.merlano.monster
+  port: 443
+  uuid: 48289373-b721-437e-88bf-643d4ba37d5f
+  network: ws
+  tls: true
+  servername: sienna.merlano.monster
+  client-fingerprint: chrome
+  ws-opts:
+    path: /api/de4/stream
+    headers:
+      Host: sienna.merlano.monster
+  country: RU
+- name: RU_VLESS_443_1015
+  type: vless
+  server: spindle.filnex.baby
+  port: 443
+  uuid: 48289373-b721-437e-88bf-643d4ba37d5f
+  network: ws
+  tls: true
+  servername: elderglade.elvano.website
+  client-fingerprint: chrome
+  ws-opts:
+    path: /api/de5/stream
+    headers:
+      Host: elderglade.elvano.website
+  country: RU
+- name: RU_VLESS_443_1018
+  type: vless
+  server: mintleaf.moltex.click
+  port: 443
+  uuid: 48289373-b721-437e-88bf-643d4ba37d5f
+  network: ws
+  tls: true
+  servername: mintleaf.moltex.click
+  client-fingerprint: chrome
+  ws-opts:
+    path: /api/de4/stream
+    headers:
+      Host: mintleaf.moltex.click
+  country: RU
+- name: RU_VLESS_443_597
+  type: vless
+  server: 185.189.195.19
+  port: 443
+  uuid: 00000000-0000-0001-0000-000000000000
+  network: tcp
+  tls: true
+  servername: ktbglppbcjbtwbwidu.fcloudservices.site
+  client-fingerprint: chrome
+  ws-opts: null
   country: RU
 proxy-groups:
 - name: 🚀 节点选择
@@ -62,10 +149,17 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - RU_VLESS_443_811
-  - RU_VLESS_443_2965
-  - RU_HYSTERIA2_25443_1037
-  - RU_HYSTERIA2_11592_469
+  - RU_VLESS_443_745
+  - RU_VLESS_443_2083
+  - RU_VLESS_443_1995
+  - RU_HYSTERIA2_25443_1166
+  - RU_SS_43558_797
+  - RU_HYSTERIA2_11592_608
+  - RU_VLESS_443_1273
+  - RU_VLESS_443_1156
+  - RU_VLESS_443_1015
+  - RU_VLESS_443_1018
+  - RU_VLESS_443_597
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -78,10 +172,17 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - RU_HYSTERIA2_11592_469
-  - RU_VLESS_443_811
-  - RU_HYSTERIA2_25443_1037
-  - RU_VLESS_443_2965
+  - RU_VLESS_443_597
+  - RU_HYSTERIA2_11592_608
+  - RU_VLESS_443_745
+  - RU_SS_43558_797
+  - RU_VLESS_443_1015
+  - RU_VLESS_443_1018
+  - RU_VLESS_443_1156
+  - RU_HYSTERIA2_25443_1166
+  - RU_VLESS_443_1273
+  - RU_VLESS_443_1995
+  - RU_VLESS_443_2083
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -93,10 +194,17 @@ proxy-groups:
 - name: 🌍 RU
   type: url-test
   proxies:
-  - RU_VLESS_443_811
-  - RU_VLESS_443_2965
-  - RU_HYSTERIA2_25443_1037
-  - RU_HYSTERIA2_11592_469
+  - RU_VLESS_443_745
+  - RU_VLESS_443_2083
+  - RU_VLESS_443_1995
+  - RU_HYSTERIA2_25443_1166
+  - RU_SS_43558_797
+  - RU_HYSTERIA2_11592_608
+  - RU_VLESS_443_1273
+  - RU_VLESS_443_1156
+  - RU_VLESS_443_1015
+  - RU_VLESS_443_1018
+  - RU_VLESS_443_597
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
