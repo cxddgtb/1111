@@ -5,113 +5,123 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: DE_VLESS_443_766
+- name: DE_VLESS_443_348
   type: vless
-  server: 153.56.229.45
+  network: grpc
+  server: 179.254.166.3
   port: 443
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  udp: true
+  uuid: 1c8a8bf6-f6a6-40a4-a573-4db5010b2bd2
+  servername: graphregion.cleanfoodshop.org
   tls: true
   client-fingerprint: firefox
-  servername: db66aft.ch1.h1clayd.click
-  reality-opts:
-    public-key: a2q7VwSkDG3F08gwMePswHnrmklQmTRx37KPIg4H2FY
-    short-id: 8e80a263986b5eac
-  country: DE
-- name: DE_HYSTERIA2_443_632
-  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
-  port: 443
-  server: dc1.evilnet.lat
-  sni: dc1.evilnet.lat
-  tls: false
-  type: hysteria2
-  country: DE
-- name: DE_VLESS_49313_384
-  port: 49313
-  server: 159.195.207.238
-  tls: false
-  type: vless
-  uuid: 855c7aaa-e7d6-463e-971e-d36032744428
-  country: DE
-- name: DE_VLESS_80_495
-  network: ws
-  port: 80
-  server: 57.129.41.216
-  tls: false
-  type: vless
-  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
-  ws-opts:
-    headers:
-      Host: ov-germany1.09vpn.com
-    path: /vless/
-  country: DE
-- client-fingerprint: firefox
   grpc-opts:
     grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
-  name: DE_VLESS_443_606
-  network: grpc
-  port: 443
-  server: 179.254.166.6
-  servername: voucherportal.cleanfoodshop.org
-  tls: true
-  type: vless
-  uuid: adbd32cd-5086-413b-bb93-66b01ac33f7c
   country: DE
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
-  name: DE_VLESS_443_851
+- name: DE_VLESS_443_355
+  type: vless
   network: grpc
-  port: 443
   server: 179.254.166.8
+  port: 443
+  uuid: ae63fc82-33cf-4e57-abf1-431067ee54ff
   servername: rankbackoff.cleanfoodshop.org
   tls: true
+  client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
+  country: DE
+- name: DE_VLESS_443_679
   type: vless
-  uuid: ae63fc82-33cf-4e57-abf1-431067ee54ff
+  network: grpc
+  server: 179.254.166.7
+  port: 443
+  uuid: a5ab68e6-705d-4df6-af68-a6968d11f0bb
+  servername: slotsecondary.cleanfoodshop.org
+  tls: true
+  client-fingerprint: chrome
+  grpc-opts:
+    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
+  country: DE
+- name: DE_VMESS_8888_194
+  type: vmess
+  network: tcp
+  server: 62.60.217.179
+  port: 8888
+  uuid: 27848739-7e62-4138-9fd3-938a63964b6b
+  skip-cert-verify: true
+  alterId: 0
+  cipher: auto
+  country: DE
+- name: DE_VLESS_443_573
+  type: vless
+  network: ws
+  server: xray-vless.apps.opsily.com
+  port: 443
+  uuid: 9c4e1a7b-3f2d-4b8e-9a1c-6d5e4f3a2b10
+  servername: xray-vless.apps.opsily.com
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  ws-opts:
+    headers:
+      Host: xray-vless.apps.opsily.com
+    path: /vless
+  country: DE
+- name: DE_VLESS_49313_195
+  type: vless
+  server: 159.195.207.238
+  port: 49313
+  uuid: 855c7aaa-e7d6-463e-971e-d36032744428
+  network: tcp
+  tls: false
+  servername: ''
+  client-fingerprint: chrome
+  ws-opts: null
   country: DE
 - cipher: chacha20-ietf-poly1305
-  name: DE_SS_443_287
+  name: DE_SS_443_187
   password: SWBJ2eOCrLJkAAA
   port: 443
   server: 136.176.66.193
   type: ss
   country: DE
 - cipher: aes-256-gcm
-  name: DE_SS_19999_302
+  name: DE_SS_19999_189
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 185.176.204.18
   type: ss
   country: DE
 - cipher: chacha20-ietf-poly1305
-  name: DE_SS_8388_549
+  name: DE_SS_8388_211
   password: NcAXc0UZI6yQJE1p8QmOv8
   port: 8388
   server: 57.129.113.16
   type: ss
   country: DE
+- name: DE_HYSTERIA2_443_968
+  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
+  port: 443
+  server: dc1.evilnet.lat
+  tls: false
+  type: hysteria2
+  country: DE
+- name: DE_HYSTERIA2_443_1059
+  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
+  port: 443
+  server: 217.60.94.247
+  sni: dc1.evilnet.lat
+  tls: false
+  type: hysteria2
+  country: DE
 - cipher: chacha20-ietf-poly1305
-  name: DE_SS_51628_353
+  name: DE_SS_51628_214
   password: 29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF
   port: 51628
   server: 156.67.120.205
   type: ss
   country: DE
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
-  name: DE_VLESS_443_717
-  network: grpc
-  port: 443
-  server: 179.254.166.3
-  servername: graphregion.cleanfoodshop.org
-  tls: true
-  type: vless
-  udp: true
-  uuid: 1c8a8bf6-f6a6-40a4-a573-4db5010b2bd2
-  country: DE
-- name: DE_HTTP_443_643
+- name: DE_HTTP_443_383
   password: None
   port: 443
   server: 149.36.50.1
@@ -120,15 +130,7 @@ proxies:
   type: http
   udp: true
   country: DE
-- name: DE_HTTP_9002_666
-  port: 9002
-  server: 158.173.154.1
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: DE
-- name: DE_HTTP_9002_662
+- name: DE_HTTP_9002_386
   password: None
   port: 9002
   server: 158.173.154.4
@@ -137,23 +139,21 @@ proxies:
   type: http
   udp: true
   country: DE
-- name: DE_HTTP_9002_677
+- name: DE_HTTP_9002_404
+  port: 9002
+  server: 158.173.154.1
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: DE
+- name: DE_HTTP_9002_405
   port: 9002
   server: 158.173.154.5
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  country: DE
-- type: hysteria2
-  name: DE_HYSTERIA2_443_571
-  server: 217.60.94.247
-  port: 443
-  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
-  udp: true
-  servername: dc1.evilnet.lat
-  sni: dc1.evilnet.lat
-  skip-cert-verify: false
   country: DE
 proxy-groups:
 - name: 🚀 节点选择
@@ -168,22 +168,22 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - DE_VLESS_443_766
-  - DE_HYSTERIA2_443_632
-  - DE_VLESS_49313_384
-  - DE_VLESS_80_495
-  - DE_VLESS_443_606
-  - DE_VLESS_443_851
-  - DE_SS_443_287
-  - DE_SS_19999_302
-  - DE_SS_8388_549
-  - DE_SS_51628_353
-  - DE_VLESS_443_717
-  - DE_HTTP_443_643
-  - DE_HTTP_9002_666
-  - DE_HTTP_9002_662
-  - DE_HTTP_9002_677
-  - DE_HYSTERIA2_443_571
+  - DE_VLESS_443_348
+  - DE_VLESS_443_355
+  - DE_VLESS_443_679
+  - DE_VMESS_8888_194
+  - DE_VLESS_443_573
+  - DE_VLESS_49313_195
+  - DE_SS_443_187
+  - DE_SS_19999_189
+  - DE_SS_8388_211
+  - DE_HYSTERIA2_443_968
+  - DE_HYSTERIA2_443_1059
+  - DE_SS_51628_214
+  - DE_HTTP_443_383
+  - DE_HTTP_9002_386
+  - DE_HTTP_9002_404
+  - DE_HTTP_9002_405
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -196,22 +196,22 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - DE_SS_443_287
-  - DE_SS_19999_302
-  - DE_SS_51628_353
-  - DE_VLESS_49313_384
-  - DE_VLESS_80_495
-  - DE_SS_8388_549
-  - DE_HYSTERIA2_443_571
-  - DE_VLESS_443_606
-  - DE_HYSTERIA2_443_632
-  - DE_HTTP_443_643
-  - DE_HTTP_9002_662
-  - DE_HTTP_9002_666
-  - DE_HTTP_9002_677
-  - DE_VLESS_443_717
-  - DE_VLESS_443_766
-  - DE_VLESS_443_851
+  - DE_SS_443_187
+  - DE_SS_19999_189
+  - DE_VMESS_8888_194
+  - DE_VLESS_49313_195
+  - DE_SS_8388_211
+  - DE_SS_51628_214
+  - DE_VLESS_443_348
+  - DE_VLESS_443_355
+  - DE_HTTP_443_383
+  - DE_HTTP_9002_386
+  - DE_HTTP_9002_404
+  - DE_HTTP_9002_405
+  - DE_VLESS_443_573
+  - DE_VLESS_443_679
+  - DE_HYSTERIA2_443_968
+  - DE_HYSTERIA2_443_1059
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -223,22 +223,22 @@ proxy-groups:
 - name: 🌍 DE
   type: url-test
   proxies:
-  - DE_VLESS_443_766
-  - DE_HYSTERIA2_443_632
-  - DE_VLESS_49313_384
-  - DE_VLESS_80_495
-  - DE_VLESS_443_606
-  - DE_VLESS_443_851
-  - DE_SS_443_287
-  - DE_SS_19999_302
-  - DE_SS_8388_549
-  - DE_SS_51628_353
-  - DE_VLESS_443_717
-  - DE_HTTP_443_643
-  - DE_HTTP_9002_666
-  - DE_HTTP_9002_662
-  - DE_HTTP_9002_677
-  - DE_HYSTERIA2_443_571
+  - DE_VLESS_443_348
+  - DE_VLESS_443_355
+  - DE_VLESS_443_679
+  - DE_VMESS_8888_194
+  - DE_VLESS_443_573
+  - DE_VLESS_49313_195
+  - DE_SS_443_187
+  - DE_SS_19999_189
+  - DE_SS_8388_211
+  - DE_HYSTERIA2_443_968
+  - DE_HYSTERIA2_443_1059
+  - DE_SS_51628_214
+  - DE_HTTP_443_383
+  - DE_HTTP_9002_386
+  - DE_HTTP_9002_404
+  - DE_HTTP_9002_405
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

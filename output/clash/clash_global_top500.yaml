@@ -5,26 +5,168 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: HK_TROJAN_443_620
-  type: trojan
-  network: tcp
-  server: 119.246.1.143
+- type: vless
+  name: JP_VLESS_443_520
+  server: 116.206.93.33
   port: 443
-  password: BxceQaOe
-  skip-cert-verify: true
-  sni: t.me/ripaojiedian
-  country: HK
-- name: US_VMESS_18000_23
-  type: vmess
-  network: tcp
-  server: 84.17.41.2
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  uuid: 6860a77e-bade-46f9-a014-07a9d5403e1f
+  flow: xtls-rprx-vision
   udp: true
+  tls: true
+  servername: www.apple.com
+  sni: www.apple.com
+  skip-cert-verify: false
+  client-fingerprint: safari
+  reality-opts:
+    public-key: QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI
+    short-id: 9b395e284c122848
+  country: JP
+- name: US_TROJAN_20003_687
+  type: trojan
+  server: sclass-c2.catcat321.com
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  sni: hk.catxstar.com
+  network: tcp
+  country: US
+- type: vless
+  name: IL_VLESS_443_471
+  server: c3c488t.de27.hopnode.icu
+  port: 443
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  udp: true
+  tls: true
+  servername: c3c488t.de27.hopnode.icu
+  sni: c3c488t.de27.hopnode.icu
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: Zk12GHYB5_2cNFgJuHRQCN_VGIZfO7qhBuPsRlabalg
+    short-id: 755b0495328ac861
+  country: IL
+- name: Unknown_VMESS_443_701
+  type: vmess
+  server: 188.114.99.137
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
   alterId: 0
   cipher: auto
-  country: US
-- name: US_VLESS_8443_96
+  network: ws
+  tls: true
+  servername: guanwang.awsno.com
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+  country: Unknown
+- name: IT_SS_19999_196
+  type: ss
+  server: 202.50.253.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  country: IT
+- name: DE_VLESS_49313_195
+  type: vless
+  server: 159.195.207.238
+  port: 49313
+  uuid: 855c7aaa-e7d6-463e-971e-d36032744428
+  network: tcp
+  tls: false
+  servername: ''
+  client-fingerprint: chrome
+  ws-opts: null
+  country: DE
+- name: NL_VLESS_443_344
+  type: vless
+  network: tcp
+  server: 45.137.203.227
+  port: 443
+  uuid: 1417c21b-00f4-4fa3-93f6-dc519b7179bc
+  servername: fajube.hagrid-connected.com
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  country: NL
+- name: CH_VLESS_48115_368
+  type: vless
+  network: grpc
+  server: 138.124.86.230
+  port: 48115
+  uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
+  servername: 138-124-86-230.sslip.io
+  tls: true
+  client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: 138-124-86-230-sslip-io
+  country: CH
+- name: AE_VLESS_22573_588
+  type: vless
+  network: ws
+  server: 84.235.244.108
+  port: 22573
+  uuid: 39947382-3212-41c9-bc3a-589574ac8b23
+  servername: uae.unixzone.us
+  tls: false
+  ws-opts:
+    headers:
+      Host: uae.unixzone.us
+    path: /
+  country: AE
+- type: vless
+  name: RU_VLESS_443_1098
+  server: ridge79.nookandladle.xyz
+  port: 443
+  uuid: ac1b4994-a9db-4b34-a5d6-70fcd0591b0a
+  udp: true
+  tls: true
+  servername: ridge79.nookandladle.xyz
+  sni: ridge79.nookandladle.xyz
+  skip-cert-verify: false
+  client-fingerprint: safari
+  network: ws
+  ws-opts:
+    path: /api/ridge/r79-nl
+  country: RU
+- name: IN_VLESS_14430_837
+  type: vless
+  network: ws
+  server: 13.140.56.100
+  port: 14430
+  uuid: 68512eac-cd53-4de3-8d1e-08f6e04af1a9
+  tls: false
+  ws-opts:
+    headers:
+      Host: 13.140.56.100
+    path: /vless
+  country: IN
+- name: Unknown_VLESS_8080_846
+  type: vless
+  network: ws
+  server: 104.16.148.244
+  port: 8080
+  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
+  tls: false
+  ws-opts:
+    headers:
+      Host: free.nadun.store
+    path: /
+  country: Unknown
+- name: TW_TROJAN_443_595
+  type: trojan
+  network: tcp
+  server: zhilegelian444.bpca2026.top
+  port: 443
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  skip-cert-verify: true
+  udp: true
+  sni: zhilegelian444.bpca2026.top
+  country: TW
+- name: US_VLESS_8443_281
   type: vless
   network: ws
   server: 38.107.236.166
@@ -40,7 +182,41 @@ proxies:
       Host: 3h-unitedstates3.09vpn.com
     path: /vless/
   country: US
-- name: CA_VMESS_18000_117
+- type: vless
+  name: SE_VLESS_443_2636
+  server: 136.148.214.36
+  port: 443
+  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
+  udp: true
+  tls: true
+  servername: 6d0d3ct.se5.h1clayd.shop
+  sni: 6d0d3ct.se5.h1clayd.shop
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
+    short-id: 5d790b096b251cd7
+  country: SE
+- name: HK_TROJAN_443_765
+  type: trojan
+  network: tcp
+  server: 119.246.1.143
+  port: 443
+  password: BxceQaOe
+  skip-cert-verify: true
+  sni: t.me/ripaojiedian
+  country: HK
+- name: US_VMESS_18000_12
+  type: vmess
+  network: tcp
+  server: 67.220.95.3
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  tls: false
+  alterId: 0
+  cipher: aes-128-gcm
+  country: US
+- name: CA_VMESS_18000_42
   type: vmess
   network: tcp
   server: 134.195.196.211
@@ -50,14 +226,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: CA
-- cipher: chacha20-ietf-poly1305
-  name: GB_SS_443_295
-  password: n87cM0Lv7Y3T
-  port: 443
-  server: 66.163.117.245
-  type: ss
-  country: GB
-- name: SG_VMESS_18000_397
+- name: SG_VMESS_18000_463
   type: vmess
   network: tcp
   server: 149.88.23.207
@@ -67,40 +236,12 @@ proxies:
   alterId: 0
   cipher: auto
   country: SG
-- name: FR_VLESS_80_475
+- name: FR_VLESS_80_309
   type: vless
   network: ws
-  server: 152.228.162.19
+  server: OV-France1.09vpn.com
   port: 80
-  uuid: 5ce84688-f535-46ad-a512-37b17becf6ea
-  skip-cert-verify: false
-  tls: false
-  encryption: none
-  ws-opts:
-    headers:
-      Host: akamaized.net
-    path: /vless/
-  country: FR
-- name: KR_VMESS_80_2675
-  type: vmess
-  network: ws
-  server: 132.145.80.230
-  port: 80
-  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
-  udp: true
-  alterId: 0
-  cipher: auto
-  ws-opts:
-    headers:
-      Host: kr02.a0a.xyz
-    path: /cctv13.m3u8
-  country: KR
-- name: NL_VLESS_80_476
-  type: vless
-  network: ws
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
   skip-cert-verify: false
   tls: false
   udp: true
@@ -108,18 +249,138 @@ proxies:
   packet-encoding: xudp
   ws-opts:
     headers:
-      Host: sc-thenetherlands1.09vpn.com
+      Host: OV-France1.09vpn.com
     path: /vless/
-  country: NL
-- name: US_TROJAN_20003_564
-  type: trojan
-  server: 157.254.38.210
-  port: 20003
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  sni: hk.catxstar.com
+  country: FR
+- name: DE_VMESS_8888_194
+  type: vmess
   network: tcp
-  country: US
-- name: US_SSR_8080_64
+  server: 62.60.217.179
+  port: 8888
+  uuid: 27848739-7e62-4138-9fd3-938a63964b6b
+  skip-cert-verify: true
+  alterId: 0
+  cipher: auto
+  country: DE
+- name: MY_VMESS_10000_491
+  type: vmess
+  network: tcp
+  server: 47.250.135.244
+  port: 10000
+  uuid: aedc66b8-99d7-4a21-8310-61870e7f870d
+  skip-cert-verify: true
+  alterId: 0
+  cipher: auto
+  country: MY
+- name: NL_VMESS_1270_276
+  type: vmess
+  network: tcp
+  server: 209.38.42.238
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: NL
+- name: SE_VMESS_1270_367
+  type: vmess
+  network: tcp
+  server: 62.93.166.184
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: SE
+- name: FR_VMESS_1270_268
+  type: vmess
+  network: tcp
+  server: 46.105.222.157
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: FR
+- name: BR_VMESS_1270_391
+  type: vmess
+  network: tcp
+  server: 103.88.232.55
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: BR
+- name: AT_VMESS_1270_585
+  type: vmess
+  network: tcp
+  server: 154.47.19.225
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: AT
+- name: GB_VMESS_8448_1583
+  type: vmess
+  network: ws
+  server: 83.147.19.242
+  port: 8448
+  uuid: ec23abba-e6ae-395a-8986-2bd39a377a78
+  skip-cert-verify: true
+  alterId: 0
+  cipher: auto
+  ws-opts:
+    headers:
+      Host: google.com
+    path: /xray/vmess
+  country: GB
+- name: AE_VMESS_1270_2630
+  type: vmess
+  network: tcp
+  server: 151.241.19.44
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: AE
+- name: KZ_VLESS_8443_414
+  type: vless
+  network: tcp
+  server: 196.198.111.205
+  port: 8443
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  country: KZ
+- name: FI_VLESS_8009_677
+  type: vless
+  network: tcp
+  server: 46.62.152.237
+  port: 8009
+  uuid: d5d738da-85e7-5ed0-fad0-491488c77ccf
+  servername: hy.cksurge.ir
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  flow: ''
+  country: FI
+- name: US_SSR_8080_118
   type: ssr
   server: 107.151.182.253
   port: 8080
@@ -128,96 +389,88 @@ proxies:
   protocol: origin
   obfs: plain
   country: US
-- name: IT_SS_19999_340
-  type: ss
-  server: 202.50.253.45
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  country: IT
-- name: DE_VLESS_49313_384
-  port: 49313
-  server: 159.195.207.238
-  tls: false
+- name: GB_VLESS_4443_172
   type: vless
-  uuid: 855c7aaa-e7d6-463e-971e-d36032744428
-  country: DE
-- name: RU_VLESS_443_597
-  type: vless
-  server: 185.189.195.19
-  port: 443
-  uuid: 00000000-0000-0001-0000-000000000000
+  server: 57.129.131.200
+  port: 4443
+  uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
   network: tcp
-  tls: true
-  servername: ktbglppbcjbtwbwidu.fcloudservices.site
+  tls: false
+  servername: ''
   client-fingerprint: chrome
   ws-opts: null
-  country: RU
-- name: IL_VLESS_443_1287
+  country: GB
+- name: VN_VLESS_2086_553
   type: vless
-  server: 8cc3e3t.us12.safetunn.shop
-  port: 443
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  client-fingerprint: firefox
-  servername: 8cc3e3t.us12.safetunn.shop
-  reality-opts:
-    public-key: 7rABrs8l4TeQlyUefECf3FZ4nj4qoTIM8lsgKQ6UpjI
-    short-id: 0fce982486ad9e62
-  country: IL
-- name: SC_VLESS_443_1308
-  type: vless
-  server: 196.196.148.187
-  port: 443
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
+  server: 150.95.109.109
+  port: 2086
+  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
+  network: tcp
+  tls: false
+  servername: ''
   client-fingerprint: chrome
-  servername: 33999at.de22.hopnode.icu
-  reality-opts:
-    public-key: HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q
-    short-id: 217d9020b82aa769
+  ws-opts: null
+  country: VN
+- name: KR_VLESS_25555_1606
+  type: vless
+  server: 152.69.226.63
+  port: 25555
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  network: ws
+  tls: false
+  servername: ''
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: ''
+  country: KR
+- name: SC_VLESS_443_440
+  type: vless
+  server: 196.240.5.25
+  port: 443
+  uuid: 96c7d0b7-8b24-4475-92a7-5bdb8f2c1b50
+  network: xhttp
+  tls: true
+  servername: 96c7d0b7.ferrin.uk
+  client-fingerprint: chrome
+  ws-opts: null
   country: SC
-- name: PL_HYSTERIA2_42848_581
+- name: NL_HYSTERIA2_42848_267
+  password: 04920673-035c-410d-94e4-5b1469d3fb6f
+  port: 42848
+  server: 171.22.183.158
+  skip-cert-verify: false
+  sni: 171.22.183.158
+  tls: false
+  type: hysteria2
+  country: NL
+- name: PL_HYSTERIA2_42848_383
   password: 04920673-035c-410d-94e4-5b1469d3fb6f
   port: 42848
   server: 91.211.27.231
-  skip-cert-verify: false
+  sni: 91.211.27.231
   tls: false
   type: hysteria2
   country: PL
-- type: hysteria2
-  name: AE_HYSTERIA2_13337_493
-  server: 128.254.186.113
-  port: 13337
-  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-  udp: true
-  servername: mother-earth.fyi
-  sni: mother-earth.fyi
-  skip-cert-verify: false
-  country: AE
-- name: Unknown_VMESS_443_1385
-  type: vmess
-  server: www.shopify.com
+- name: JP_HYSTERIA2_443_614
+  password: FuxeHy2_2026Pass
   port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  cipher: auto
-  alterId: 0
-  udp: true
-  tls: true
+  server: 38.207.136.9
   skip-cert-verify: true
-  servername: guanwang.awsno.com
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-  country: Unknown
-- name: SE_HYSTERIA2_443_435
+  sni: jp.fuxe-source.top
+  tls: false
+  type: hysteria2
+  country: JP
+- name: AE_HYSTERIA2_13337_269
+  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+  port: 13337
+  server: 128.254.186.163
+  sni: mother-earth.fyi
+  tls: false
+  type: hysteria2
+  country: AE
+- name: SE_HYSTERIA2_443_261
   password: d4ca9415f0eac7897472e1e5b86d2e96
   port: 443
   server: 50.7.38.243
@@ -226,110 +479,25 @@ proxies:
   tls: false
   type: hysteria2
   country: SE
-- name: US_HYSTERIA2_443_719
-  password: PEisy6m-98HcX1TWZt0yXiCS7jRZG4IzKQTXo6k1qb4
-  port: 443
-  server: 48.102.130.17
-  sni: de2.substituteme.space
-  tls: false
-  type: hysteria2
-  country: US
-- type: hysteria2
-  name: DE_HYSTERIA2_443_571
-  server: 217.60.94.247
-  port: 443
-  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
-  udp: true
-  servername: dc1.evilnet.lat
-  sni: dc1.evilnet.lat
-  skip-cert-verify: false
-  country: DE
-- alpn:
-  - h3
-  name: SG_HYSTERIA2_443_617
-  password: ff7af332-575f-4078-b4cc-0c6945a90fa6
-  port: 443
-  server: 66.90.116.144
-  sni: app.streamru30.net
-  tls: false
-  type: hysteria2
-  country: SG
-- name: GB_VLESS_4443_309
-  port: 4443
-  server: 57.129.131.200
-  tls: false
-  type: vless
-  uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
-  country: GB
-- auth: 41edb44c8e
-  name: RU_HYSTERIA2_11592_608
-  password: 41edb44c8e
-  port: 11592
-  server: 103.88.243.142
-  skip-cert-verify: true
-  sni: srv-17e124.21freedom.net
-  type: hysteria2
-  country: RU
-- name: AE_VLESS_14430_808
-  network: ws
-  port: 14430
-  server: 95.174.68.188
-  servername: 95.174.68.188
-  tls: false
-  type: vless
-  uuid: 965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0
-  ws-opts:
-    headers:
-      Host: 95.174.68.188
-    path: /vless
-  country: AE
-- cipher: aes-256-gcm
-  name: CA_SS_8882_157
-  password: kDWvXYZoTBcGkC4
-  port: 8882
-  server: 51.222.136.236
-  type: ss
-  country: CA
-- client-fingerprint: chrome
-  name: Unknown_VLESS_443_180
-  network: xhttp
-  port: 443
-  server: assets.lvregina.top
-  servername: assets.lvregina.top
-  tls: true
-  type: vless
-  udp: true
-  uuid: a0aaa8cc-2245-4d35-bd40-89496774779d
-  xhttp-opts:
-    host: assets.lvregina.top
-    mode: packet-up
-    path: /static/c2d9821bac0bfc60
-  country: Unknown
-- name: FI_VLESS_443_2619
-  type: vless
-  server: 164.5.225.144
-  port: 443
-  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
-  udp: true
-  tls: true
-  client-fingerprint: firefox
-  servername: 55661dt.nl9.hopnode.icu
-  reality-opts:
-    public-key: 9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY
-    short-id: e1fe01eaac657173
-  country: FI
 - cipher: chacha20-ietf-poly1305
-  name: AT_SS_8388_319
+  name: AT_SS_8388_201
   password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx
   port: 8388
   server: 152.53.1.57
   type: ss
   country: AT
+- cipher: aes-256-gcm
+  name: GB_SS_19999_166
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 185.176.206.9
+  type: ss
+  country: GB
 - alpn:
   - h3
   auth-str: dongtaiwang.com
   down: 55 Mbps
-  name: FR_HYSTERIA_24667_2422
+  name: FR_HYSTERIA_24667_1554
   port: 24667
   protocol: udp
   server: 62.210.70.191
@@ -338,142 +506,127 @@ proxies:
   type: hysteria
   up: 11 Mbps
   country: FR
-- name: VN_VLESS_2086_454
-  port: 2086
-  server: 150.95.109.109
-  tls: false
-  type: vless
-  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
-  country: VN
 - cipher: aes-256-gcm
-  name: CH_SS_19999_351
+  name: CA_SS_8882_324
+  password: kDWvXYZoTBcGkC4
+  port: 8882
+  server: 51.222.136.236
+  type: ss
+  country: CA
+- cipher: aes-256-gcm
+  name: CH_SS_19999_214
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 23.166.88.127
   type: ss
   country: CH
 - cipher: chacha20-ietf-poly1305
-  name: DE_SS_443_287
+  name: DE_SS_443_187
   password: SWBJ2eOCrLJkAAA
   port: 443
   server: 136.176.66.193
   type: ss
   country: DE
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: 138-124-86-230-sslip-io
-  name: CH_VLESS_48115_634
-  network: grpc
-  port: 48115
-  server: 138.124.86.230
-  servername: 138-124-86-230.sslip.io
-  tls: true
-  type: vless
-  uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-  country: CH
-- name: IN_VLESS_14430_1026
-  network: ws
-  port: 14430
-  server: 13.140.56.100
+- alpn:
+  - h3
+  name: SG_HYSTERIA2_443_698
+  password: ff7af332-575f-4078-b4cc-0c6945a90fa6
+  port: 443
+  server: 66.90.116.144
+  sni: app.streamru30.net
   tls: false
-  type: vless
-  uuid: 68512eac-cd53-4de3-8d1e-08f6e04af1a9
-  ws-opts:
-    headers:
-      Host: 13.140.56.100
-    path: /vless
-  country: IN
+  type: hysteria2
+  country: SG
+- name: DE_HYSTERIA2_443_968
+  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
+  port: 443
+  server: dc1.evilnet.lat
+  tls: false
+  type: hysteria2
+  country: DE
 - cipher: chacha20-ietf-poly1305
-  name: ES_SS_443_336
+  name: ES_SS_443_224
   password: qItG8SueYQcP
   port: 443
   server: 108.181.121.170
   type: ss
   country: ES
 - cipher: aes-256-gcm
-  name: FR_SS_19999_337
+  name: FR_SS_19999_178
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 167.17.64.22
   type: ss
   country: FR
-- cipher: chacha20-ietf-poly1305
-  name: RU_SS_43558_797
-  password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
-  port: 43558
-  server: 130.49.189.158
-  type: ss
-  country: RU
-- cipher: chacha20-ietf-poly1305
-  name: HK_SS_3443_284
-  password: woHsND8gRnonokyrw9G0NjfOvmd5IWpsEZZWKfHY2jM
-  port: 3443
-  server: 38.207.142.92
-  type: ss
-  country: HK
 - cipher: aes-256-gcm
-  name: UA_SS_19999_352
+  name: FI_SS_40647_245
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  port: 40647
+  server: 213.176.92.148
+  type: ss
+  country: FI
+- cipher: aes-256-gcm
+  name: UA_SS_19999_198
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 185.164.175.81
   type: ss
   country: UA
-- name: KR_VLESS_25555_1581
-  network: ws
-  port: 25555
-  server: 152.69.226.63
-  tls: false
-  type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  ws-opts:
-    path: /
-  country: KR
 - cipher: aes-256-gcm
-  name: JP_SS_5555_232
+  name: JP_SS_5555_336
   password: '123456'
   port: 5555
-  server: 8.209.249.190
+  server: 8.216.17.189
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: AE_SS_19999_306
+  name: HK_SS_10612_413
+  password: DdJqjGAQ8QZzgSOn4rU/KG3zsNm+SVrDE3wMWxVlHt8=
+  port: 10612
+  server: 47.242.116.137
+  type: ss
+  country: HK
+- cipher: aes-256-gcm
+  name: AE_SS_19999_188
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 151.241.19.29
+  server: 151.241.19.36
   type: ss
   country: AE
+- name: IL_HYSTERIA2_50160_1795
+  password: f25f19f29ce3fb53a35bf1b35b452a43
+  port: 50160
+  server: 129.159.156.109
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: false
+  type: hysteria2
+  country: IL
+- cipher: aes-256-gcm
+  name: US_SS_19999_32
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.40.57.134
+  type: ss
+  country: US
 - cipher: chacha20-ietf-poly1305
-  name: NL_SS_443_284
+  name: NL_SS_443_174
   password: CJmTCCx7Ltud
   port: 443
   server: 108.181.122.170
   type: ss
   country: NL
-- cipher: aes-256-gcm
-  name: US_SS_19999_45
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 137.184.89.151
-  type: ss
-  country: US
-- name: Unknown_HTTP_443_40
+- name: Unknown_HTTP_443_15
   port: 443
   server: 172.64.68.89
   skip-cert-verify: true
   tls: true
   type: http
   country: Unknown
-- cipher: aes-256-gcm
-  name: SE_SS_19999_368
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 138.199.55.243
-  type: ss
-  country: SE
 - ip: 172.16.0.2/32
   ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
   mtu: 1280
-  name: Unknown_WIREGUARD_4198_166
+  name: Unknown_WIREGUARD_4198_122
   port: 4198
   private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
@@ -486,30 +639,13 @@ proxies:
   udp: true
   country: Unknown
 - cipher: aes-256-gcm
-  name: SG_SS_19999_389
+  name: SG_SS_19999_478
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 149.88.107.74
+  server: 149.88.106.74
   type: ss
   country: SG
-- cipher: chacha20-ietf-poly1305
-  name: ZA_SS_443_581
-  password: aduB9HGxQHjA2SBMRjkHX6
-  port: 443
-  server: 102.37.156.224
-  type: ss
-  country: ZA
-- name: TW_TROJAN_443_545
-  network: tcp
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: zhilegelian444.bpca2026.top
-  skip-cert-verify: true
-  sni: zhilegelian444.bpca2026.top
-  type: trojan
-  udp: true
-  country: TW
-- name: GB_HTTP_443_611
+- name: GB_HTTP_443_396
   port: 443
   server: 212.102.63.31
   skip-cert-verify: true
@@ -517,15 +653,24 @@ proxies:
   type: http
   udp: true
   country: GB
-- name: US_ANYTLS_8443_148
-  password: afacef5b14b6e315f63a996d
-  port: 8443
-  server: 72.249.200.68
+- cipher: chacha20-ietf-poly1305
+  name: ZA_SS_443_438
+  password: aduB9HGxQHjA2SBMRjkHX6
+  port: 443
+  server: 102.37.156.224
+  type: ss
+  country: ZA
+- auth: 41edb44c8e
+  name: RU_HYSTERIA2_11592_447
+  password: 41edb44c8e
+  port: 11592
+  server: 103.88.243.142
   skip-cert-verify: true
-  type: anytls
-  udp: true
-  country: US
-- name: CH_HTTP_9443_682
+  sni: srv-17e124.21freedom.net
+  tls: false
+  type: hysteria2
+  country: RU
+- name: CH_HTTP_9443_432
   port: 9443
   server: 149.88.27.33
   skip-cert-verify: true
@@ -535,17 +680,7 @@ proxies:
   udp: true
   x-toolall-mihomo: true
   country: CH
-- client-fingerprint: chrome
-  name: TW_ANYTLS_443_854
-  password: 0324fbc29561
-  port: 443
-  server: a54ge.df6h451rh.xin
-  skip-cert-verify: true
-  sni: docs.microsoft.com
-  type: anytls
-  udp: true
-  country: TW
-- name: BA_HTTP_9443_819
+- name: BA_HTTP_9443_576
   password: None
   port: 9443
   server: 185.164.35.16
@@ -556,29 +691,23 @@ proxies:
   udp: true
   x-toolall-mihomo: true
   country: BA
-- name: HK_ANYTLS_443_799
-  server: 56481.df6h451rh.xin
-  port: 443
-  type: anytls
-  password: 2902c46c8493
-  sni: images.ctfassets.net
+- alpn:
+  - h3
+  congestion-controller: bbr
+  disable-sni: false
+  name: US_TUIC_33556_337
+  password: alvin9999.com
+  port: 33556
+  reduce-rtt: false
+  request-timeout: 0
+  server: 198.247.70.193
   skip-cert-verify: true
-  country: HK
-- cipher: aes-256-gcm
-  name: FI_SS_40647_2388
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-  port: 40647
-  server: 213.176.92.148
-  type: ss
-  country: FI
-- cipher: 2022-blake3-chacha20-poly1305
-  name: IE_SS_443_2855
-  password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
-  port: 443
-  server: 34.241.13.130
-  type: ss
-  country: IE
-- name: BE_HTTP_443_628
+  sni: quick2.634570.xyz
+  type: tuic
+  udp-relay-mode: native
+  uuid: 4aa8b639-21ab-45df-acf3-1b9f9a605e35
+  country: US
+- name: BE_HTTP_443_393
   port: 443
   server: 146.70.123.98
   skip-cert-verify: true
@@ -586,7 +715,7 @@ proxies:
   type: http
   udp: true
   country: BE
-- name: DE_HTTP_443_643
+- name: DE_HTTP_443_383
   password: None
   port: 443
   server: 149.36.50.1
@@ -595,7 +724,7 @@ proxies:
   type: http
   udp: true
   country: DE
-- name: CZ_HTTP_9443_713
+- name: CZ_HTTP_9443_430
   password: None
   port: 9443
   server: 152.233.16.174
@@ -604,7 +733,7 @@ proxies:
   type: http
   udp: true
   country: CZ
-- name: FR_HTTP_6103_632
+- name: FR_HTTP_6103_363
   port: 6103
   server: 87.98.174.157
   skip-cert-verify: true
@@ -612,12 +741,64 @@ proxies:
   type: http
   udp: true
   country: FR
+- name: NL_HTTP_443_355
+  port: 443
+  server: 149.36.51.129
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: NL
+- client-fingerprint: chrome
+  name: TW_ANYTLS_443_1047
+  password: 0324fbc29561
+  port: 443
+  server: a54ge.df6h451rh.xin
+  skip-cert-verify: true
+  sni: docs.microsoft.com
+  type: anytls
+  udp: true
+  country: TW
+- name: HK_ANYTLS_443_998
+  password: 2902c46c8493
+  port: 443
+  server: 56481.df6h451rh.xin
+  skip-cert-verify: true
+  sni: images.ctfassets.net
+  type: anytls
+  country: HK
+- name: US_HYSTERIA2_8443_399
+  server: 179.254.94.184
+  port: 8443
+  type: hysteria2
+  password: 0b396097d052915ef304b40d2bda6a2d
+  auth: 0b396097d052915ef304b40d2bda6a2d
+  sni: 179.254.94.184
+  skip-cert-verify: true
+  udp: true
+  country: US
+- name: RO_HTTP_9002_517
+  password: None
+  port: 9002
+  server: 193.176.84.24
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: RO
+- cipher: aes-256-gcm
+  name: SE_SS_19999_1743
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 138.199.55.243
+  type: ss
+  country: SE
 - alpn:
   - h3
   auth-str: dongtaiwang.com
   auth_str: dongtaiwang.com
   down: 55
-  name: US_HYSTERIA_11008_1173
+  name: US_HYSTERIA_11008_1585
   port: 11008
   protocol: udp
   server: 38.6.222.132
@@ -627,92 +808,105 @@ proxies:
   udp: true
   up: 11
   country: US
-- name: NL_HTTP_9002_598
-  password: None
-  port: 9002
-  server: 84.17.47.123
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: NL
-- name: RO_HTTP_9002_888
-  password: None
-  port: 9002
-  server: 193.176.84.24
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: RO
-- name: HK_VLESS_443_2909
-  type: vless
-  server: 103.219.195.65
+- name: Unknown_VMESS_443_712
+  type: vmess
+  server: www.shopify.com
   port: 443
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
   network: ws
   tls: true
-  servername: jp3.yohototo.top
+  servername: guanwang.awsno.com
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+  country: Unknown
+- name: IT_SS_19999_196_2
+  type: ss
+  server: 202.50.253.45
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  country: IT
+- name: DE_VLESS_443_348
+  type: vless
+  network: grpc
+  server: 179.254.166.3
+  port: 443
+  uuid: 1c8a8bf6-f6a6-40a4-a573-4db5010b2bd2
+  servername: graphregion.cleanfoodshop.org
+  tls: true
+  client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
+  country: DE
+- name: NL_VLESS_80_348
+  type: vless
+  network: ws
+  server: 163.172.213.174
+  port: 80
+  uuid: e73df646-1f62-41bf-8c50-653497d603d0
+  tls: false
+  ws-opts:
+    headers:
+      Host: SC-TheNetherlands2.09vpn.com
+    path: /vless/
+  country: NL
+- name: AE_VLESS_14430_683
+  type: vless
+  network: ws
+  server: 95.174.68.188
+  port: 14430
+  uuid: 965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0
+  servername: 95.174.68.188
+  tls: false
+  ws-opts:
+    headers:
+      Host: 95.174.68.188
+    path: /vless
+  country: AE
+- name: RU_VLESS_2053_1505
+  type: vless
+  server: 46.243.234.230
+  port: 2053
+  uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
+  network: ws
+  tls: true
+  servername: burstwe.net
   client-fingerprint: chrome
   ws-opts:
-    path: /tyxyws
+    path: /api/v2/events
     headers:
-      Host: jp3.yohototo.top
-  country: HK
-- name: SG_TROJAN_443_569
-  type: trojan
-  server: 91.243.81.119
+      Host: burstwe.net
+  country: RU
+- name: US_VLESS_443_485
+  type: vless
+  network: xhttp
+  server: 201.34.142.108
   port: 443
-  password: UX82473651
-  sni: keen-mammal.otter826.click
-  network: tcp
-  country: SG
-- type: hysteria2
-  name: NL_HYSTERIA2_42848_440
-  server: 171.22.183.158
-  port: 42848
-  password: 04920673-035c-410d-94e4-5b1469d3fb6f
+  uuid: 4777d90d-265b-4927-a0d1-63f36ed1421c
+  tls: true
   udp: true
-  servername: 171.22.183.158
-  sni: 171.22.183.158
-  skip-cert-verify: false
-  country: NL
-- type: hysteria2
-  name: BR_HYSTERIA2_20000_599
-  server: 137.131.177.121
-  port: 20000
-  password: z/yIxn3sBV03PkAxbnX8rg==
-  udp: true
-  servername: hy2-br.whuiy.xyz
-  sni: hy2-br.whuiy.xyz
-  skip-cert-verify: false
-  obfs: salamander
-  obfs-password: z/yIxn3sBV03PkAxbnX8rg==
-  country: BR
-- name: US_VMESS_48111_89
+  client-fingerprint: chrome
+  xhttp-opts:
+    mode: auto
+    path: /assets/nlrelay01/
+  country: US
+- name: US_VMESS_1270_12
   type: vmess
   network: tcp
-  server: 129.146.143.80
-  port: 48111
-  uuid: d4603cc2-e0ee-4651-83f5-1db5b7168177
-  tls: false
+  server: 172.111.38.246
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
   alterId: 0
   cipher: auto
   country: US
-- name: US_VLESS_30016_357
-  network: ws
-  port: 30016
-  server: uspanel.unixzone.us
-  servername: uspanel.unixzone.us
-  tls: false
-  type: vless
-  uuid: 03dc60cb-a8d4-4226-93fe-0e6cbf77fe5a
-  ws-opts:
-    headers:
-      Host: uspanel.unixzone.us
-    path: /usserver
-  country: US
-- name: CA_VMESS_18000_122
+- name: CA_VMESS_18000_65
   type: vmess
   network: tcp
   server: 23.162.200.198
@@ -722,14 +916,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: CA
-- cipher: aes-256-gcm
-  name: GB_SS_19999_300
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 198.244.201.129
-  type: ss
-  country: GB
-- name: SG_VMESS_18000_437
+- name: SG_VMESS_18000_594
   type: vmess
   network: tcp
   server: 149.88.23.202
@@ -739,197 +926,159 @@ proxies:
   alterId: 0
   cipher: auto
   country: SG
-- name: NL_VLESS_80_512
-  network: ws
-  port: 80
-  server: 163.172.213.174
-  tls: false
-  type: vless
-  uuid: e73df646-1f62-41bf-8c50-653497d603d0
-  ws-opts:
-    headers:
-      Host: SC-TheNetherlands2.09vpn.com
-    path: /vless/
-  country: NL
-- name: US_TROJAN_20003_713
-  type: trojan
-  server: sclass-c2.catcat321.com
-  port: 20003
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  sni: hk.catxstar.com
-  network: tcp
-  country: US
-- name: IT_SS_19999_341
-  type: ss
-  server: 202.50.253.27
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  country: IT
-- name: DE_VLESS_80_495
-  network: ws
-  port: 80
-  server: 57.129.41.216
-  tls: false
-  type: vless
-  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
-  ws-opts:
-    headers:
-      Host: ov-germany1.09vpn.com
-    path: /vless/
-  country: DE
-- name: RU_VLESS_443_745
-  type: vless
-  server: 80.66.79.158
-  port: 443
-  uuid: 70dbe40d-1974-49ab-a293-cf6063298321
-  udp: true
-  tls: true
-  client-fingerprint: firefox
-  servername: 90ac46t.msk1.safetunn.shop
-  reality-opts:
-    public-key: Xvy11cxX-uOLKEGpc7l-UMGuyNDPqh7xfknjsurMs24
-    short-id: ec25ece1e3a2ca63
-  country: RU
-- name: SC_VLESS_443_1757
-  type: vless
-  server: 196.196.148.85
-  port: 443
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  udp: true
-  tls: true
-  client-fingerprint: chrome
-  servername: 5d0319t.nl7.h1clayd.click
-  reality-opts:
-    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-    short-id: 361d0dd59c70516f
-  country: SC
-- type: hysteria2
-  name: AE_HYSTERIA2_13337_501
-  server: 128.254.186.222
-  port: 13337
-  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-  udp: true
-  servername: mother-earth.fyi
-  sni: mother-earth.fyi
-  skip-cert-verify: false
-  country: AE
-- name: Unknown_VMESS_443_1552
+- name: NL_VMESS_1270_284
   type: vmess
-  server: 172.64.145.93
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  cipher: auto
-  alterId: 0
-  udp: true
-  tls: true
+  network: tcp
+  server: 188.166.81.135
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
-  servername: guanwang.awsno.com
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-  country: Unknown
-- name: DE_HYSTERIA2_443_632
-  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
-  port: 443
-  server: dc1.evilnet.lat
-  sni: dc1.evilnet.lat
-  tls: false
-  type: hysteria2
-  country: DE
-- name: RU_HYSTERIA2_25443_1166
-  password: BAB6yev8LDJAh6sRhyjSsAT5eXMt_bfsZ6CAM_bHTxPhLXnZRIYIGaq3RLHA9yOceCA
-  port: 25443
-  server: hy2.u-xo.ru
-  sni: hy2.u-xo.ru
-  tls: false
-  type: hysteria2
-  country: RU
-- name: AE_VLESS_22573_1903
-  network: ws
-  port: 22573
-  server: 84.235.244.108
-  servername: uae.unixzone.us
-  tls: false
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: NL
+- name: FR_VMESS_1270_274
+  type: vmess
+  network: tcp
+  server: 46.105.222.155
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: FR
+- name: AT_VMESS_1270_620
+  type: vmess
+  network: tcp
+  server: leviko-at5939.shopingggg.ir
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: AT
+- name: KZ_VLESS_8443_415
   type: vless
-  uuid: 39947382-3212-41c9-bc3a-589574ac8b23
-  ws-opts:
-    headers:
-      Host: uae.unixzone.us
-    path: /
+  network: tcp
+  server: 196.198.111.198
+  port: 8443
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  country: KZ
+- name: FI_VLESS_8009_690
+  type: vless
+  network: tcp
+  server: static.237.152.62.46.clients.your-server.de
+  port: 8009
+  uuid: d5d738da-85e7-5ed0-fad0-491488c77ccf
+  servername: hy.cksurge.ir
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  country: FI
+- name: SC_VLESS_443_639
+  type: vless
+  server: 196.240.5.28
+  port: 443
+  uuid: e9756df6-c789-416d-b264-6d94035b9e17
+  network: xhttp
+  tls: true
+  servername: e9756df6.ferrin.uk
+  client-fingerprint: chrome
+  ws-opts: null
+  country: SC
+- name: AE_HYSTERIA2_13337_278
+  server: 128.254.186.113
+  port: 13337
+  type: hysteria2
+  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+  auth: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+  sni: mother-earth.fyi
+  skip-cert-verify: true
+  udp: true
   country: AE
+- cipher: chacha20-ietf-poly1305
+  name: GB_SS_443_168
+  password: n87cM0Lv7Y3T
+  port: 443
+  server: 66.163.117.245
+  type: ss
+  country: GB
 - cipher: aes-256-gcm
-  name: CA_SS_5601_1766
-  password: Y6R9pAtvxxzmGC
-  port: 5601
-  server: 51.222.155.113
+  name: CA_SS_445_2346
+  password: zDNVedRFPQexG9v
+  port: 445
+  server: 51.222.141.125
   type: ss
   country: CA
-- name: Unknown_VLESS_8080_521
-  network: ws
-  port: 8080
-  server: 104.16.148.244
-  tls: false
-  type: vless
-  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
-  ws-opts:
-    headers:
-      Host: free.nadun.store
-    path: /
-  country: Unknown
 - cipher: aes-256-gcm
-  name: CH_SS_19999_371
+  name: CH_SS_19999_266
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 79.127.184.104
   type: ss
   country: CH
 - cipher: aes-256-gcm
-  name: DE_SS_19999_302
+  name: DE_SS_19999_189
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 185.176.204.18
   type: ss
   country: DE
+- name: DE_HYSTERIA2_443_1059
+  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
+  port: 443
+  server: 217.60.94.247
+  sni: dc1.evilnet.lat
+  tls: false
+  type: hysteria2
+  country: DE
 - cipher: aes-256-gcm
-  name: FR_SS_19999_338
+  name: FR_SS_19999_188
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 23.162.152.22
+  server: 38.109.228.110
   type: ss
   country: FR
 - cipher: aes-256-gcm
-  name: JP_SS_5555_233
+  name: JP_SS_5555_337
   password: '123456'
   port: 5555
-  server: 8.216.14.94
+  server: 47.74.18.249
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: AE_SS_19999_313
+  name: AE_SS_19999_206
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 151.241.19.36
+  server: 151.241.19.29
   type: ss
   country: AE
+- cipher: aes-256-gcm
+  name: US_SS_19999_47
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 38.128.66.32
+  type: ss
+  country: US
 - cipher: chacha20-ietf-poly1305
-  name: NL_SS_8080_312
+  name: NL_SS_8080_232
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
   server: 193.29.139.198
   type: ss
   country: NL
-- cipher: aes-256-gcm
-  name: US_SS_19999_54
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 23.150.152.38
-  type: ss
-  country: US
-- name: Unknown_HTTP_443_46
+- name: Unknown_HTTP_443_19
   port: 443
   server: 172.64.69.89
   skip-cert-verify: true
@@ -938,40 +1087,31 @@ proxies:
   udp: true
   country: Unknown
 - cipher: aes-256-gcm
-  name: SG_SS_19999_404
+  name: SG_SS_19999_478_2
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 149.88.107.47
   type: ss
   country: SG
 - cipher: chacha20-ietf-poly1305
-  name: ZA_SS_16233_582
+  name: ZA_SS_16233_441
   password: Xsy8Ox4yOV3xLlpxtjzs3X
   port: 16233
   server: 102.133.165.160
   type: ss
   country: ZA
-- client-fingerprint: chrome
-  name: TW_ANYTLS_443_1071
-  password: 0324fbc29561
+- auth: 0xJ5rAQVkpnQxcwec26DWh
+  name: RU_HYSTERIA2_443_933
+  password: 0xJ5rAQVkpnQxcwec26DWh
   port: 443
-  server: mfjh645drfj1dr6j5.df6h451rh.xin
+  server: 188.225.39.176
   skip-cert-verify: true
-  sni: px.ads.linkedin.com
-  type: anytls
+  sni: www.godotengine.org
+  tls: false
+  type: hysteria2
   udp: true
-  country: TW
-- client-fingerprint: chrome
-  name: HK_ANYTLS_443_923
-  password: 2902c46c8493
-  port: 443
-  server: ibsdsf.df6h451rh.xin
-  skip-cert-verify: true
-  sni: docs.microsoft.com
-  type: anytls
-  udp: true
-  country: HK
-- name: DE_HTTP_9002_662
+  country: RU
+- name: DE_HTTP_9002_386
   password: None
   port: 9002
   server: 158.173.154.4
@@ -980,415 +1120,7 @@ proxies:
   type: http
   udp: true
   country: DE
-- name: NL_HTTP_9002_606
-  password: 'null'
-  port: 9002
-  server: 84.17.47.147
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-  country: NL
-- name: SG_TROJAN_443_605
-  type: trojan
-  server: 81.28.13.180
-  port: 443
-  password: UX82473651
-  sni: precise-bream.otter826.click
-  network: tcp
-  country: SG
-- name: US_VMESS_18000_131
-  type: vmess
-  network: tcp
-  server: 67.220.85.46
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  udp: true
-  alterId: 0
-  cipher: aes-128-gcm
-  country: US
-- client-fingerprint: chrome
-  name: US_VLESS_443_655
-  network: xhttp
-  port: 443
-  server: 201.34.142.108
-  tls: true
-  type: vless
-  udp: true
-  uuid: 4777d90d-265b-4927-a0d1-63f36ed1421c
-  xhttp-opts:
-    mode: auto
-    path: /assets/nlrelay01/
-  country: US
-- cipher: aes-256-gcm
-  name: GB_SS_19999_300_2
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 185.176.206.9
-  type: ss
-  country: GB
-- alpn:
-  - http/1.1
-  client-fingerprint: firefox
-  name: NL_VLESS_443_2650
-  network: ws
-  port: 443
-  server: 31.77.131.6
-  servername: nl6.mmgse.dynv6.net
-  tls: true
-  type: vless
-  uuid: 31bb50c4-06cf-43f0-a599-71cc3e76dc10
-  ws-opts:
-    headers:
-      Host: nl6.mmgse.dynv6.net
-    path: /e7b3f2a1
-  country: NL
-- name: IT_SS_19999_342
-  type: ss
-  server: 202.50.253.90
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  country: IT
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
-  name: DE_VLESS_443_606
-  network: grpc
-  port: 443
-  server: 179.254.166.6
-  servername: voucherportal.cleanfoodshop.org
-  tls: true
-  type: vless
-  uuid: adbd32cd-5086-413b-bb93-66b01ac33f7c
-  country: DE
-- name: RU_VLESS_443_1015
-  type: vless
-  server: spindle.filnex.baby
-  port: 443
-  uuid: 48289373-b721-437e-88bf-643d4ba37d5f
-  network: ws
-  tls: true
-  servername: elderglade.elvano.website
-  client-fingerprint: chrome
-  ws-opts:
-    path: /api/de5/stream
-    headers:
-      Host: elderglade.elvano.website
-  country: RU
-- name: SC_VLESS_443_2355
-  type: vless
-  server: 196.196.148.234
-  port: 443
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  client-fingerprint: firefox
-  servername: 8cc3e3t.us12.safetunn.shop
-  reality-opts:
-    public-key: 7rABrs8l4TeQlyUefECf3FZ4nj4qoTIM8lsgKQ6UpjI
-    short-id: 0fce982486ad9e62
-  country: SC
-- name: AE_HYSTERIA2_13337_503
-  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-  port: 13337
-  server: 128.254.186.163
-  sni: mother-earth.fyi
-  tls: false
-  type: hysteria2
-  country: AE
-- name: Unknown_VMESS_443_1761
-  type: vmess
-  server: 172.67.190.164
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  cipher: auto
-  alterId: 0
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: guanwang.awsno.com
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-  country: Unknown
-- cipher: aes-256-gcm
-  name: CA_SS_445_1917
-  password: zDNVedRFPQexG9v
-  port: 445
-  server: 51.222.141.125
-  type: ss
-  country: CA
-- alpn:
-  - http/1.1
-  client-fingerprint: android
-  name: Unknown_VLESS_443_1241
-  network: xhttp
-  port: 443
-  server: u0.iran.kz.ci
-  servername: u0.iran.kz.ci
-  tls: true
-  type: vless
-  udp: true
-  uuid: cb08b754-0f7b-40ed-9be0-c4ef00e814eb
-  xhttp-opts:
-    host: u0.iran.kz.ci
-    mode: auto
-    path: /dHDYcThDj41G04x5009
-  country: Unknown
-- cipher: aes-256-gcm
-  name: CH_SS_19999_379
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 79.127.184.75
-  type: ss
-  country: CH
-- cipher: chacha20-ietf-poly1305
-  name: DE_SS_51628_353
-  password: 29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF
-  port: 51628
-  server: 156.67.120.205
-  type: ss
-  country: DE
-- cipher: aes-256-gcm
-  name: FR_SS_19999_338_2
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 167.17.64.175
-  type: ss
-  country: FR
-- cipher: aes-256-gcm
-  name: JP_SS_5555_233_2
-  password: '123456'
-  port: 5555
-  server: 8.216.17.189
-  type: ss
-  country: JP
-- cipher: aes-256-gcm
-  name: US_SS_19999_114
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 38.128.66.32
-  type: ss
-  country: US
-- cipher: aes-256-gcm
-  name: SG_SS_19999_510
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.88.106.74
-  type: ss
-  country: SG
-- name: TW_ANYTLS_443_1255
-  password: 0324fbc29561
-  port: 443
-  server: sdf65h46wr.df6h451rh.xin
-  skip-cert-verify: true
-  sni: images.ctfassets.net
-  type: anytls
-  udp: true
-  country: TW
-- client-fingerprint: chrome
-  name: HK_ANYTLS_443_926
-  password: 0324fbc29561
-  port: 443
-  server: 5641sdds.df6h451rh.xin
-  skip-cert-verify: true
-  sni: images.ctfassets.net
-  type: anytls
-  udp: true
-  country: HK
-- name: DE_HTTP_9002_666
-  port: 9002
-  server: 158.173.154.1
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: DE
-- name: NL_HTTP_9002_609
-  password: 'null'
-  port: 9002
-  server: 84.17.47.125
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-  country: NL
-- name: US_VMESS_8443_305
-  type: vmess
-  server: 107.172.3.234
-  port: 8443
-  uuid: f05aa8f7-2dea-41d8-abbe-425de0eca7dd
-  cipher: auto
-  alterId: 0
-  udp: true
-  network: ws
-  ws-opts:
-    path: /609f98eb5e487534
-  country: US
-- name: US_VLESS_443_742
-  type: vless
-  server: tt.hysenvedio.top
-  port: 443
-  uuid: 3fa19440-0e1f-468d-ba4b-fcc5f08d4573
-  network: tcp
-  tls: true
-  servername: tt.hysenvedio.top
-  client-fingerprint: chrome
-  ws-opts: null
-  country: US
-- cipher: chacha20-ietf-poly1305
-  name: GB_SS_443_322
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  port: 443
-  server: 82.38.31.162
-  type: ss
-  country: GB
-- name: NL_VLESS_443_2992
-  type: vless
-  server: 13.141.51.162
-  port: 443
-  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
-  udp: true
-  tls: true
-  client-fingerprint: firefox
-  servername: 55661dt.nl9.hopnode.icu
-  reality-opts:
-    public-key: 9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY
-    short-id: e1fe01eaac657173
-  country: NL
-- name: IT_SS_19999_344
-  type: ss
-  server: 202.50.253.99
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  country: IT
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
-  name: DE_VLESS_443_717
-  network: grpc
-  port: 443
-  server: 179.254.166.3
-  servername: graphregion.cleanfoodshop.org
-  tls: true
-  type: vless
-  udp: true
-  uuid: 1c8a8bf6-f6a6-40a4-a573-4db5010b2bd2
-  country: DE
-- name: RU_VLESS_443_1018
-  type: vless
-  server: mintleaf.moltex.click
-  port: 443
-  uuid: 48289373-b721-437e-88bf-643d4ba37d5f
-  network: ws
-  tls: true
-  servername: mintleaf.moltex.click
-  client-fingerprint: chrome
-  ws-opts:
-    path: /api/de4/stream
-    headers:
-      Host: mintleaf.moltex.click
-  country: RU
-- type: hysteria2
-  name: AE_HYSTERIA2_13337_506
-  server: 128.254.186.57
-  port: 13337
-  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-  udp: true
-  servername: mother-earth.fyi
-  sni: mother-earth.fyi
-  skip-cert-verify: false
-  country: AE
-- name: Unknown_VMESS_443_1805
-  type: vmess
-  server: 104.18.42.163
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  cipher: auto
-  alterId: 0
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: guanwang.awsno.com
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-  country: Unknown
-- alpn:
-  - http/1.1
-  client-fingerprint: android
-  name: Unknown_VLESS_443_1248
-  network: xhttp
-  port: 443
-  server: k5.huangshang.hidns.co
-  servername: k5.huangshang.hidns.co
-  tls: true
-  type: vless
-  udp: true
-  uuid: cb08b754-0f7b-40ed-9be0-c4ef00e814eb
-  xhttp-opts:
-    host: k5.huangshang.hidns.co
-    mode: auto
-    path: /dHDYcThDj41G04x5009
-  country: Unknown
-- cipher: chacha20-ietf-poly1305
-  name: DE_SS_8388_549
-  password: NcAXc0UZI6yQJE1p8QmOv8
-  port: 8388
-  server: 57.129.113.16
-  type: ss
-  country: DE
-- cipher: aes-256-gcm
-  name: FR_SS_19999_341
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 172.99.189.142
-  type: ss
-  country: FR
-- cipher: aes-256-gcm
-  name: JP_SS_5555_237
-  password: '123456'
-  port: 5555
-  server: 8.216.17.52
-  type: ss
-  country: JP
-- cipher: aes-256-gcm
-  name: US_SS_19999_139
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.40.57.134
-  type: ss
-  country: US
-- name: TW_ANYTLS_443_1597
-  password: 2902c46c8493
-  port: 443
-  server: rtifgjdr.df6h451rh.xin
-  skip-cert-verify: true
-  sni: docs.microsoft.com
-  type: anytls
-  udp: true
-  country: TW
-- name: DE_HTTP_9002_677
-  port: 9002
-  server: 158.173.154.5
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: DE
-- name: NL_HTTP_9002_610
+- name: NL_HTTP_9002_367
   password: 'null'
   port: 9002
   server: 84.17.47.148
@@ -1398,124 +1130,7 @@ proxies:
   udp: true
   username: 'null'
   country: NL
-- name: US_VMESS_18000_1113
-  type: vmess
-  network: tcp
-  server: 38.110.1.246
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  udp: true
-  alterId: 0
-  cipher: auto
-  country: US
-- cipher: chacha20-ietf-poly1305
-  name: GB_SS_8080_322
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  port: 8080
-  server: 178.83.185.156
-  type: ss
-  country: GB
-- name: IT_SS_19999_346
-  type: ss
-  server: 202.50.253.36
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  country: IT
-- name: DE_VLESS_443_766
-  type: vless
-  server: 153.56.229.45
-  port: 443
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  udp: true
-  tls: true
-  client-fingerprint: firefox
-  servername: db66aft.ch1.h1clayd.click
-  reality-opts:
-    public-key: a2q7VwSkDG3F08gwMePswHnrmklQmTRx37KPIg4H2FY
-    short-id: 8e80a263986b5eac
-  country: DE
-- name: RU_VLESS_443_1156
-  type: vless
-  server: sienna.merlano.monster
-  port: 443
-  uuid: 48289373-b721-437e-88bf-643d4ba37d5f
-  network: ws
-  tls: true
-  servername: sienna.merlano.monster
-  client-fingerprint: chrome
-  ws-opts:
-    path: /api/de4/stream
-    headers:
-      Host: sienna.merlano.monster
-  country: RU
-- auth: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-  name: AE_HYSTERIA2_13337_527
-  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-  port: 13337
-  server: uk-tube-01.stre4m.net
-  skip-cert-verify: true
-  sni: 127.0.0.1
-  tls: false
-  type: hysteria2
-  country: AE
-- name: Unknown_VMESS_443_1899
-  type: vmess
-  server: 188.114.99.137
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  cipher: auto
-  alterId: 0
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: guanwang.awsno.com
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-  country: Unknown
-- alpn:
-  - http/1.1
-  client-fingerprint: android
-  name: Unknown_VLESS_443_1407
-  network: xhttp
-  port: 443
-  server: k4.huangshang.hidns.co
-  servername: k4.huangshang.hidns.co
-  tls: true
-  type: vless
-  udp: true
-  uuid: cb08b754-0f7b-40ed-9be0-c4ef00e814eb
-  xhttp-opts:
-    host: k4.huangshang.hidns.co
-    mode: auto
-    path: /dHDYcThDj41G04x5009
-  country: Unknown
-- cipher: aes-256-gcm
-  name: FR_SS_19999_403
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 167.17.64.27
-  type: ss
-  country: FR
-- cipher: aes-256-gcm
-  name: JP_SS_5555_237_2
-  password: '123456'
-  port: 5555
-  server: 8.216.9.154
-  type: ss
-  country: JP
-- cipher: aes-256-gcm
-  name: US_SS_19999_164
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 38.91.107.188
-  type: ss
-  country: US
-- name: TW_ANYTLS_443_1651
+- name: TW_ANYTLS_443_2100
   password: 2902c46c8493
   port: 443
   server: er8u54dh.df6h451rh.xin
@@ -1524,7 +1139,462 @@ proxies:
   type: anytls
   udp: true
   country: TW
-- name: NL_HTTP_9002_610_2
+- client-fingerprint: chrome
+  name: HK_ANYTLS_443_1050
+  password: 0324fbc29561
+  port: 443
+  server: 5641sdds.df6h451rh.xin
+  skip-cert-verify: true
+  sni: images.ctfassets.net
+  type: anytls
+  udp: true
+  country: HK
+- name: US_HYSTERIA_11008_1670
+  server: 38.6.222.131
+  port: 11008
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  protocol: udp
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+  country: US
+- name: Unknown_VMESS_443_737
+  type: vmess
+  server: 104.18.42.163
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  servername: guanwang.awsno.com
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+  country: Unknown
+- name: IT_SS_19999_196_3
+  type: ss
+  server: 202.50.253.63
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  country: IT
+- name: DE_VLESS_443_355
+  type: vless
+  network: grpc
+  server: 179.254.166.8
+  port: 443
+  uuid: ae63fc82-33cf-4e57-abf1-431067ee54ff
+  servername: rankbackoff.cleanfoodshop.org
+  tls: true
+  client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
+  country: DE
+- name: US_VLESS_80_1068
+  type: vless
+  network: ws
+  server: aisplay.ais.co.th
+  port: 80
+  uuid: c8c991f5-78b3-4224-918c-3b973fc1b42a
+  tls: false
+  udp: true
+  ws-opts:
+    headers:
+      Host: d18hybc8il36ui.cloudfront.net
+    path: /zaya
+  country: US
+- name: US_VMESS_1270_12_2
+  type: vmess
+  network: tcp
+  server: 67.220.95.49
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
+- name: SG_VMESS_1270_688
+  type: vmess
+  network: tcp
+  server: 149.88.107.51
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: SG
+- name: FR_VMESS_1270_286
+  type: vmess
+  network: tcp
+  server: 91.134.35.72
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: FR
+- name: KZ_VLESS_8443_416
+  type: vless
+  network: tcp
+  server: 196.198.111.212
+  port: 8443
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  country: KZ
+- cipher: aes-256-gcm
+  name: GB_SS_19999_171
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 198.244.202.215
+  type: ss
+  country: GB
+- cipher: aes-256-gcm
+  name: CH_SS_19999_268
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 79.127.184.75
+  type: ss
+  country: CH
+- cipher: chacha20-ietf-poly1305
+  name: DE_SS_8388_211
+  password: NcAXc0UZI6yQJE1p8QmOv8
+  port: 8388
+  server: 57.129.113.16
+  type: ss
+  country: DE
+- cipher: aes-256-gcm
+  name: FR_SS_19999_189
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 23.162.152.22
+  type: ss
+  country: FR
+- cipher: aes-256-gcm
+  name: JP_SS_5555_338
+  password: '123456'
+  port: 5555
+  server: 8.216.15.30
+  type: ss
+  country: JP
+- cipher: aes-256-gcm
+  name: US_SS_19999_48
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 38.91.107.188
+  type: ss
+  country: US
+- cipher: aes-256-gcm
+  name: SG_SS_19999_539
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.107.74
+  type: ss
+  country: SG
+- name: DE_HTTP_9002_404
+  port: 9002
+  server: 158.173.154.1
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: DE
+- name: NL_HTTP_9002_368
+  port: 9002
+  server: 84.17.47.124
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: NL
+- client-fingerprint: chrome
+  name: HK_ANYTLS_443_1199
+  password: 2902c46c8493
+  port: 443
+  server: ibsdsf.df6h451rh.xin
+  skip-cert-verify: true
+  sni: docs.microsoft.com
+  type: anytls
+  udp: true
+  country: HK
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  auth_str: dongtaiwang.com
+  down: 55
+  name: US_HYSTERIA_20022_1712
+  port: 20022
+  protocol: udp
+  server: 137.175.82.41
+  skip-cert-verify: true
+  sni: bing.com
+  type: hysteria
+  udp: true
+  up: 11
+  country: US
+- name: Unknown_VMESS_443_761
+  type: vmess
+  server: 172.64.145.93
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  servername: guanwang.awsno.com
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+  country: Unknown
+- name: IT_SS_19999_196_4
+  type: ss
+  server: 202.50.253.81
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  country: IT
+- name: DE_VLESS_443_573
+  type: vless
+  network: ws
+  server: xray-vless.apps.opsily.com
+  port: 443
+  uuid: 9c4e1a7b-3f2d-4b8e-9a1c-6d5e4f3a2b10
+  servername: xray-vless.apps.opsily.com
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  ws-opts:
+    headers:
+      Host: xray-vless.apps.opsily.com
+    path: /vless
+  country: DE
+- name: US_VMESS_1270_13
+  type: vmess
+  network: tcp
+  server: 38.107.226.5
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
+- name: FR_VMESS_1270_296
+  type: vmess
+  network: tcp
+  server: 162.19.82.57
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: FR
+- cipher: chacha20-ietf-poly1305
+  name: GB_SS_8080_171
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  port: 8080
+  server: 82.38.31.35
+  type: ss
+  country: GB
+- cipher: chacha20-ietf-poly1305
+  name: DE_SS_51628_214
+  password: 29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF
+  port: 51628
+  server: 156.67.120.205
+  type: ss
+  country: DE
+- cipher: aes-256-gcm
+  name: FR_SS_19999_191
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 167.17.64.175
+  type: ss
+  country: FR
+- cipher: aes-256-gcm
+  name: JP_SS_5555_339
+  password: '123456'
+  port: 5555
+  server: 8.216.6.19
+  type: ss
+  country: JP
+- cipher: aes-256-gcm
+  name: US_SS_19999_117
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 23.150.152.38
+  type: ss
+  country: US
+- name: DE_HTTP_9002_405
+  port: 9002
+  server: 158.173.154.5
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: DE
+- name: NL_HTTP_9002_370
+  password: 'null'
+  port: 9002
+  server: 84.17.47.125
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: 'null'
+  country: NL
+- name: Unknown_VMESS_443_762
+  type: vmess
+  server: 172.67.190.164
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  servername: guanwang.awsno.com
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+  country: Unknown
+- name: IT_SS_19999_197
+  type: ss
+  server: 202.50.253.72
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  country: IT
+- name: DE_VLESS_443_679
+  type: vless
+  network: grpc
+  server: 179.254.166.7
+  port: 443
+  uuid: a5ab68e6-705d-4df6-af68-a6968d11f0bb
+  servername: slotsecondary.cleanfoodshop.org
+  tls: true
+  client-fingerprint: chrome
+  grpc-opts:
+    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
+  country: DE
+- name: US_VMESS_18000_20
+  type: vmess
+  network: tcp
+  server: 67.220.85.46
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  udp: true
+  alterId: 0
+  cipher: aes-128-gcm
+  country: US
+- cipher: chacha20-ietf-poly1305
+  name: GB_SS_8080_172
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  port: 8080
+  server: 82.38.31.213
+  type: ss
+  country: GB
+- cipher: aes-256-gcm
+  name: FR_SS_19999_1114
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 167.17.64.27
+  type: ss
+  country: FR
+- cipher: aes-256-gcm
+  name: JP_SS_5555_339_2
+  password: '123456'
+  port: 5555
+  server: 8.216.6.223
+  type: ss
+  country: JP
+- cipher: chacha20-ietf-poly1305
+  name: US_SS_42878_204
+  password: ijoUwfdnkz7mX4pWdkSpmEixTZCt2TRm1JDr4BSaBAWkLxYGoXBHXadFKY5D5ZfoVTwqsx46jCmEUDnQUizJDYrM7B5anhnu
+  port: 42878
+  server: 23.230.52.119
+  type: ss
+  country: US
+- name: NL_HTTP_9002_372
+  password: 'null'
+  port: 9002
+  server: 84.17.47.147
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: 'null'
+  country: NL
+- name: Unknown_VMESS_8443_2331
+  type: vmess
+  network: ws
+  server: 104.21.0.1
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  ws-opts:
+    headers:
+      Host: v2ray1.dozapp.xyz
+    path: /lMnsZUN4/
+  country: Unknown
+- name: IT_SS_19999_197_2
+  type: ss
+  server: 202.50.253.99
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  country: IT
+- name: US_VMESS_1270_29
+  type: vmess
+  network: tcp
+  server: 38.91.100.16
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
+- cipher: aes-256-gcm
+  name: GB_SS_19999_177
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 38.114.120.221
+  type: ss
+  country: GB
+- cipher: aes-256-gcm
+  name: JP_SS_5555_339_3
+  password: '123456'
+  port: 5555
+  server: 8.216.9.217
+  type: ss
+  country: JP
+- name: NL_HTTP_9002_386
   password: None
   port: 9002
   server: 84.17.47.149
@@ -1533,14 +1603,49 @@ proxies:
   type: http
   udp: true
   country: NL
+- name: IT_SS_19999_198
+  type: ss
+  server: 202.50.253.27
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  country: IT
+- name: US_VMESS_1270_58
+  type: vmess
+  network: tcp
+  server: 38.64.138.135
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
 - cipher: chacha20-ietf-poly1305
-  name: GB_SS_8080_323
+  name: GB_SS_8080_178
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
-  server: 82.38.31.198
+  server: 82.38.31.181
   type: ss
   country: GB
-- name: IT_SS_19999_351
+- cipher: aes-256-gcm
+  name: JP_SS_5555_340
+  password: '123456'
+  port: 5555
+  server: 8.216.18.167
+  type: ss
+  country: JP
+- name: NL_HTTP_9002_410
+  password: None
+  port: 9002
+  server: 84.17.47.123
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: NL
+- name: IT_SS_19999_198_2
   type: ss
   server: 202.50.253.54
   port: 19999
@@ -1548,482 +1653,534 @@ proxies:
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   country: IT
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
-  name: DE_VLESS_443_851
-  network: grpc
-  port: 443
-  server: 179.254.166.8
-  servername: rankbackoff.cleanfoodshop.org
-  tls: true
-  type: vless
-  uuid: ae63fc82-33cf-4e57-abf1-431067ee54ff
-  country: DE
-- client-fingerprint: chrome
-  name: RU_VLESS_443_1273
-  network: xhttp
-  port: 443
-  server: ru-nltw1.wemakecode.ru
-  servername: ru-nltw1.wemakecode.ru
-  tls: true
-  type: vless
-  udp: true
-  uuid: 8b068a65-22c3-47bc-9adf-177cb7b96b8d
-  xhttp-opts:
-    host: ru-nltw1.wemakecode.ru
-    mode: auto
-    path: /api/v2/nl-xhttp/
-  country: RU
-- alpn:
-  - http/1.1
-  client-fingerprint: android
-  name: Unknown_VLESS_443_1442
-  network: xhttp
-  port: 443
-  server: u5.iran.kz.ci
-  servername: u5.iran.kz.ci
-  tls: true
-  type: vless
-  udp: true
-  uuid: cb08b754-0f7b-40ed-9be0-c4ef00e814eb
-  xhttp-opts:
-    host: u5.iran.kz.ci
-    mode: auto
-    path: /dHDYcThDj41G04x5009
-  country: Unknown
-- cipher: aes-256-gcm
-  name: FR_SS_19999_1998
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 38.109.228.110
-  type: ss
-  country: FR
-- cipher: aes-256-gcm
-  name: JP_SS_5555_238
-  password: '123456'
-  port: 5555
-  server: 8.216.18.189
-  type: ss
-  country: JP
-- cipher: chacha20-ietf-poly1305
-  name: US_SS_42878_338
-  password: ijoUwfdnkz7mX4pWdkSpmEixTZCt2TRm1JDr4BSaBAWkLxYGoXBHXadFKY5D5ZfoVTwqsx46jCmEUDnQUizJDYrM7B5anhnu
-  port: 42878
-  server: 23.230.52.119
-  type: ss
-  country: US
-- name: NL_HTTP_443_625
-  port: 443
-  server: 149.36.51.129
+- name: US_VMESS_1270_58_2
+  type: vmess
+  network: tcp
+  server: 167.88.63.47
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
   tls: true
-  type: http
-  udp: true
-  country: NL
+  alterId: 0
+  cipher: auto
+  country: US
 - cipher: chacha20-ietf-poly1305
-  name: GB_SS_8080_324
+  name: GB_SS_8080_179
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
-  server: 82.38.31.213
+  server: 82.38.31.186
   type: ss
   country: GB
-- name: IT_SS_19999_352
-  type: ss
-  server: 202.50.253.81
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  country: IT
-- name: RU_VLESS_443_1995
-  type: vless
-  server: 45.15.179.54
-  port: 443
-  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
-  udp: true
-  tls: true
-  client-fingerprint: chrome
-  servername: bdc5a0t.lt4.h1clayd.click
-  reality-opts:
-    public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
-    short-id: 0b7a02ad3ef5b4e3
-  country: RU
-- alpn:
-  - h2
-  client-fingerprint: chrome
-  name: Unknown_VLESS_443_1459
-  network: xhttp
-  port: 443
-  server: h2.1xu.ccwu.cc
-  servername: h2.1xu.ccwu.cc
-  tls: true
-  type: vless
-  udp: true
-  uuid: ca1c6afd-ec5c-4784-a1c8-9730b9b8d745
-  xhttp-opts:
-    host: h2.1xu.ccwu.cc
-    mode: auto
-    path: /fI7TY8M4lXR0IYNj2zxFS6
-  country: Unknown
 - cipher: aes-256-gcm
-  name: JP_SS_5555_239
+  name: JP_SS_5555_341
   password: '123456'
   port: 5555
   server: 8.216.14.14
   type: ss
   country: JP
-- cipher: aes-256-gcm
-  name: US_SS_2375_1855
-  password: faBAoD54k87UJG7
-  port: 2375
-  server: 15.204.247.124
+- name: IT_SS_19999_198_3
   type: ss
-  country: US
-- name: NL_HTTP_9002_625
-  port: 9002
-  server: 84.17.47.124
+  server: 202.50.253.90
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  country: IT
+- name: US_VMESS_1270_59
+  type: vmess
+  network: tcp
+  server: 172.111.36.137
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
   tls: true
-  type: http
-  udp: true
-  country: NL
+  alterId: 0
+  cipher: auto
+  country: US
 - cipher: chacha20-ietf-poly1305
-  name: GB_SS_8080_325
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  port: 8080
-  server: 82.38.31.207
-  type: ss
-  country: GB
-- name: IT_SS_19999_354
-  type: ss
-  server: 202.50.253.63
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  country: IT
-- name: RU_VLESS_443_2083
-  type: vless
-  server: 45.92.143.22
-  port: 443
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  udp: true
-  tls: true
-  client-fingerprint: firefox
-  servername: 95e489t.pl17.hopnode.icu
-  reality-opts:
-    public-key: tLuVW5LqFhQhjS23o7qxFzBABF_wqm_IOz_G9oKcoz4
-    short-id: 1463e3da6fb051f8
-  country: RU
-- alpn:
-  - http/1.1
-  client-fingerprint: android
-  name: Unknown_VLESS_443_1489
-  network: xhttp
-  port: 443
-  server: u2.iran.kz.ci
-  servername: u2.iran.kz.ci
-  tls: true
-  type: vless
-  udp: true
-  uuid: cb08b754-0f7b-40ed-9be0-c4ef00e814eb
-  xhttp-opts:
-    host: u2.iran.kz.ci
-    mode: auto
-    path: /dHDYcThDj41G04x5009
-  country: Unknown
-- cipher: aes-256-gcm
-  name: JP_SS_5555_240
-  password: '123456'
-  port: 5555
-  server: 8.216.3.160
-  type: ss
-  country: JP
-- name: GB_SS_8080_326
-  type: ss
-  network: tcp
-  server: 82.38.31.212
-  port: 8080
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  skip-cert-verify: false
-  udp: false
-  cipher: chacha20-ietf-poly1305
-  country: GB
-- name: IT_SS_19999_354_2
-  type: ss
-  server: 202.50.253.72
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  country: IT
-- alpn:
-  - http/1.1
-  client-fingerprint: android
-  name: Unknown_VLESS_443_1579
-  network: xhttp
-  port: 443
-  server: k0.huangshang.hidns.co
-  servername: k0.huangshang.hidns.co
-  tls: true
-  type: vless
-  udp: true
-  uuid: cb08b754-0f7b-40ed-9be0-c4ef00e814eb
-  xhttp-opts:
-    host: k0.huangshang.hidns.co
-    mode: auto
-    path: /dHDYcThDj41G04x5009
-  country: Unknown
-- cipher: aes-256-gcm
-  name: JP_SS_5555_241
-  password: '123456'
-  port: 5555
-  server: 8.216.9.42
-  type: ss
-  country: JP
-- cipher: chacha20-ietf-poly1305
-  name: GB_SS_8080_326_2
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  port: 8080
-  server: 82.38.31.216
-  type: ss
-  country: GB
-- name: IT_SS_19999_356
-  type: ss
-  server: 202.50.253.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  country: IT
-- cipher: aes-256-gcm
-  name: JP_SS_5555_242
-  password: '123456'
-  port: 5555
-  server: 47.74.17.125
-  type: ss
-  country: JP
-- cipher: aes-256-gcm
-  name: GB_SS_7001_329
-  password: RexnBgU7EV5ADxG
-  port: 7001
-  server: 94.156.250.148
-  type: ss
-  country: GB
-- cipher: aes-256-gcm
-  name: IT_SS_8388_356
-  password: itzvpn@321
-  port: 8388
-  server: 57.131.27.21
-  type: ss
-  country: IT
-- cipher: aes-256-gcm
-  name: JP_SS_5555_243
-  password: '123456'
-  port: 5555
-  server: 8.211.130.59
-  type: ss
-  country: JP
-- cipher: chacha20-ietf-poly1305
-  name: GB_SS_8080_330
+  name: GB_SS_8080_180
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
   server: 82.38.31.178
   type: ss
   country: GB
 - cipher: aes-256-gcm
-  name: JP_SS_6666_246
-  password: '123456'
-  port: 6666
-  server: 8.216.7.10
-  type: ss
-  country: JP
-- cipher: chacha20-ietf-poly1305
-  name: GB_SS_8080_336
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  port: 8080
-  server: 82.38.31.201
-  type: ss
-  country: GB
-- cipher: aes-256-gcm
-  name: JP_SS_5555_258
+  name: JP_SS_5555_341_2
   password: '123456'
   port: 5555
-  server: 8.209.253.213
+  server: 8.209.249.190
   type: ss
   country: JP
+- name: IT_SS_19999_199
+  type: ss
+  server: 202.50.253.36
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  country: IT
+- name: US_VMESS_1270_59_2
+  type: vmess
+  network: tcp
+  server: 38.22.17.64
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
 - cipher: chacha20-ietf-poly1305
-  name: GB_SS_8080_336_2
+  name: GB_SS_8080_181
   password: oZIoA69Q8yhcQV8ka3Pa3A
   port: 8080
-  server: 82.38.31.35
+  server: 178.83.185.156
   type: ss
   country: GB
 - cipher: aes-256-gcm
-  name: JP_SS_5555_261
+  name: JP_SS_5555_342
   password: '123456'
   port: 5555
-  server: 8.216.6.223
+  server: 8.211.174.60
   type: ss
   country: JP
+- cipher: aes-256-gcm
+  name: IT_SS_8388_212
+  password: itzvpn@321
+  port: 8388
+  server: 57.131.27.21
+  type: ss
+  country: IT
+- name: US_VMESS_1270_59_3
+  type: vmess
+  network: tcp
+  server: 38.22.17.251
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
 - cipher: chacha20-ietf-poly1305
-  name: GB_SS_8080_338
+  name: GB_SS_8080_190
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
-  server: 82.38.31.181
+  server: 82.38.31.207
   type: ss
   country: GB
 - cipher: aes-256-gcm
-  name: JP_SS_5555_266
+  name: JP_SS_5555_342_2
   password: '123456'
   port: 5555
-  server: 8.216.18.170
+  server: 8.216.16.102
   type: ss
   country: JP
+- name: US_VMESS_1270_62
+  type: vmess
+  network: tcp
+  server: 38.22.17.89
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
 - cipher: chacha20-ietf-poly1305
-  name: GB_SS_8080_340
+  name: GB_SS_8080_192
   password: oZIoA69Q8yhcQV8ka3Pa3A
   port: 8080
   server: 82.38.31.46
   type: ss
   country: GB
 - cipher: aes-256-gcm
-  name: JP_SS_5555_267
+  name: JP_SS_5555_342_3
   password: '123456'
   port: 5555
-  server: 8.209.221.90
+  server: 8.216.18.170
   type: ss
   country: JP
-- name: GB_SS_8080_342
-  type: ss
+- name: US_VMESS_1270_69
+  type: vmess
   network: tcp
-  server: 82.38.31.180
-  port: 8080
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  skip-cert-verify: false
-  udp: false
-  cipher: chacha20-ietf-poly1305
-  country: GB
-- cipher: aes-256-gcm
-  name: JP_SS_5555_268
-  password: '123456'
-  port: 5555
-  server: 8.216.18.167
-  type: ss
-  country: JP
+  server: 162.251.61.46
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
 - cipher: aes-128-gcm
-  name: GB_SS_443_346
-  password: shadowsocks
-  port: 443
-  server: 141.98.101.179
-  type: ss
-  country: GB
-- cipher: aes-256-gcm
-  name: JP_SS_5555_270
-  password: '123456'
-  port: 5555
-  server: 47.74.18.249
-  type: ss
-  country: JP
-- cipher: aes-128-gcm
-  name: GB_SS_443_347
-  password: shadowsocks
-  port: 443
-  server: 141.98.101.178
-  type: ss
-  country: GB
-- cipher: aes-256-gcm
-  name: JP_SS_5555_271
-  password: '123456'
-  port: 5555
-  server: 8.216.9.151
-  type: ss
-  country: JP
-- cipher: chacha20-ietf-poly1305
-  name: GB_SS_8080_347
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  port: 8080
-  server: 82.38.31.203
-  type: ss
-  country: GB
-- cipher: aes-256-gcm
-  name: JP_SS_5555_433
-  password: '123456'
-  port: 5555
-  server: 8.211.174.60
-  type: ss
-  country: JP
-- cipher: aes-128-gcm
-  name: GB_SS_443_351
-  password: shadowsocks
-  port: 443
-  server: 141.98.101.181
-  type: ss
-  country: GB
-- cipher: aes-256-gcm
-  name: JP_SS_5555_453
-  password: '123456'
-  port: 5555
-  server: 8.216.15.30
-  type: ss
-  country: JP
-- cipher: aes-128-gcm
-  name: GB_SS_443_362
+  name: GB_SS_443_205
   password: shadowsocks
   port: 443
   server: 141.98.101.182
   type: ss
   country: GB
 - cipher: aes-256-gcm
-  name: JP_SS_5555_691
+  name: JP_SS_5555_343
   password: '123456'
   port: 5555
-  server: 8.216.6.19
+  server: 8.216.17.52
   type: ss
   country: JP
+- name: US_VMESS_1270_71
+  type: vmess
+  network: tcp
+  server: 216.106.182.225
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
+- cipher: aes-128-gcm
+  name: GB_SS_443_207
+  password: shadowsocks
+  port: 443
+  server: 141.98.101.181
+  type: ss
+  country: GB
 - cipher: aes-256-gcm
-  name: GB_SS_19999_369
+  name: JP_SS_5555_343_2
+  password: '123456'
+  port: 5555
+  server: 8.216.18.189
+  type: ss
+  country: JP
+- name: US_VMESS_1270_72
+  type: vmess
+  network: tcp
+  server: 67.220.74.188
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
+- cipher: aes-128-gcm
+  name: GB_SS_443_208
+  password: shadowsocks
+  port: 443
+  server: 141.98.101.179
+  type: ss
+  country: GB
+- cipher: aes-256-gcm
+  name: JP_SS_5555_343_3
+  password: '123456'
+  port: 5555
+  server: 8.211.130.59
+  type: ss
+  country: JP
+- name: US_VMESS_1270_72_2
+  type: vmess
+  network: tcp
+  server: 162.251.62.31
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
+- cipher: aes-128-gcm
+  name: GB_SS_443_210
+  password: shadowsocks
+  port: 443
+  server: 141.98.101.178
+  type: ss
+  country: GB
+- cipher: aes-256-gcm
+  name: JP_SS_5555_344
+  password: '123456'
+  port: 5555
+  server: 8.216.9.151
+  type: ss
+  country: JP
+- name: US_VMESS_1270_72_3
+  type: vmess
+  network: tcp
+  server: 38.128.66.241
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
+- cipher: aes-256-gcm
+  name: GB_SS_19999_221
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 82.110.60.9
   type: ss
   country: GB
 - cipher: aes-256-gcm
-  name: JP_SS_5555_697
+  name: JP_SS_5555_344_2
   password: '123456'
   port: 5555
-  server: 8.216.9.217
+  server: 47.74.17.125
   type: ss
   country: JP
-- cipher: aes-256-gcm
-  name: GB_SS_19999_601
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 198.244.202.215
+- name: US_VMESS_1270_73
+  type: vmess
+  network: tcp
+  server: 172.111.36.126
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
+- cipher: chacha20-ietf-poly1305
+  name: GB_SS_443_252
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  port: 443
+  server: 82.38.31.162
   type: ss
   country: GB
 - cipher: aes-256-gcm
-  name: JP_SS_5555_764
+  name: JP_SS_5555_344_3
+  password: '123456'
+  port: 5555
+  server: 8.209.253.213
+  type: ss
+  country: JP
+- name: US_VMESS_1270_75
+  type: vmess
+  network: tcp
+  server: 172.111.36.253
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
+- cipher: chacha20-ietf-poly1305
+  name: GB_SS_8080_470
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  port: 8080
+  server: 82.38.31.201
+  type: ss
+  country: GB
+- cipher: aes-256-gcm
+  name: JP_SS_5555_345
   password: '123456'
   port: 5555
   server: 8.209.245.25
   type: ss
   country: JP
-- cipher: aes-256-gcm
-  name: GB_SS_19999_1612
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 38.114.120.221
+- name: US_VMESS_1270_79
+  type: vmess
+  network: tcp
+  server: 38.91.106.182
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
+- cipher: chacha20-ietf-poly1305
+  name: GB_SS_8080_709
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  port: 8080
+  server: 82.38.31.203
   type: ss
   country: GB
 - cipher: aes-256-gcm
-  name: JP_SS_5555_1048
+  name: JP_SS_5555_345_2
   password: '123456'
   port: 5555
-  server: 8.216.16.102
+  server: 8.216.3.160
   type: ss
   country: JP
+- name: US_VMESS_1270_79_2
+  type: vmess
+  network: tcp
+  server: 38.91.106.159
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
+- cipher: aes-256-gcm
+  name: GB_SS_7001_2468
+  password: RexnBgU7EV5ADxG
+  port: 7001
+  server: 94.156.250.148
+  type: ss
+  country: GB
+- cipher: aes-256-gcm
+  name: JP_SS_5555_347
+  password: '123456'
+  port: 5555
+  server: 8.216.14.94
+  type: ss
+  country: JP
+- name: US_VMESS_1270_80
+  type: vmess
+  network: tcp
+  server: 162.251.62.44
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
+- cipher: aes-256-gcm
+  name: GB_SS_19999_2947
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 198.244.201.129
+  type: ss
+  country: GB
+- cipher: aes-256-gcm
+  name: JP_SS_5555_349
+  password: '123456'
+  port: 5555
+  server: 8.216.9.42
+  type: ss
+  country: JP
+- name: US_VMESS_1270_80_2
+  type: vmess
+  network: tcp
+  server: 38.128.66.212
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
+- cipher: aes-256-gcm
+  name: JP_SS_5555_358
+  password: '123456'
+  port: 5555
+  server: 8.209.221.90
+  type: ss
+  country: JP
+- name: US_VMESS_1270_84
+  type: vmess
+  network: tcp
+  server: 66.163.125.51
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
+- cipher: aes-256-gcm
+  name: JP_SS_5555_1008
+  password: '123456'
+  port: 5555
+  server: 8.216.9.154
+  type: ss
+  country: JP
+- name: US_VMESS_1270_84_2
+  type: vmess
+  network: tcp
+  server: 67.220.74.197
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
+- name: US_VMESS_18000_134
+  type: vmess
+  network: tcp
+  server: 169.197.142.22
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  skip-cert-verify: true
+  alterId: 0
+  cipher: auto
+  country: US
+- name: US_VMESS_18000_150
+  type: vmess
+  network: tcp
+  server: 84.17.41.2
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  udp: true
+  alterId: 0
+  cipher: auto
+  country: US
+- name: US_VMESS_1270_175
+  type: vmess
+  network: tcp
+  server: 23.150.152.65
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
+- name: US_VMESS_1270_201
+  type: vmess
+  network: tcp
+  server: 169.197.142.68
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
+- name: US_VMESS_18000_398
+  type: vmess
+  network: tcp
+  server: leviko-us1465.shopingggg.ir
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  skip-cert-verify: true
+  alterId: 0
+  cipher: auto
+  country: US
+- name: US_VMESS_18000_828
+  type: vmess
+  network: tcp
+  server: 38.91.107.49
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  tls: false
+  alterId: 0
+  cipher: auto
+  country: US
+- name: US_VMESS_48111_1159
+  type: vmess
+  network: tcp
+  server: 129.146.143.80
+  port: 48111
+  uuid: d4603cc2-e0ee-4651-83f5-1db5b7168177
+  tls: false
+  alterId: 0
+  cipher: auto
+  country: US
+- name: US_VMESS_1270_2957
+  type: vmess
+  network: tcp
+  server: 38.91.107.84
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: US
 proxy-groups:
 - name: 🚀 节点选择
   type: select
@@ -2046,12 +2203,13 @@ proxy-groups:
   - 🌍 FR
   - 🌍 GB
   - 🌍 HK
-  - 🌍 IE
   - 🌍 IL
   - 🌍 IN
   - 🌍 IT
   - 🌍 JP
   - 🌍 KR
+  - 🌍 KZ
+  - 🌍 MY
   - 🌍 NL
   - 🌍 PL
   - 🌍 RO
@@ -2069,221 +2227,234 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - HK_TROJAN_443_620
-  - US_VMESS_18000_23
-  - US_VLESS_8443_96
-  - CA_VMESS_18000_117
-  - GB_SS_443_295
-  - SG_VMESS_18000_397
-  - FR_VLESS_80_475
-  - KR_VMESS_80_2675
-  - NL_VLESS_80_476
-  - US_TROJAN_20003_564
-  - US_SSR_8080_64
-  - IT_SS_19999_340
-  - DE_VLESS_49313_384
-  - RU_VLESS_443_597
-  - IL_VLESS_443_1287
-  - SC_VLESS_443_1308
-  - PL_HYSTERIA2_42848_581
-  - AE_HYSTERIA2_13337_493
-  - Unknown_VMESS_443_1385
-  - SE_HYSTERIA2_443_435
-  - US_HYSTERIA2_443_719
-  - DE_HYSTERIA2_443_571
-  - SG_HYSTERIA2_443_617
-  - GB_VLESS_4443_309
-  - RU_HYSTERIA2_11592_608
-  - AE_VLESS_14430_808
-  - CA_SS_8882_157
-  - Unknown_VLESS_443_180
-  - FI_VLESS_443_2619
-  - AT_SS_8388_319
-  - FR_HYSTERIA_24667_2422
-  - VN_VLESS_2086_454
-  - CH_SS_19999_351
-  - DE_SS_443_287
-  - CH_VLESS_48115_634
-  - IN_VLESS_14430_1026
-  - ES_SS_443_336
-  - FR_SS_19999_337
-  - RU_SS_43558_797
-  - HK_SS_3443_284
-  - UA_SS_19999_352
-  - KR_VLESS_25555_1581
-  - JP_SS_5555_232
-  - AE_SS_19999_306
-  - NL_SS_443_284
-  - US_SS_19999_45
-  - Unknown_HTTP_443_40
-  - SE_SS_19999_368
-  - Unknown_WIREGUARD_4198_166
-  - SG_SS_19999_389
-  - ZA_SS_443_581
-  - TW_TROJAN_443_545
-  - GB_HTTP_443_611
-  - US_ANYTLS_8443_148
-  - CH_HTTP_9443_682
-  - TW_ANYTLS_443_854
-  - BA_HTTP_9443_819
-  - HK_ANYTLS_443_799
-  - FI_SS_40647_2388
-  - IE_SS_443_2855
-  - BE_HTTP_443_628
-  - DE_HTTP_443_643
-  - CZ_HTTP_9443_713
-  - FR_HTTP_6103_632
-  - US_HYSTERIA_11008_1173
-  - NL_HTTP_9002_598
-  - RO_HTTP_9002_888
-  - HK_VLESS_443_2909
-  - SG_TROJAN_443_569
-  - NL_HYSTERIA2_42848_440
-  - BR_HYSTERIA2_20000_599
-  - US_VMESS_48111_89
-  - US_VLESS_30016_357
-  - CA_VMESS_18000_122
-  - GB_SS_19999_300
-  - SG_VMESS_18000_437
-  - NL_VLESS_80_512
-  - US_TROJAN_20003_713
-  - IT_SS_19999_341
-  - DE_VLESS_80_495
-  - RU_VLESS_443_745
-  - SC_VLESS_443_1757
-  - AE_HYSTERIA2_13337_501
-  - Unknown_VMESS_443_1552
-  - DE_HYSTERIA2_443_632
-  - RU_HYSTERIA2_25443_1166
-  - AE_VLESS_22573_1903
-  - CA_SS_5601_1766
-  - Unknown_VLESS_8080_521
-  - CH_SS_19999_371
-  - DE_SS_19999_302
-  - FR_SS_19999_338
-  - JP_SS_5555_233
-  - AE_SS_19999_313
-  - NL_SS_8080_312
-  - US_SS_19999_54
-  - Unknown_HTTP_443_46
-  - SG_SS_19999_404
-  - ZA_SS_16233_582
-  - TW_ANYTLS_443_1071
-  - HK_ANYTLS_443_923
-  - DE_HTTP_9002_662
-  - NL_HTTP_9002_606
-  - SG_TROJAN_443_605
-  - US_VMESS_18000_131
-  - US_VLESS_443_655
-  - GB_SS_19999_300_2
-  - NL_VLESS_443_2650
-  - IT_SS_19999_342
-  - DE_VLESS_443_606
-  - RU_VLESS_443_1015
-  - SC_VLESS_443_2355
-  - AE_HYSTERIA2_13337_503
-  - Unknown_VMESS_443_1761
-  - CA_SS_445_1917
-  - Unknown_VLESS_443_1241
-  - CH_SS_19999_379
-  - DE_SS_51628_353
-  - FR_SS_19999_338_2
-  - JP_SS_5555_233_2
-  - US_SS_19999_114
-  - SG_SS_19999_510
-  - TW_ANYTLS_443_1255
-  - HK_ANYTLS_443_926
-  - DE_HTTP_9002_666
-  - NL_HTTP_9002_609
-  - US_VMESS_8443_305
-  - US_VLESS_443_742
-  - GB_SS_443_322
-  - NL_VLESS_443_2992
-  - IT_SS_19999_344
-  - DE_VLESS_443_717
-  - RU_VLESS_443_1018
-  - AE_HYSTERIA2_13337_506
-  - Unknown_VMESS_443_1805
-  - Unknown_VLESS_443_1248
-  - DE_SS_8388_549
-  - FR_SS_19999_341
-  - JP_SS_5555_237
-  - US_SS_19999_139
-  - TW_ANYTLS_443_1597
-  - DE_HTTP_9002_677
-  - NL_HTTP_9002_610
-  - US_VMESS_18000_1113
-  - GB_SS_8080_322
-  - IT_SS_19999_346
-  - DE_VLESS_443_766
-  - RU_VLESS_443_1156
-  - AE_HYSTERIA2_13337_527
-  - Unknown_VMESS_443_1899
-  - Unknown_VLESS_443_1407
-  - FR_SS_19999_403
-  - JP_SS_5555_237_2
-  - US_SS_19999_164
-  - TW_ANYTLS_443_1651
-  - NL_HTTP_9002_610_2
-  - GB_SS_8080_323
-  - IT_SS_19999_351
-  - DE_VLESS_443_851
-  - RU_VLESS_443_1273
-  - Unknown_VLESS_443_1442
-  - FR_SS_19999_1998
-  - JP_SS_5555_238
-  - US_SS_42878_338
-  - NL_HTTP_443_625
-  - GB_SS_8080_324
-  - IT_SS_19999_352
-  - RU_VLESS_443_1995
-  - Unknown_VLESS_443_1459
-  - JP_SS_5555_239
-  - US_SS_2375_1855
-  - NL_HTTP_9002_625
-  - GB_SS_8080_325
-  - IT_SS_19999_354
-  - RU_VLESS_443_2083
-  - Unknown_VLESS_443_1489
-  - JP_SS_5555_240
-  - GB_SS_8080_326
-  - IT_SS_19999_354_2
-  - Unknown_VLESS_443_1579
-  - JP_SS_5555_241
-  - GB_SS_8080_326_2
-  - IT_SS_19999_356
-  - JP_SS_5555_242
-  - GB_SS_7001_329
-  - IT_SS_8388_356
-  - JP_SS_5555_243
-  - GB_SS_8080_330
-  - JP_SS_6666_246
-  - GB_SS_8080_336
-  - JP_SS_5555_258
-  - GB_SS_8080_336_2
-  - JP_SS_5555_261
-  - GB_SS_8080_338
-  - JP_SS_5555_266
-  - GB_SS_8080_340
-  - JP_SS_5555_267
-  - GB_SS_8080_342
-  - JP_SS_5555_268
-  - GB_SS_443_346
-  - JP_SS_5555_270
-  - GB_SS_443_347
-  - JP_SS_5555_271
-  - GB_SS_8080_347
-  - JP_SS_5555_433
-  - GB_SS_443_351
-  - JP_SS_5555_453
-  - GB_SS_443_362
-  - JP_SS_5555_691
-  - GB_SS_19999_369
-  - JP_SS_5555_697
-  - GB_SS_19999_601
-  - JP_SS_5555_764
-  - GB_SS_19999_1612
-  - JP_SS_5555_1048
+  - JP_VLESS_443_520
+  - US_TROJAN_20003_687
+  - IL_VLESS_443_471
+  - Unknown_VMESS_443_701
+  - IT_SS_19999_196
+  - DE_VLESS_49313_195
+  - NL_VLESS_443_344
+  - CH_VLESS_48115_368
+  - AE_VLESS_22573_588
+  - RU_VLESS_443_1098
+  - IN_VLESS_14430_837
+  - Unknown_VLESS_8080_846
+  - TW_TROJAN_443_595
+  - US_VLESS_8443_281
+  - SE_VLESS_443_2636
+  - HK_TROJAN_443_765
+  - US_VMESS_18000_12
+  - CA_VMESS_18000_42
+  - SG_VMESS_18000_463
+  - FR_VLESS_80_309
+  - DE_VMESS_8888_194
+  - MY_VMESS_10000_491
+  - NL_VMESS_1270_276
+  - SE_VMESS_1270_367
+  - FR_VMESS_1270_268
+  - BR_VMESS_1270_391
+  - AT_VMESS_1270_585
+  - GB_VMESS_8448_1583
+  - AE_VMESS_1270_2630
+  - KZ_VLESS_8443_414
+  - FI_VLESS_8009_677
+  - US_SSR_8080_118
+  - GB_VLESS_4443_172
+  - VN_VLESS_2086_553
+  - KR_VLESS_25555_1606
+  - SC_VLESS_443_440
+  - NL_HYSTERIA2_42848_267
+  - PL_HYSTERIA2_42848_383
+  - JP_HYSTERIA2_443_614
+  - AE_HYSTERIA2_13337_269
+  - SE_HYSTERIA2_443_261
+  - AT_SS_8388_201
+  - GB_SS_19999_166
+  - FR_HYSTERIA_24667_1554
+  - CA_SS_8882_324
+  - CH_SS_19999_214
+  - DE_SS_443_187
+  - SG_HYSTERIA2_443_698
+  - DE_HYSTERIA2_443_968
+  - ES_SS_443_224
+  - FR_SS_19999_178
+  - FI_SS_40647_245
+  - UA_SS_19999_198
+  - JP_SS_5555_336
+  - HK_SS_10612_413
+  - AE_SS_19999_188
+  - IL_HYSTERIA2_50160_1795
+  - US_SS_19999_32
+  - NL_SS_443_174
+  - Unknown_HTTP_443_15
+  - Unknown_WIREGUARD_4198_122
+  - SG_SS_19999_478
+  - GB_HTTP_443_396
+  - ZA_SS_443_438
+  - RU_HYSTERIA2_11592_447
+  - CH_HTTP_9443_432
+  - BA_HTTP_9443_576
+  - US_TUIC_33556_337
+  - BE_HTTP_443_393
+  - DE_HTTP_443_383
+  - CZ_HTTP_9443_430
+  - FR_HTTP_6103_363
+  - NL_HTTP_443_355
+  - TW_ANYTLS_443_1047
+  - HK_ANYTLS_443_998
+  - US_HYSTERIA2_8443_399
+  - RO_HTTP_9002_517
+  - SE_SS_19999_1743
+  - US_HYSTERIA_11008_1585
+  - Unknown_VMESS_443_712
+  - IT_SS_19999_196_2
+  - DE_VLESS_443_348
+  - NL_VLESS_80_348
+  - AE_VLESS_14430_683
+  - RU_VLESS_2053_1505
+  - US_VLESS_443_485
+  - US_VMESS_1270_12
+  - CA_VMESS_18000_65
+  - SG_VMESS_18000_594
+  - NL_VMESS_1270_284
+  - FR_VMESS_1270_274
+  - AT_VMESS_1270_620
+  - KZ_VLESS_8443_415
+  - FI_VLESS_8009_690
+  - SC_VLESS_443_639
+  - AE_HYSTERIA2_13337_278
+  - GB_SS_443_168
+  - CA_SS_445_2346
+  - CH_SS_19999_266
+  - DE_SS_19999_189
+  - DE_HYSTERIA2_443_1059
+  - FR_SS_19999_188
+  - JP_SS_5555_337
+  - AE_SS_19999_206
+  - US_SS_19999_47
+  - NL_SS_8080_232
+  - Unknown_HTTP_443_19
+  - SG_SS_19999_478_2
+  - ZA_SS_16233_441
+  - RU_HYSTERIA2_443_933
+  - DE_HTTP_9002_386
+  - NL_HTTP_9002_367
+  - TW_ANYTLS_443_2100
+  - HK_ANYTLS_443_1050
+  - US_HYSTERIA_11008_1670
+  - Unknown_VMESS_443_737
+  - IT_SS_19999_196_3
+  - DE_VLESS_443_355
+  - US_VLESS_80_1068
+  - US_VMESS_1270_12_2
+  - SG_VMESS_1270_688
+  - FR_VMESS_1270_286
+  - KZ_VLESS_8443_416
+  - GB_SS_19999_171
+  - CH_SS_19999_268
+  - DE_SS_8388_211
+  - FR_SS_19999_189
+  - JP_SS_5555_338
+  - US_SS_19999_48
+  - SG_SS_19999_539
+  - DE_HTTP_9002_404
+  - NL_HTTP_9002_368
+  - HK_ANYTLS_443_1199
+  - US_HYSTERIA_20022_1712
+  - Unknown_VMESS_443_761
+  - IT_SS_19999_196_4
+  - DE_VLESS_443_573
+  - US_VMESS_1270_13
+  - FR_VMESS_1270_296
+  - GB_SS_8080_171
+  - DE_SS_51628_214
+  - FR_SS_19999_191
+  - JP_SS_5555_339
+  - US_SS_19999_117
+  - DE_HTTP_9002_405
+  - NL_HTTP_9002_370
+  - Unknown_VMESS_443_762
+  - IT_SS_19999_197
+  - DE_VLESS_443_679
+  - US_VMESS_18000_20
+  - GB_SS_8080_172
+  - FR_SS_19999_1114
+  - JP_SS_5555_339_2
+  - US_SS_42878_204
+  - NL_HTTP_9002_372
+  - Unknown_VMESS_8443_2331
+  - IT_SS_19999_197_2
+  - US_VMESS_1270_29
+  - GB_SS_19999_177
+  - JP_SS_5555_339_3
+  - NL_HTTP_9002_386
+  - IT_SS_19999_198
+  - US_VMESS_1270_58
+  - GB_SS_8080_178
+  - JP_SS_5555_340
+  - NL_HTTP_9002_410
+  - IT_SS_19999_198_2
+  - US_VMESS_1270_58_2
+  - GB_SS_8080_179
+  - JP_SS_5555_341
+  - IT_SS_19999_198_3
+  - US_VMESS_1270_59
+  - GB_SS_8080_180
+  - JP_SS_5555_341_2
+  - IT_SS_19999_199
+  - US_VMESS_1270_59_2
+  - GB_SS_8080_181
+  - JP_SS_5555_342
+  - IT_SS_8388_212
+  - US_VMESS_1270_59_3
+  - GB_SS_8080_190
+  - JP_SS_5555_342_2
+  - US_VMESS_1270_62
+  - GB_SS_8080_192
+  - JP_SS_5555_342_3
+  - US_VMESS_1270_69
+  - GB_SS_443_205
+  - JP_SS_5555_343
+  - US_VMESS_1270_71
+  - GB_SS_443_207
+  - JP_SS_5555_343_2
+  - US_VMESS_1270_72
+  - GB_SS_443_208
+  - JP_SS_5555_343_3
+  - US_VMESS_1270_72_2
+  - GB_SS_443_210
+  - JP_SS_5555_344
+  - US_VMESS_1270_72_3
+  - GB_SS_19999_221
+  - JP_SS_5555_344_2
+  - US_VMESS_1270_73
+  - GB_SS_443_252
+  - JP_SS_5555_344_3
+  - US_VMESS_1270_75
+  - GB_SS_8080_470
+  - JP_SS_5555_345
+  - US_VMESS_1270_79
+  - GB_SS_8080_709
+  - JP_SS_5555_345_2
+  - US_VMESS_1270_79_2
+  - GB_SS_7001_2468
+  - JP_SS_5555_347
+  - US_VMESS_1270_80
+  - GB_SS_19999_2947
+  - JP_SS_5555_349
+  - US_VMESS_1270_80_2
+  - JP_SS_5555_358
+  - US_VMESS_1270_84
+  - JP_SS_5555_1008
+  - US_VMESS_1270_84_2
+  - US_VMESS_18000_134
+  - US_VMESS_18000_150
+  - US_VMESS_1270_175
+  - US_VMESS_1270_201
+  - US_VMESS_18000_398
+  - US_VMESS_18000_828
+  - US_VMESS_48111_1159
+  - US_VMESS_1270_2957
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -2296,221 +2467,234 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - US_VMESS_18000_23
-  - Unknown_HTTP_443_40
-  - US_SS_19999_45
-  - Unknown_HTTP_443_46
-  - US_SS_19999_54
-  - US_SSR_8080_64
-  - US_VMESS_48111_89
-  - US_VLESS_8443_96
-  - US_SS_19999_114
-  - CA_VMESS_18000_117
-  - CA_VMESS_18000_122
-  - US_VMESS_18000_131
-  - US_SS_19999_139
-  - US_ANYTLS_8443_148
-  - CA_SS_8882_157
-  - US_SS_19999_164
-  - Unknown_WIREGUARD_4198_166
-  - Unknown_VLESS_443_180
-  - JP_SS_5555_232
-  - JP_SS_5555_233
-  - JP_SS_5555_233_2
-  - JP_SS_5555_237
-  - JP_SS_5555_237_2
-  - JP_SS_5555_238
-  - JP_SS_5555_239
-  - JP_SS_5555_240
-  - JP_SS_5555_241
-  - JP_SS_5555_242
-  - JP_SS_5555_243
-  - JP_SS_6666_246
-  - JP_SS_5555_258
-  - JP_SS_5555_261
-  - JP_SS_5555_266
-  - JP_SS_5555_267
-  - JP_SS_5555_268
-  - JP_SS_5555_270
-  - JP_SS_5555_271
-  - HK_SS_3443_284
-  - NL_SS_443_284
-  - DE_SS_443_287
-  - GB_SS_443_295
-  - GB_SS_19999_300
-  - GB_SS_19999_300_2
-  - DE_SS_19999_302
-  - US_VMESS_8443_305
-  - AE_SS_19999_306
-  - GB_VLESS_4443_309
-  - NL_SS_8080_312
-  - AE_SS_19999_313
-  - AT_SS_8388_319
-  - GB_SS_443_322
-  - GB_SS_8080_322
-  - GB_SS_8080_323
-  - GB_SS_8080_324
-  - GB_SS_8080_325
-  - GB_SS_8080_326
-  - GB_SS_8080_326_2
-  - GB_SS_7001_329
-  - GB_SS_8080_330
-  - ES_SS_443_336
-  - GB_SS_8080_336
-  - GB_SS_8080_336_2
-  - FR_SS_19999_337
-  - FR_SS_19999_338
-  - FR_SS_19999_338_2
-  - US_SS_42878_338
-  - GB_SS_8080_338
-  - IT_SS_19999_340
-  - GB_SS_8080_340
-  - IT_SS_19999_341
-  - FR_SS_19999_341
-  - IT_SS_19999_342
-  - GB_SS_8080_342
-  - IT_SS_19999_344
-  - IT_SS_19999_346
-  - GB_SS_443_346
-  - GB_SS_443_347
-  - GB_SS_8080_347
-  - CH_SS_19999_351
-  - IT_SS_19999_351
-  - GB_SS_443_351
-  - UA_SS_19999_352
-  - IT_SS_19999_352
-  - DE_SS_51628_353
-  - IT_SS_19999_354
-  - IT_SS_19999_354_2
-  - IT_SS_19999_356
-  - IT_SS_8388_356
-  - US_VLESS_30016_357
-  - GB_SS_443_362
-  - SE_SS_19999_368
-  - GB_SS_19999_369
-  - CH_SS_19999_371
-  - CH_SS_19999_379
-  - DE_VLESS_49313_384
-  - SG_SS_19999_389
-  - SG_VMESS_18000_397
-  - FR_SS_19999_403
-  - SG_SS_19999_404
-  - JP_SS_5555_433
-  - SE_HYSTERIA2_443_435
-  - SG_VMESS_18000_437
-  - NL_HYSTERIA2_42848_440
-  - JP_SS_5555_453
-  - VN_VLESS_2086_454
-  - FR_VLESS_80_475
-  - NL_VLESS_80_476
-  - AE_HYSTERIA2_13337_493
-  - DE_VLESS_80_495
-  - AE_HYSTERIA2_13337_501
-  - AE_HYSTERIA2_13337_503
-  - AE_HYSTERIA2_13337_506
-  - SG_SS_19999_510
-  - NL_VLESS_80_512
-  - Unknown_VLESS_8080_521
-  - AE_HYSTERIA2_13337_527
-  - TW_TROJAN_443_545
-  - DE_SS_8388_549
-  - US_TROJAN_20003_564
-  - SG_TROJAN_443_569
-  - DE_HYSTERIA2_443_571
-  - PL_HYSTERIA2_42848_581
-  - ZA_SS_443_581
-  - ZA_SS_16233_582
-  - RU_VLESS_443_597
-  - NL_HTTP_9002_598
-  - BR_HYSTERIA2_20000_599
-  - GB_SS_19999_601
-  - SG_TROJAN_443_605
-  - NL_HTTP_9002_606
-  - DE_VLESS_443_606
-  - RU_HYSTERIA2_11592_608
-  - NL_HTTP_9002_609
-  - NL_HTTP_9002_610
-  - NL_HTTP_9002_610_2
-  - GB_HTTP_443_611
-  - SG_HYSTERIA2_443_617
-  - HK_TROJAN_443_620
-  - NL_HTTP_443_625
-  - NL_HTTP_9002_625
-  - BE_HTTP_443_628
-  - FR_HTTP_6103_632
-  - DE_HYSTERIA2_443_632
-  - CH_VLESS_48115_634
-  - DE_HTTP_443_643
-  - US_VLESS_443_655
-  - DE_HTTP_9002_662
-  - DE_HTTP_9002_666
-  - DE_HTTP_9002_677
-  - CH_HTTP_9443_682
-  - JP_SS_5555_691
-  - JP_SS_5555_697
-  - CZ_HTTP_9443_713
-  - US_TROJAN_20003_713
-  - DE_VLESS_443_717
-  - US_HYSTERIA2_443_719
-  - US_VLESS_443_742
-  - RU_VLESS_443_745
-  - JP_SS_5555_764
-  - DE_VLESS_443_766
-  - RU_SS_43558_797
-  - HK_ANYTLS_443_799
-  - AE_VLESS_14430_808
-  - BA_HTTP_9443_819
-  - DE_VLESS_443_851
-  - TW_ANYTLS_443_854
-  - RO_HTTP_9002_888
-  - HK_ANYTLS_443_923
-  - HK_ANYTLS_443_926
-  - RU_VLESS_443_1015
-  - RU_VLESS_443_1018
-  - IN_VLESS_14430_1026
-  - JP_SS_5555_1048
-  - TW_ANYTLS_443_1071
-  - US_VMESS_18000_1113
-  - RU_VLESS_443_1156
-  - RU_HYSTERIA2_25443_1166
-  - US_HYSTERIA_11008_1173
-  - Unknown_VLESS_443_1241
-  - Unknown_VLESS_443_1248
-  - TW_ANYTLS_443_1255
-  - RU_VLESS_443_1273
-  - IL_VLESS_443_1287
-  - SC_VLESS_443_1308
-  - Unknown_VMESS_443_1385
-  - Unknown_VLESS_443_1407
-  - Unknown_VLESS_443_1442
-  - Unknown_VLESS_443_1459
-  - Unknown_VLESS_443_1489
-  - Unknown_VMESS_443_1552
-  - Unknown_VLESS_443_1579
-  - KR_VLESS_25555_1581
-  - TW_ANYTLS_443_1597
-  - GB_SS_19999_1612
-  - TW_ANYTLS_443_1651
-  - SC_VLESS_443_1757
-  - Unknown_VMESS_443_1761
-  - CA_SS_5601_1766
-  - Unknown_VMESS_443_1805
-  - US_SS_2375_1855
-  - Unknown_VMESS_443_1899
-  - AE_VLESS_22573_1903
-  - CA_SS_445_1917
-  - RU_VLESS_443_1995
-  - FR_SS_19999_1998
-  - RU_VLESS_443_2083
-  - SC_VLESS_443_2355
-  - FI_SS_40647_2388
-  - FR_HYSTERIA_24667_2422
-  - FI_VLESS_443_2619
-  - NL_VLESS_443_2650
-  - KR_VMESS_80_2675
-  - IE_SS_443_2855
-  - HK_VLESS_443_2909
-  - NL_VLESS_443_2992
+  - US_VMESS_18000_12
+  - US_VMESS_1270_12
+  - US_VMESS_1270_12_2
+  - US_VMESS_1270_13
+  - Unknown_HTTP_443_15
+  - Unknown_HTTP_443_19
+  - US_VMESS_18000_20
+  - US_VMESS_1270_29
+  - US_SS_19999_32
+  - CA_VMESS_18000_42
+  - US_SS_19999_47
+  - US_SS_19999_48
+  - US_VMESS_1270_58
+  - US_VMESS_1270_58_2
+  - US_VMESS_1270_59
+  - US_VMESS_1270_59_2
+  - US_VMESS_1270_59_3
+  - US_VMESS_1270_62
+  - CA_VMESS_18000_65
+  - US_VMESS_1270_69
+  - US_VMESS_1270_71
+  - US_VMESS_1270_72
+  - US_VMESS_1270_72_2
+  - US_VMESS_1270_72_3
+  - US_VMESS_1270_73
+  - US_VMESS_1270_75
+  - US_VMESS_1270_79
+  - US_VMESS_1270_79_2
+  - US_VMESS_1270_80
+  - US_VMESS_1270_80_2
+  - US_VMESS_1270_84
+  - US_VMESS_1270_84_2
+  - US_SS_19999_117
+  - US_SSR_8080_118
+  - Unknown_WIREGUARD_4198_122
+  - US_VMESS_18000_134
+  - US_VMESS_18000_150
+  - GB_SS_19999_166
+  - GB_SS_443_168
+  - GB_SS_19999_171
+  - GB_SS_8080_171
+  - GB_VLESS_4443_172
+  - GB_SS_8080_172
+  - NL_SS_443_174
+  - US_VMESS_1270_175
+  - GB_SS_19999_177
+  - FR_SS_19999_178
+  - GB_SS_8080_178
+  - GB_SS_8080_179
+  - GB_SS_8080_180
+  - GB_SS_8080_181
+  - DE_SS_443_187
+  - AE_SS_19999_188
+  - FR_SS_19999_188
+  - DE_SS_19999_189
+  - FR_SS_19999_189
+  - GB_SS_8080_190
+  - FR_SS_19999_191
+  - GB_SS_8080_192
+  - DE_VMESS_8888_194
+  - DE_VLESS_49313_195
+  - IT_SS_19999_196
+  - IT_SS_19999_196_2
+  - IT_SS_19999_196_3
+  - IT_SS_19999_196_4
+  - IT_SS_19999_197
+  - IT_SS_19999_197_2
+  - UA_SS_19999_198
+  - IT_SS_19999_198
+  - IT_SS_19999_198_2
+  - IT_SS_19999_198_3
+  - IT_SS_19999_199
+  - AT_SS_8388_201
+  - US_VMESS_1270_201
+  - US_SS_42878_204
+  - GB_SS_443_205
+  - AE_SS_19999_206
+  - GB_SS_443_207
+  - GB_SS_443_208
+  - GB_SS_443_210
+  - DE_SS_8388_211
+  - IT_SS_8388_212
+  - CH_SS_19999_214
+  - DE_SS_51628_214
+  - GB_SS_19999_221
+  - ES_SS_443_224
+  - NL_SS_8080_232
+  - FI_SS_40647_245
+  - GB_SS_443_252
+  - SE_HYSTERIA2_443_261
+  - CH_SS_19999_266
+  - NL_HYSTERIA2_42848_267
+  - FR_VMESS_1270_268
+  - CH_SS_19999_268
+  - AE_HYSTERIA2_13337_269
+  - FR_VMESS_1270_274
+  - NL_VMESS_1270_276
+  - AE_HYSTERIA2_13337_278
+  - US_VLESS_8443_281
+  - NL_VMESS_1270_284
+  - FR_VMESS_1270_286
+  - FR_VMESS_1270_296
+  - FR_VLESS_80_309
+  - CA_SS_8882_324
+  - JP_SS_5555_336
+  - US_TUIC_33556_337
+  - JP_SS_5555_337
+  - JP_SS_5555_338
+  - JP_SS_5555_339
+  - JP_SS_5555_339_2
+  - JP_SS_5555_339_3
+  - JP_SS_5555_340
+  - JP_SS_5555_341
+  - JP_SS_5555_341_2
+  - JP_SS_5555_342
+  - JP_SS_5555_342_2
+  - JP_SS_5555_342_3
+  - JP_SS_5555_343
+  - JP_SS_5555_343_2
+  - JP_SS_5555_343_3
+  - NL_VLESS_443_344
+  - JP_SS_5555_344
+  - JP_SS_5555_344_2
+  - JP_SS_5555_344_3
+  - JP_SS_5555_345
+  - JP_SS_5555_345_2
+  - JP_SS_5555_347
+  - DE_VLESS_443_348
+  - NL_VLESS_80_348
+  - JP_SS_5555_349
+  - NL_HTTP_443_355
+  - DE_VLESS_443_355
+  - JP_SS_5555_358
+  - FR_HTTP_6103_363
+  - SE_VMESS_1270_367
+  - NL_HTTP_9002_367
+  - CH_VLESS_48115_368
+  - NL_HTTP_9002_368
+  - NL_HTTP_9002_370
+  - NL_HTTP_9002_372
+  - PL_HYSTERIA2_42848_383
+  - DE_HTTP_443_383
+  - DE_HTTP_9002_386
+  - NL_HTTP_9002_386
+  - BR_VMESS_1270_391
+  - BE_HTTP_443_393
+  - GB_HTTP_443_396
+  - US_VMESS_18000_398
+  - US_HYSTERIA2_8443_399
+  - DE_HTTP_9002_404
+  - DE_HTTP_9002_405
+  - NL_HTTP_9002_410
+  - HK_SS_10612_413
+  - KZ_VLESS_8443_414
+  - KZ_VLESS_8443_415
+  - KZ_VLESS_8443_416
+  - CZ_HTTP_9443_430
+  - CH_HTTP_9443_432
+  - ZA_SS_443_438
+  - SC_VLESS_443_440
+  - ZA_SS_16233_441
+  - RU_HYSTERIA2_11592_447
+  - SG_VMESS_18000_463
+  - GB_SS_8080_470
+  - IL_VLESS_443_471
+  - SG_SS_19999_478
+  - SG_SS_19999_478_2
+  - US_VLESS_443_485
+  - MY_VMESS_10000_491
+  - RO_HTTP_9002_517
+  - JP_VLESS_443_520
+  - SG_SS_19999_539
+  - VN_VLESS_2086_553
+  - DE_VLESS_443_573
+  - BA_HTTP_9443_576
+  - AT_VMESS_1270_585
+  - AE_VLESS_22573_588
+  - SG_VMESS_18000_594
+  - TW_TROJAN_443_595
+  - JP_HYSTERIA2_443_614
+  - AT_VMESS_1270_620
+  - SC_VLESS_443_639
+  - FI_VLESS_8009_677
+  - DE_VLESS_443_679
+  - AE_VLESS_14430_683
+  - US_TROJAN_20003_687
+  - SG_VMESS_1270_688
+  - FI_VLESS_8009_690
+  - SG_HYSTERIA2_443_698
+  - Unknown_VMESS_443_701
+  - GB_SS_8080_709
+  - Unknown_VMESS_443_712
+  - Unknown_VMESS_443_737
+  - Unknown_VMESS_443_761
+  - Unknown_VMESS_443_762
+  - HK_TROJAN_443_765
+  - US_VMESS_18000_828
+  - IN_VLESS_14430_837
+  - Unknown_VLESS_8080_846
+  - RU_HYSTERIA2_443_933
+  - DE_HYSTERIA2_443_968
+  - HK_ANYTLS_443_998
+  - JP_SS_5555_1008
+  - TW_ANYTLS_443_1047
+  - HK_ANYTLS_443_1050
+  - DE_HYSTERIA2_443_1059
+  - US_VLESS_80_1068
+  - RU_VLESS_443_1098
+  - FR_SS_19999_1114
+  - US_VMESS_48111_1159
+  - HK_ANYTLS_443_1199
+  - RU_VLESS_2053_1505
+  - FR_HYSTERIA_24667_1554
+  - GB_VMESS_8448_1583
+  - US_HYSTERIA_11008_1585
+  - KR_VLESS_25555_1606
+  - US_HYSTERIA_11008_1670
+  - US_HYSTERIA_20022_1712
+  - SE_SS_19999_1743
+  - IL_HYSTERIA2_50160_1795
+  - TW_ANYTLS_443_2100
+  - Unknown_VMESS_8443_2331
+  - CA_SS_445_2346
+  - GB_SS_7001_2468
+  - AE_VMESS_1270_2630
+  - SE_VLESS_443_2636
+  - GB_SS_19999_2947
+  - US_VMESS_1270_2957
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -2522,413 +2706,432 @@ proxy-groups:
 - name: 🌍 AE
   type: url-test
   proxies:
-  - AE_HYSTERIA2_13337_493
-  - AE_VLESS_14430_808
-  - AE_SS_19999_306
-  - AE_HYSTERIA2_13337_501
-  - AE_VLESS_22573_1903
-  - AE_SS_19999_313
-  - AE_HYSTERIA2_13337_503
-  - AE_HYSTERIA2_13337_506
-  - AE_HYSTERIA2_13337_527
+  - AE_VLESS_22573_588
+  - AE_VMESS_1270_2630
+  - AE_HYSTERIA2_13337_269
+  - AE_SS_19999_188
+  - AE_VLESS_14430_683
+  - AE_HYSTERIA2_13337_278
+  - AE_SS_19999_206
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 AT
   type: url-test
   proxies:
-  - AT_SS_8388_319
+  - AT_VMESS_1270_585
+  - AT_SS_8388_201
+  - AT_VMESS_1270_620
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 BA
   type: url-test
   proxies:
-  - BA_HTTP_9443_819
+  - BA_HTTP_9443_576
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 BE
   type: url-test
   proxies:
-  - BE_HTTP_443_628
+  - BE_HTTP_443_393
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 BR
   type: url-test
   proxies:
-  - BR_HYSTERIA2_20000_599
+  - BR_VMESS_1270_391
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 CA
   type: url-test
   proxies:
-  - CA_VMESS_18000_117
-  - CA_SS_8882_157
-  - CA_VMESS_18000_122
-  - CA_SS_5601_1766
-  - CA_SS_445_1917
+  - CA_VMESS_18000_42
+  - CA_SS_8882_324
+  - CA_VMESS_18000_65
+  - CA_SS_445_2346
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 CH
   type: url-test
   proxies:
-  - CH_SS_19999_351
-  - CH_VLESS_48115_634
-  - CH_HTTP_9443_682
-  - CH_SS_19999_371
-  - CH_SS_19999_379
+  - CH_VLESS_48115_368
+  - CH_SS_19999_214
+  - CH_HTTP_9443_432
+  - CH_SS_19999_266
+  - CH_SS_19999_268
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 CZ
   type: url-test
   proxies:
-  - CZ_HTTP_9443_713
+  - CZ_HTTP_9443_430
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 DE
   type: url-test
   proxies:
-  - DE_VLESS_49313_384
-  - DE_HYSTERIA2_443_571
-  - DE_SS_443_287
-  - DE_HTTP_443_643
-  - DE_VLESS_80_495
-  - DE_HYSTERIA2_443_632
-  - DE_SS_19999_302
-  - DE_HTTP_9002_662
-  - DE_VLESS_443_606
-  - DE_SS_51628_353
-  - DE_HTTP_9002_666
-  - DE_VLESS_443_717
-  - DE_SS_8388_549
-  - DE_HTTP_9002_677
-  - DE_VLESS_443_766
-  - DE_VLESS_443_851
+  - DE_VLESS_49313_195
+  - DE_VMESS_8888_194
+  - DE_SS_443_187
+  - DE_HYSTERIA2_443_968
+  - DE_HTTP_443_383
+  - DE_VLESS_443_348
+  - DE_SS_19999_189
+  - DE_HYSTERIA2_443_1059
+  - DE_HTTP_9002_386
+  - DE_VLESS_443_355
+  - DE_SS_8388_211
+  - DE_HTTP_9002_404
+  - DE_VLESS_443_573
+  - DE_SS_51628_214
+  - DE_HTTP_9002_405
+  - DE_VLESS_443_679
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 ES
   type: url-test
   proxies:
-  - ES_SS_443_336
+  - ES_SS_443_224
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 FI
   type: url-test
   proxies:
-  - FI_VLESS_443_2619
-  - FI_SS_40647_2388
+  - FI_VLESS_8009_677
+  - FI_SS_40647_245
+  - FI_VLESS_8009_690
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 FR
   type: url-test
   proxies:
-  - FR_VLESS_80_475
-  - FR_HYSTERIA_24667_2422
-  - FR_SS_19999_337
-  - FR_HTTP_6103_632
-  - FR_SS_19999_338
-  - FR_SS_19999_338_2
-  - FR_SS_19999_341
-  - FR_SS_19999_403
-  - FR_SS_19999_1998
+  - FR_VLESS_80_309
+  - FR_VMESS_1270_268
+  - FR_HYSTERIA_24667_1554
+  - FR_SS_19999_178
+  - FR_HTTP_6103_363
+  - FR_VMESS_1270_274
+  - FR_SS_19999_188
+  - FR_VMESS_1270_286
+  - FR_SS_19999_189
+  - FR_VMESS_1270_296
+  - FR_SS_19999_191
+  - FR_SS_19999_1114
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 GB
   type: url-test
   proxies:
-  - GB_SS_443_295
-  - GB_VLESS_4443_309
-  - GB_HTTP_443_611
-  - GB_SS_19999_300
-  - GB_SS_19999_300_2
-  - GB_SS_443_322
-  - GB_SS_8080_322
-  - GB_SS_8080_323
-  - GB_SS_8080_324
-  - GB_SS_8080_325
-  - GB_SS_8080_326
-  - GB_SS_8080_326_2
-  - GB_SS_7001_329
-  - GB_SS_8080_330
-  - GB_SS_8080_336
-  - GB_SS_8080_336_2
-  - GB_SS_8080_338
-  - GB_SS_8080_340
-  - GB_SS_8080_342
-  - GB_SS_443_346
-  - GB_SS_443_347
-  - GB_SS_8080_347
-  - GB_SS_443_351
-  - GB_SS_443_362
-  - GB_SS_19999_369
-  - GB_SS_19999_601
-  - GB_SS_19999_1612
+  - GB_VMESS_8448_1583
+  - GB_VLESS_4443_172
+  - GB_SS_19999_166
+  - GB_HTTP_443_396
+  - GB_SS_443_168
+  - GB_SS_19999_171
+  - GB_SS_8080_171
+  - GB_SS_8080_172
+  - GB_SS_19999_177
+  - GB_SS_8080_178
+  - GB_SS_8080_179
+  - GB_SS_8080_180
+  - GB_SS_8080_181
+  - GB_SS_8080_190
+  - GB_SS_8080_192
+  - GB_SS_443_205
+  - GB_SS_443_207
+  - GB_SS_443_208
+  - GB_SS_443_210
+  - GB_SS_19999_221
+  - GB_SS_443_252
+  - GB_SS_8080_470
+  - GB_SS_8080_709
+  - GB_SS_7001_2468
+  - GB_SS_19999_2947
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 HK
   type: url-test
   proxies:
-  - HK_TROJAN_443_620
-  - HK_SS_3443_284
-  - HK_ANYTLS_443_799
-  - HK_VLESS_443_2909
-  - HK_ANYTLS_443_923
-  - HK_ANYTLS_443_926
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 100
-- name: 🌍 IE
-  type: url-test
-  proxies:
-  - IE_SS_443_2855
+  - HK_TROJAN_443_765
+  - HK_SS_10612_413
+  - HK_ANYTLS_443_998
+  - HK_ANYTLS_443_1050
+  - HK_ANYTLS_443_1199
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 IL
   type: url-test
   proxies:
-  - IL_VLESS_443_1287
+  - IL_VLESS_443_471
+  - IL_HYSTERIA2_50160_1795
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 IN
   type: url-test
   proxies:
-  - IN_VLESS_14430_1026
+  - IN_VLESS_14430_837
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 IT
   type: url-test
   proxies:
-  - IT_SS_19999_340
-  - IT_SS_19999_341
-  - IT_SS_19999_342
-  - IT_SS_19999_344
-  - IT_SS_19999_346
-  - IT_SS_19999_351
-  - IT_SS_19999_352
-  - IT_SS_19999_354
-  - IT_SS_19999_354_2
-  - IT_SS_19999_356
-  - IT_SS_8388_356
+  - IT_SS_19999_196
+  - IT_SS_19999_196_2
+  - IT_SS_19999_196_3
+  - IT_SS_19999_196_4
+  - IT_SS_19999_197
+  - IT_SS_19999_197_2
+  - IT_SS_19999_198
+  - IT_SS_19999_198_2
+  - IT_SS_19999_198_3
+  - IT_SS_19999_199
+  - IT_SS_8388_212
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 JP
   type: url-test
   proxies:
-  - JP_SS_5555_232
-  - JP_SS_5555_233
-  - JP_SS_5555_233_2
-  - JP_SS_5555_237
-  - JP_SS_5555_237_2
-  - JP_SS_5555_238
-  - JP_SS_5555_239
-  - JP_SS_5555_240
-  - JP_SS_5555_241
-  - JP_SS_5555_242
-  - JP_SS_5555_243
-  - JP_SS_6666_246
-  - JP_SS_5555_258
-  - JP_SS_5555_261
-  - JP_SS_5555_266
-  - JP_SS_5555_267
-  - JP_SS_5555_268
-  - JP_SS_5555_270
-  - JP_SS_5555_271
-  - JP_SS_5555_433
-  - JP_SS_5555_453
-  - JP_SS_5555_691
-  - JP_SS_5555_697
-  - JP_SS_5555_764
-  - JP_SS_5555_1048
+  - JP_VLESS_443_520
+  - JP_HYSTERIA2_443_614
+  - JP_SS_5555_336
+  - JP_SS_5555_337
+  - JP_SS_5555_338
+  - JP_SS_5555_339
+  - JP_SS_5555_339_2
+  - JP_SS_5555_339_3
+  - JP_SS_5555_340
+  - JP_SS_5555_341
+  - JP_SS_5555_341_2
+  - JP_SS_5555_342
+  - JP_SS_5555_342_2
+  - JP_SS_5555_342_3
+  - JP_SS_5555_343
+  - JP_SS_5555_343_2
+  - JP_SS_5555_343_3
+  - JP_SS_5555_344
+  - JP_SS_5555_344_2
+  - JP_SS_5555_344_3
+  - JP_SS_5555_345
+  - JP_SS_5555_345_2
+  - JP_SS_5555_347
+  - JP_SS_5555_349
+  - JP_SS_5555_358
+  - JP_SS_5555_1008
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 KR
   type: url-test
   proxies:
-  - KR_VMESS_80_2675
-  - KR_VLESS_25555_1581
+  - KR_VLESS_25555_1606
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 100
+- name: 🌍 KZ
+  type: url-test
+  proxies:
+  - KZ_VLESS_8443_414
+  - KZ_VLESS_8443_415
+  - KZ_VLESS_8443_416
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 100
+- name: 🌍 MY
+  type: url-test
+  proxies:
+  - MY_VMESS_10000_491
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 NL
   type: url-test
   proxies:
-  - NL_VLESS_80_476
-  - NL_SS_443_284
-  - NL_HTTP_9002_598
-  - NL_HYSTERIA2_42848_440
-  - NL_VLESS_80_512
-  - NL_SS_8080_312
-  - NL_HTTP_9002_606
-  - NL_VLESS_443_2650
-  - NL_HTTP_9002_609
-  - NL_VLESS_443_2992
-  - NL_HTTP_9002_610
-  - NL_HTTP_9002_610_2
-  - NL_HTTP_443_625
-  - NL_HTTP_9002_625
+  - NL_VLESS_443_344
+  - NL_VMESS_1270_276
+  - NL_HYSTERIA2_42848_267
+  - NL_SS_443_174
+  - NL_HTTP_443_355
+  - NL_VLESS_80_348
+  - NL_VMESS_1270_284
+  - NL_SS_8080_232
+  - NL_HTTP_9002_367
+  - NL_HTTP_9002_368
+  - NL_HTTP_9002_370
+  - NL_HTTP_9002_372
+  - NL_HTTP_9002_386
+  - NL_HTTP_9002_410
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 PL
   type: url-test
   proxies:
-  - PL_HYSTERIA2_42848_581
+  - PL_HYSTERIA2_42848_383
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 RO
   type: url-test
   proxies:
-  - RO_HTTP_9002_888
+  - RO_HTTP_9002_517
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 RU
   type: url-test
   proxies:
-  - RU_VLESS_443_597
-  - RU_HYSTERIA2_11592_608
-  - RU_SS_43558_797
-  - RU_VLESS_443_745
-  - RU_HYSTERIA2_25443_1166
-  - RU_VLESS_443_1015
-  - RU_VLESS_443_1018
-  - RU_VLESS_443_1156
-  - RU_VLESS_443_1273
-  - RU_VLESS_443_1995
-  - RU_VLESS_443_2083
+  - RU_VLESS_443_1098
+  - RU_HYSTERIA2_11592_447
+  - RU_VLESS_2053_1505
+  - RU_HYSTERIA2_443_933
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 SC
   type: url-test
   proxies:
-  - SC_VLESS_443_1308
-  - SC_VLESS_443_1757
-  - SC_VLESS_443_2355
+  - SC_VLESS_443_440
+  - SC_VLESS_443_639
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 SE
   type: url-test
   proxies:
-  - SE_HYSTERIA2_443_435
-  - SE_SS_19999_368
+  - SE_VLESS_443_2636
+  - SE_VMESS_1270_367
+  - SE_HYSTERIA2_443_261
+  - SE_SS_19999_1743
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 SG
   type: url-test
   proxies:
-  - SG_VMESS_18000_397
-  - SG_HYSTERIA2_443_617
-  - SG_SS_19999_389
-  - SG_TROJAN_443_569
-  - SG_VMESS_18000_437
-  - SG_SS_19999_404
-  - SG_TROJAN_443_605
-  - SG_SS_19999_510
+  - SG_VMESS_18000_463
+  - SG_HYSTERIA2_443_698
+  - SG_SS_19999_478
+  - SG_VMESS_18000_594
+  - SG_SS_19999_478_2
+  - SG_VMESS_1270_688
+  - SG_SS_19999_539
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 TW
   type: url-test
   proxies:
-  - TW_TROJAN_443_545
-  - TW_ANYTLS_443_854
-  - TW_ANYTLS_443_1071
-  - TW_ANYTLS_443_1255
-  - TW_ANYTLS_443_1597
-  - TW_ANYTLS_443_1651
+  - TW_TROJAN_443_595
+  - TW_ANYTLS_443_1047
+  - TW_ANYTLS_443_2100
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 UA
   type: url-test
   proxies:
-  - UA_SS_19999_352
+  - UA_SS_19999_198
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 US
   type: url-test
   proxies:
-  - US_VMESS_18000_23
-  - US_VLESS_8443_96
-  - US_TROJAN_20003_564
-  - US_SSR_8080_64
-  - US_HYSTERIA2_443_719
-  - US_SS_19999_45
-  - US_ANYTLS_8443_148
-  - US_HYSTERIA_11008_1173
-  - US_VMESS_48111_89
-  - US_VLESS_30016_357
-  - US_TROJAN_20003_713
-  - US_SS_19999_54
-  - US_VMESS_18000_131
-  - US_VLESS_443_655
-  - US_SS_19999_114
-  - US_VMESS_8443_305
-  - US_VLESS_443_742
-  - US_SS_19999_139
-  - US_VMESS_18000_1113
-  - US_SS_19999_164
-  - US_SS_42878_338
-  - US_SS_2375_1855
+  - US_TROJAN_20003_687
+  - US_VLESS_8443_281
+  - US_VMESS_18000_12
+  - US_SSR_8080_118
+  - US_SS_19999_32
+  - US_TUIC_33556_337
+  - US_HYSTERIA2_8443_399
+  - US_HYSTERIA_11008_1585
+  - US_VLESS_443_485
+  - US_VMESS_1270_12
+  - US_SS_19999_47
+  - US_HYSTERIA_11008_1670
+  - US_VLESS_80_1068
+  - US_VMESS_1270_12_2
+  - US_SS_19999_48
+  - US_HYSTERIA_20022_1712
+  - US_VMESS_1270_13
+  - US_SS_19999_117
+  - US_VMESS_18000_20
+  - US_SS_42878_204
+  - US_VMESS_1270_29
+  - US_VMESS_1270_58
+  - US_VMESS_1270_58_2
+  - US_VMESS_1270_59
+  - US_VMESS_1270_59_2
+  - US_VMESS_1270_59_3
+  - US_VMESS_1270_62
+  - US_VMESS_1270_69
+  - US_VMESS_1270_71
+  - US_VMESS_1270_72
+  - US_VMESS_1270_72_2
+  - US_VMESS_1270_72_3
+  - US_VMESS_1270_73
+  - US_VMESS_1270_75
+  - US_VMESS_1270_79
+  - US_VMESS_1270_79_2
+  - US_VMESS_1270_80
+  - US_VMESS_1270_80_2
+  - US_VMESS_1270_84
+  - US_VMESS_1270_84_2
+  - US_VMESS_18000_134
+  - US_VMESS_18000_150
+  - US_VMESS_1270_175
+  - US_VMESS_1270_201
+  - US_VMESS_18000_398
+  - US_VMESS_18000_828
+  - US_VMESS_48111_1159
+  - US_VMESS_1270_2957
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 Unknown
   type: url-test
   proxies:
-  - Unknown_VMESS_443_1385
-  - Unknown_VLESS_443_180
-  - Unknown_HTTP_443_40
-  - Unknown_WIREGUARD_4198_166
-  - Unknown_VMESS_443_1552
-  - Unknown_VLESS_8080_521
-  - Unknown_HTTP_443_46
-  - Unknown_VMESS_443_1761
-  - Unknown_VLESS_443_1241
-  - Unknown_VMESS_443_1805
-  - Unknown_VLESS_443_1248
-  - Unknown_VMESS_443_1899
-  - Unknown_VLESS_443_1407
-  - Unknown_VLESS_443_1442
-  - Unknown_VLESS_443_1459
-  - Unknown_VLESS_443_1489
-  - Unknown_VLESS_443_1579
+  - Unknown_VMESS_443_701
+  - Unknown_VLESS_8080_846
+  - Unknown_HTTP_443_15
+  - Unknown_WIREGUARD_4198_122
+  - Unknown_VMESS_443_712
+  - Unknown_HTTP_443_19
+  - Unknown_VMESS_443_737
+  - Unknown_VMESS_443_761
+  - Unknown_VMESS_443_762
+  - Unknown_VMESS_8443_2331
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 VN
   type: url-test
   proxies:
-  - VN_VLESS_2086_454
+  - VN_VLESS_2086_553
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: 🌍 ZA
   type: url-test
   proxies:
-  - ZA_SS_443_581
-  - ZA_SS_16233_582
+  - ZA_SS_443_438
+  - ZA_SS_16233_441
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
