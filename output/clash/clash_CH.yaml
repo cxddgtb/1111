@@ -5,40 +5,28 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: CH_VLESS_48115_368
-  type: vless
-  network: grpc
-  server: 138.124.86.230
-  port: 48115
-  uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-  servername: 138-124-86-230.sslip.io
-  tls: true
-  client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: 138-124-86-230-sslip-io
-  country: CH
 - cipher: aes-256-gcm
-  name: CH_SS_19999_214
+  name: CH_SS_19999_246
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 23.166.88.127
   type: ss
   country: CH
 - cipher: aes-256-gcm
-  name: CH_SS_19999_268
+  name: CH_SS_19999_282
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 79.127.184.75
   type: ss
   country: CH
 - cipher: aes-256-gcm
-  name: CH_SS_19999_266
+  name: CH_SS_19999_294
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 79.127.184.104
   type: ss
   country: CH
-- name: CH_HTTP_9443_432
+- name: CH_HTTP_9443_475
   port: 9443
   server: 149.88.27.33
   skip-cert-verify: true
@@ -61,11 +49,10 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - CH_VLESS_48115_368
-  - CH_SS_19999_214
-  - CH_SS_19999_268
-  - CH_SS_19999_266
-  - CH_HTTP_9443_432
+  - CH_SS_19999_246
+  - CH_SS_19999_282
+  - CH_SS_19999_294
+  - CH_HTTP_9443_475
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -78,11 +65,10 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - CH_SS_19999_214
-  - CH_SS_19999_266
-  - CH_SS_19999_268
-  - CH_VLESS_48115_368
-  - CH_HTTP_9443_432
+  - CH_SS_19999_246
+  - CH_SS_19999_282
+  - CH_SS_19999_294
+  - CH_HTTP_9443_475
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -94,11 +80,10 @@ proxy-groups:
 - name: 🌍 CH
   type: url-test
   proxies:
-  - CH_VLESS_48115_368
-  - CH_SS_19999_214
-  - CH_SS_19999_268
-  - CH_SS_19999_266
-  - CH_HTTP_9443_432
+  - CH_SS_19999_246
+  - CH_SS_19999_282
+  - CH_SS_19999_294
+  - CH_HTTP_9443_475
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

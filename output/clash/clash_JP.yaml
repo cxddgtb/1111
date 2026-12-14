@@ -5,23 +5,21 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- type: vless
-  name: JP_VLESS_443_520
-  server: 116.206.93.33
-  port: 443
-  uuid: 6860a77e-bade-46f9-a014-07a9d5403e1f
-  flow: xtls-rprx-vision
+- type: vmess
+  name: JP_VMESS_80_680
+  server: 172.111.146.64
+  port: 80
+  uuid: 05b8c783-7f59-47f9-9923-06a465679f6a
+  cipher: auto
+  alterId: 0
   udp: true
-  tls: true
-  servername: www.apple.com
-  sni: www.apple.com
+  tls: false
   skip-cert-verify: false
-  client-fingerprint: safari
-  reality-opts:
-    public-key: QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI
-    short-id: 9b395e284c122848
+  network: ws
+  ws-opts:
+    path: /vmess/
   country: JP
-- name: JP_HYSTERIA2_443_614
+- name: JP_HYSTERIA2_443_443
   password: FuxeHy2_2026Pass
   port: 443
   server: 38.207.136.9
@@ -31,171 +29,171 @@ proxies:
   type: hysteria2
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_342
-  password: '123456'
-  port: 5555
-  server: 8.211.174.60
-  type: ss
-  country: JP
-- cipher: aes-256-gcm
-  name: JP_SS_5555_345
+  name: JP_SS_5555_295
   password: '123456'
   port: 5555
   server: 8.209.245.25
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_342_2
+  name: JP_SS_5555_297
   password: '123456'
   port: 5555
   server: 8.216.16.102
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_344
+  name: JP_SS_5555_324
+  password: '123456'
+  port: 5555
+  server: 8.211.174.60
+  type: ss
+  country: JP
+- cipher: aes-256-gcm
+  name: JP_SS_5555_299
   password: '123456'
   port: 5555
   server: 8.216.9.151
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_340
-  password: '123456'
-  port: 5555
-  server: 8.216.18.167
-  type: ss
-  country: JP
-- cipher: aes-256-gcm
-  name: JP_SS_5555_341
+  name: JP_SS_5555_297_2
   password: '123456'
   port: 5555
   server: 8.216.14.14
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_343
+  name: JP_SS_5555_291
   password: '123456'
   port: 5555
   server: 8.216.17.52
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_343_2
+  name: JP_SS_5555_296
+  password: '123456'
+  port: 5555
+  server: 8.216.9.154
+  type: ss
+  country: JP
+- cipher: aes-256-gcm
+  name: JP_SS_5555_296_2
   password: '123456'
   port: 5555
   server: 8.216.18.189
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_338
-  password: '123456'
-  port: 5555
-  server: 8.216.15.30
-  type: ss
-  country: JP
-- cipher: aes-256-gcm
-  name: JP_SS_5555_349
+  name: JP_SS_5555_300
   password: '123456'
   port: 5555
   server: 8.216.9.42
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_339
+  name: JP_SS_5555_294
+  password: '123456'
+  port: 5555
+  server: 8.216.15.30
+  type: ss
+  country: JP
+- cipher: aes-256-gcm
+  name: JP_SS_5555_297_3
   password: '123456'
   port: 5555
   server: 8.216.6.19
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_342_3
-  password: '123456'
-  port: 5555
-  server: 8.216.18.170
-  type: ss
-  country: JP
-- cipher: aes-256-gcm
-  name: JP_SS_5555_343_3
+  name: JP_SS_5555_302
   password: '123456'
   port: 5555
   server: 8.211.130.59
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_339_2
+  name: JP_SS_5555_296_3
   password: '123456'
   port: 5555
   server: 8.216.6.223
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_339_3
+  name: JP_SS_5555_297_4
   password: '123456'
   port: 5555
   server: 8.216.9.217
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_344_2
+  name: JP_SS_5555_299_2
   password: '123456'
   port: 5555
   server: 47.74.17.125
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_347
+  name: JP_SS_5555_294_2
   password: '123456'
   port: 5555
   server: 8.216.14.94
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_337
+  name: JP_SS_6666_296
+  password: '123456'
+  port: 6666
+  server: 8.216.7.10
+  type: ss
+  country: JP
+- cipher: aes-256-gcm
+  name: JP_SS_5555_294_3
   password: '123456'
   port: 5555
   server: 47.74.18.249
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_341_2
+  name: JP_SS_5555_299_3
   password: '123456'
   port: 5555
   server: 8.209.249.190
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_336
+  name: JP_SS_5555_297_5
   password: '123456'
   port: 5555
   server: 8.216.17.189
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_344_3
-  password: '123456'
-  port: 5555
-  server: 8.209.253.213
-  type: ss
-  country: JP
-- cipher: aes-256-gcm
-  name: JP_SS_5555_358
+  name: JP_SS_5555_305
   password: '123456'
   port: 5555
   server: 8.209.221.90
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_345_2
+  name: JP_SS_5555_293
   password: '123456'
   port: 5555
-  server: 8.216.3.160
+  server: 8.209.253.213
   type: ss
   country: JP
 - cipher: aes-256-gcm
-  name: JP_SS_5555_1008
+  name: JP_SS_5555_690
   password: '123456'
   port: 5555
-  server: 8.216.9.154
+  server: 8.216.18.170
+  type: ss
+  country: JP
+- cipher: aes-256-gcm
+  name: JP_SS_5555_921
+  password: '123456'
+  port: 5555
+  server: 8.216.18.167
   type: ss
   country: JP
 proxy-groups:
@@ -211,32 +209,32 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - JP_VLESS_443_520
-  - JP_HYSTERIA2_443_614
-  - JP_SS_5555_342
-  - JP_SS_5555_345
-  - JP_SS_5555_342_2
-  - JP_SS_5555_344
-  - JP_SS_5555_340
-  - JP_SS_5555_341
-  - JP_SS_5555_343
-  - JP_SS_5555_343_2
-  - JP_SS_5555_338
-  - JP_SS_5555_349
-  - JP_SS_5555_339
-  - JP_SS_5555_342_3
-  - JP_SS_5555_343_3
-  - JP_SS_5555_339_2
-  - JP_SS_5555_339_3
-  - JP_SS_5555_344_2
-  - JP_SS_5555_347
-  - JP_SS_5555_337
-  - JP_SS_5555_341_2
-  - JP_SS_5555_336
-  - JP_SS_5555_344_3
-  - JP_SS_5555_358
-  - JP_SS_5555_345_2
-  - JP_SS_5555_1008
+  - JP_VMESS_80_680
+  - JP_HYSTERIA2_443_443
+  - JP_SS_5555_295
+  - JP_SS_5555_297
+  - JP_SS_5555_324
+  - JP_SS_5555_299
+  - JP_SS_5555_297_2
+  - JP_SS_5555_291
+  - JP_SS_5555_296
+  - JP_SS_5555_296_2
+  - JP_SS_5555_300
+  - JP_SS_5555_294
+  - JP_SS_5555_297_3
+  - JP_SS_5555_302
+  - JP_SS_5555_296_3
+  - JP_SS_5555_297_4
+  - JP_SS_5555_299_2
+  - JP_SS_5555_294_2
+  - JP_SS_6666_296
+  - JP_SS_5555_294_3
+  - JP_SS_5555_299_3
+  - JP_SS_5555_297_5
+  - JP_SS_5555_305
+  - JP_SS_5555_293
+  - JP_SS_5555_690
+  - JP_SS_5555_921
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -249,32 +247,32 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - JP_SS_5555_336
-  - JP_SS_5555_337
-  - JP_SS_5555_338
-  - JP_SS_5555_339
-  - JP_SS_5555_339_2
-  - JP_SS_5555_339_3
-  - JP_SS_5555_340
-  - JP_SS_5555_341
-  - JP_SS_5555_341_2
-  - JP_SS_5555_342
-  - JP_SS_5555_342_2
-  - JP_SS_5555_342_3
-  - JP_SS_5555_343
-  - JP_SS_5555_343_2
-  - JP_SS_5555_343_3
-  - JP_SS_5555_344
-  - JP_SS_5555_344_2
-  - JP_SS_5555_344_3
-  - JP_SS_5555_345
-  - JP_SS_5555_345_2
-  - JP_SS_5555_347
-  - JP_SS_5555_349
-  - JP_SS_5555_358
-  - JP_VLESS_443_520
-  - JP_HYSTERIA2_443_614
-  - JP_SS_5555_1008
+  - JP_SS_5555_291
+  - JP_SS_5555_293
+  - JP_SS_5555_294
+  - JP_SS_5555_294_2
+  - JP_SS_5555_294_3
+  - JP_SS_5555_295
+  - JP_SS_5555_296
+  - JP_SS_5555_296_2
+  - JP_SS_5555_296_3
+  - JP_SS_6666_296
+  - JP_SS_5555_297
+  - JP_SS_5555_297_2
+  - JP_SS_5555_297_3
+  - JP_SS_5555_297_4
+  - JP_SS_5555_297_5
+  - JP_SS_5555_299
+  - JP_SS_5555_299_2
+  - JP_SS_5555_299_3
+  - JP_SS_5555_300
+  - JP_SS_5555_302
+  - JP_SS_5555_305
+  - JP_SS_5555_324
+  - JP_HYSTERIA2_443_443
+  - JP_VMESS_80_680
+  - JP_SS_5555_690
+  - JP_SS_5555_921
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -286,32 +284,32 @@ proxy-groups:
 - name: 🌍 JP
   type: url-test
   proxies:
-  - JP_VLESS_443_520
-  - JP_HYSTERIA2_443_614
-  - JP_SS_5555_342
-  - JP_SS_5555_345
-  - JP_SS_5555_342_2
-  - JP_SS_5555_344
-  - JP_SS_5555_340
-  - JP_SS_5555_341
-  - JP_SS_5555_343
-  - JP_SS_5555_343_2
-  - JP_SS_5555_338
-  - JP_SS_5555_349
-  - JP_SS_5555_339
-  - JP_SS_5555_342_3
-  - JP_SS_5555_343_3
-  - JP_SS_5555_339_2
-  - JP_SS_5555_339_3
-  - JP_SS_5555_344_2
-  - JP_SS_5555_347
-  - JP_SS_5555_337
-  - JP_SS_5555_341_2
-  - JP_SS_5555_336
-  - JP_SS_5555_344_3
-  - JP_SS_5555_358
-  - JP_SS_5555_345_2
-  - JP_SS_5555_1008
+  - JP_VMESS_80_680
+  - JP_HYSTERIA2_443_443
+  - JP_SS_5555_295
+  - JP_SS_5555_297
+  - JP_SS_5555_324
+  - JP_SS_5555_299
+  - JP_SS_5555_297_2
+  - JP_SS_5555_291
+  - JP_SS_5555_296
+  - JP_SS_5555_296_2
+  - JP_SS_5555_300
+  - JP_SS_5555_294
+  - JP_SS_5555_297_3
+  - JP_SS_5555_302
+  - JP_SS_5555_296_3
+  - JP_SS_5555_297_4
+  - JP_SS_5555_299_2
+  - JP_SS_5555_294_2
+  - JP_SS_6666_296
+  - JP_SS_5555_294_3
+  - JP_SS_5555_299_3
+  - JP_SS_5555_297_5
+  - JP_SS_5555_305
+  - JP_SS_5555_293
+  - JP_SS_5555_690
+  - JP_SS_5555_921
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

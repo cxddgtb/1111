@@ -5,23 +5,9 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: RU_VLESS_2053_1505
-  type: vless
-  server: 46.243.234.230
-  port: 2053
-  uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
-  network: ws
-  tls: true
-  servername: burstwe.net
-  client-fingerprint: chrome
-  ws-opts:
-    path: /api/v2/events
-    headers:
-      Host: burstwe.net
-  country: RU
 - type: vless
-  name: RU_VLESS_443_1098
-  server: ridge79.nookandladle.xyz
+  name: RU_VLESS_443_1007
+  server: 168.113.137.79
   port: 443
   uuid: ac1b4994-a9db-4b34-a5d6-70fcd0591b0a
   udp: true
@@ -29,31 +15,14 @@ proxies:
   servername: ridge79.nookandladle.xyz
   sni: ridge79.nookandladle.xyz
   skip-cert-verify: false
+  alpn:
+  - http/1.1
   client-fingerprint: safari
   network: ws
   ws-opts:
     path: /api/ridge/r79-nl
-  country: RU
-- auth: 41edb44c8e
-  name: RU_HYSTERIA2_11592_447
-  password: 41edb44c8e
-  port: 11592
-  server: 103.88.243.142
-  skip-cert-verify: true
-  sni: srv-17e124.21freedom.net
-  tls: false
-  type: hysteria2
-  country: RU
-- auth: 0xJ5rAQVkpnQxcwec26DWh
-  name: RU_HYSTERIA2_443_933
-  password: 0xJ5rAQVkpnQxcwec26DWh
-  port: 443
-  server: 188.225.39.176
-  skip-cert-verify: true
-  sni: www.godotengine.org
-  tls: false
-  type: hysteria2
-  udp: true
+    headers:
+      Host: ridge79.nookandladle.xyz
   country: RU
 proxy-groups:
 - name: 🚀 节点选择
@@ -68,10 +37,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - RU_VLESS_2053_1505
-  - RU_VLESS_443_1098
-  - RU_HYSTERIA2_11592_447
-  - RU_HYSTERIA2_443_933
+  - RU_VLESS_443_1007
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -84,10 +50,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - RU_HYSTERIA2_11592_447
-  - RU_HYSTERIA2_443_933
-  - RU_VLESS_443_1098
-  - RU_VLESS_2053_1505
+  - RU_VLESS_443_1007
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -99,10 +62,7 @@ proxy-groups:
 - name: 🌍 RU
   type: url-test
   proxies:
-  - RU_VLESS_2053_1505
-  - RU_VLESS_443_1098
-  - RU_HYSTERIA2_11592_447
-  - RU_HYSTERIA2_443_933
+  - RU_VLESS_443_1007
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

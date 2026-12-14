@@ -5,7 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: KR_VLESS_25555_1606
+- name: KR_VLESS_25555_2743
   type: vless
   server: 152.69.226.63
   port: 25555
@@ -18,6 +18,64 @@ proxies:
     path: /
     headers:
       Host: ''
+  country: KR
+- type: trojan
+  name: KR_TROJAN_443_525
+  server: 82.117.226.55
+  port: 443
+  password: UX82473651
+  udp: true
+  tls: true
+  servername: fit-tarpon.otter826.click
+  sni: fit-tarpon.otter826.click
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  country: KR
+- type: trojan
+  name: KR_TROJAN_2051_654
+  server: 01a.seoulcityhall.com.ua
+  port: 2051
+  password: 6e1b9a65-884f-3aa9-9469-bf6ec0f08610
+  udp: true
+  tls: true
+  servername: 45.32.28.232
+  sni: 45.32.28.232
+  skip-cert-verify: false
+  country: KR
+- type: trojan
+  name: KR_TROJAN_2050_706
+  server: 02a.seoulcitygovernment.com.ua
+  port: 2050
+  password: 6e1b9a65-884f-3aa9-9469-bf6ec0f08610
+  udp: true
+  tls: true
+  servername: 45.32.28.232
+  sni: 45.32.28.232
+  skip-cert-verify: false
+  country: KR
+- name: KR_VMESS_8888_467
+  type: vmess
+  network: tcp
+  server: 146.56.112.110
+  port: 8888
+  uuid: e7c302f3-90d6-42dd-9d7d-94a3683a3707
+  udp: true
+  alterId: 0
+  cipher: auto
+  country: KR
+- name: KR_VMESS_80_1564
+  type: vmess
+  network: ws
+  server: 132.145.80.230
+  port: 80
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  udp: true
+  alterId: 0
+  cipher: auto
+  ws-opts:
+    headers:
+      Host: kr02.a0a.xyz
+    path: /cctv13.m3u8
   country: KR
 proxy-groups:
 - name: 🚀 节点选择
@@ -32,7 +90,12 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - KR_VLESS_25555_1606
+  - KR_VLESS_25555_2743
+  - KR_TROJAN_443_525
+  - KR_TROJAN_2051_654
+  - KR_TROJAN_2050_706
+  - KR_VMESS_8888_467
+  - KR_VMESS_80_1564
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -45,7 +108,12 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - KR_VLESS_25555_1606
+  - KR_VMESS_8888_467
+  - KR_TROJAN_443_525
+  - KR_TROJAN_2051_654
+  - KR_TROJAN_2050_706
+  - KR_VMESS_80_1564
+  - KR_VLESS_25555_2743
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -57,7 +125,12 @@ proxy-groups:
 - name: 🌍 KR
   type: url-test
   proxies:
-  - KR_VLESS_25555_1606
+  - KR_VLESS_25555_2743
+  - KR_TROJAN_443_525
+  - KR_TROJAN_2051_654
+  - KR_TROJAN_2050_706
+  - KR_VMESS_8888_467
+  - KR_VMESS_80_1564
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

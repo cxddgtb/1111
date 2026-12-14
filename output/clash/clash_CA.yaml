@@ -5,7 +5,45 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: CA_VMESS_18000_65
+- type: ss
+  name: CA_SS_443_60
+  server: 134.195.198.163
+  port: 443
+  password: PmCqK98WqhSC
+  cipher: chacha20-ietf-poly1305
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  country: CA
+- cipher: aes-256-gcm
+  name: CA_SS_445_50
+  password: zDNVedRFPQexG9v
+  port: 445
+  server: 51.222.141.125
+  type: ss
+  country: CA
+- cipher: aes-256-gcm
+  name: CA_SS_8882_47
+  password: kDWvXYZoTBcGkC4
+  port: 8882
+  server: 51.222.136.236
+  type: ss
+  country: CA
+- cipher: aes-256-gcm
+  name: CA_SS_445_434
+  password: zDNVedRFPQexG9v
+  port: 445
+  server: 51.222.12.127
+  type: ss
+  country: CA
+- cipher: aes-256-gcm
+  name: CA_SS_5601_1148
+  password: Y6R9pAtvxxzmGC
+  port: 5601
+  server: 51.222.155.113
+  type: ss
+  country: CA
+- name: CA_VMESS_18000_47
   type: vmess
   network: tcp
   server: 23.162.200.198
@@ -15,7 +53,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: CA
-- name: CA_VMESS_18000_42
+- name: CA_VMESS_18000_2182
   type: vmess
   network: tcp
   server: 134.195.196.211
@@ -24,20 +62,6 @@ proxies:
   udp: true
   alterId: 0
   cipher: auto
-  country: CA
-- cipher: aes-256-gcm
-  name: CA_SS_8882_324
-  password: kDWvXYZoTBcGkC4
-  port: 8882
-  server: 51.222.136.236
-  type: ss
-  country: CA
-- cipher: aes-256-gcm
-  name: CA_SS_445_2346
-  password: zDNVedRFPQexG9v
-  port: 445
-  server: 51.222.141.125
-  type: ss
   country: CA
 proxy-groups:
 - name: 🚀 节点选择
@@ -52,10 +76,13 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - CA_VMESS_18000_65
-  - CA_VMESS_18000_42
-  - CA_SS_8882_324
-  - CA_SS_445_2346
+  - CA_SS_443_60
+  - CA_SS_445_50
+  - CA_SS_8882_47
+  - CA_SS_445_434
+  - CA_SS_5601_1148
+  - CA_VMESS_18000_47
+  - CA_VMESS_18000_2182
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -68,10 +95,13 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - CA_VMESS_18000_42
-  - CA_VMESS_18000_65
-  - CA_SS_8882_324
-  - CA_SS_445_2346
+  - CA_SS_8882_47
+  - CA_VMESS_18000_47
+  - CA_SS_445_50
+  - CA_SS_443_60
+  - CA_SS_445_434
+  - CA_SS_5601_1148
+  - CA_VMESS_18000_2182
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -83,10 +113,13 @@ proxy-groups:
 - name: 🌍 CA
   type: url-test
   proxies:
-  - CA_VMESS_18000_65
-  - CA_VMESS_18000_42
-  - CA_SS_8882_324
-  - CA_SS_445_2346
+  - CA_SS_443_60
+  - CA_SS_445_50
+  - CA_SS_8882_47
+  - CA_SS_445_434
+  - CA_SS_5601_1148
+  - CA_VMESS_18000_47
+  - CA_VMESS_18000_2182
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
