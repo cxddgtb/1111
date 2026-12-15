@@ -5,24 +5,29 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- type: vless
-  name: RU_VLESS_443_1007
-  server: 168.113.137.79
+- name: RU_HYSTERIA2_443_659
+  password: 0xJ5rAQVkpnQxcwec26DWh
   port: 443
-  uuid: ac1b4994-a9db-4b34-a5d6-70fcd0591b0a
-  udp: true
+  server: 188.225.83.219
+  skip-cert-verify: true
+  sni: www.godotengine.org
+  tls: false
+  type: hysteria2
+  country: RU
+- name: RU_VLESS_443_960
+  server: ru-nltw1.wemakecode.ru
+  port: 443
+  type: vless
+  uuid: 8b068a65-22c3-47bc-9adf-177cb7b96b8d
   tls: true
-  servername: ridge79.nookandladle.xyz
-  sni: ridge79.nookandladle.xyz
-  skip-cert-verify: false
-  alpn:
-  - http/1.1
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /api/ridge/r79-nl
-    headers:
-      Host: ridge79.nookandladle.xyz
+  servername: ru-nltw1.wemakecode.ru
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /api/v2/nl-xhttp/
+    host: ru-nltw1.wemakecode.ru
+    mode: auto
+  udp: true
   country: RU
 proxy-groups:
 - name: 🚀 节点选择
@@ -37,7 +42,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - RU_VLESS_443_1007
+  - RU_HYSTERIA2_443_659
+  - RU_VLESS_443_960
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -50,7 +56,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - RU_VLESS_443_1007
+  - RU_HYSTERIA2_443_659
+  - RU_VLESS_443_960
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -62,7 +69,8 @@ proxy-groups:
 - name: 🌍 RU
   type: url-test
   proxies:
-  - RU_VLESS_443_1007
+  - RU_HYSTERIA2_443_659
+  - RU_VLESS_443_960
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

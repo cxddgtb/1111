@@ -5,13 +5,34 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: PL_HYSTERIA2_42848_443
-  password: 04920673-035c-410d-94e4-5b1469d3fb6f
-  port: 42848
-  server: 91.211.27.231
-  sni: 91.211.27.231
-  tls: false
-  type: hysteria2
+- client-fingerprint: chrome
+  name: PL_VLESS_443_650
+  network: xhttp
+  port: 443
+  server: pl1.efv.me
+  servername: pl1.efv.me
+  tls: true
+  type: vless
+  udp: true
+  uuid: 2a30e0a3-ec32-4524-b928-5a0d44da3b1e
+  xhttp-opts:
+    host: pl1.efv.me
+    mode: stream-one
+    path: /api/v2/upload/498aee2dc35eba90cf437ae8
+  country: PL
+- name: PL_VLESS_443_1632
+  server: 212.2.39.52
+  port: 443
+  type: vless
+  uuid: 2d6b68d0-8376-4338-8225-db1c8226a6eb
+  tls: true
+  reality-opts:
+    public-key: U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM
+    short-id: 3c32e1d148f1b29c
+  servername: 8d3887t.nl25.h1clayd.shop
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
   country: PL
 proxy-groups:
 - name: 🚀 节点选择
@@ -26,7 +47,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - PL_HYSTERIA2_42848_443
+  - PL_VLESS_443_650
+  - PL_VLESS_443_1632
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -39,7 +61,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - PL_HYSTERIA2_42848_443
+  - PL_VLESS_443_650
+  - PL_VLESS_443_1632
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -51,7 +74,8 @@ proxy-groups:
 - name: 🌍 PL
   type: url-test
   proxies:
-  - PL_HYSTERIA2_42848_443
+  - PL_VLESS_443_650
+  - PL_VLESS_443_1632
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
