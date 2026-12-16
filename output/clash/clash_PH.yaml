@@ -5,13 +5,17 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: PH_TROJAN_46298_928
+- name: PH_VMESS_1270_518
+  type: vmess
+  server: 217.119.143.10
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
   network: tcp
-  password: 5t6i121em5lkmsmk
-  port: 46298
-  server: ph001.zestapp778.com
-  sni: ph001.zestapp778.com
-  type: trojan
+  tls: true
+  servername: xmfhlpy.com
+  ws-opts: null
   country: PH
 proxy-groups:
 - name: 🚀 节点选择
@@ -26,7 +30,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - PH_TROJAN_46298_928
+  - PH_VMESS_1270_518
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -39,7 +43,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - PH_TROJAN_46298_928
+  - PH_VMESS_1270_518
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -51,7 +55,7 @@ proxy-groups:
 - name: 🌍 PH
   type: url-test
   proxies:
-  - PH_TROJAN_46298_928
+  - PH_VMESS_1270_518
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

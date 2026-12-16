@@ -6,17 +6,24 @@ log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
 - cipher: chacha20-ietf-poly1305
-  name: ZA_SS_443_488
+  name: ZA_SS_443_543
   password: aduB9HGxQHjA2SBMRjkHX6
   port: 443
   server: 102.37.156.224
   type: ss
   country: ZA
 - cipher: chacha20-ietf-poly1305
-  name: ZA_SS_16233_494
+  name: ZA_SS_16233_544
   password: Xsy8Ox4yOV3xLlpxtjzs3X
   port: 16233
   server: 102.133.165.160
+  type: ss
+  country: ZA
+- cipher: aes-256-gcm
+  name: ZA_SS_19999_284
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 161.123.241.15
   type: ss
   country: ZA
 proxy-groups:
@@ -32,8 +39,9 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - ZA_SS_443_488
-  - ZA_SS_16233_494
+  - ZA_SS_443_543
+  - ZA_SS_16233_544
+  - ZA_SS_19999_284
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -46,8 +54,9 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - ZA_SS_443_488
-  - ZA_SS_16233_494
+  - ZA_SS_19999_284
+  - ZA_SS_443_543
+  - ZA_SS_16233_544
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -59,8 +68,9 @@ proxy-groups:
 - name: 🌍 ZA
   type: url-test
   proxies:
-  - ZA_SS_443_488
-  - ZA_SS_16233_494
+  - ZA_SS_443_543
+  - ZA_SS_16233_544
+  - ZA_SS_19999_284
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

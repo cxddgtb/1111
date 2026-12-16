@@ -5,27 +5,20 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: CZ_HTTP_9443_533
+- cipher: aes-256-gcm
+  name: CZ_SS_19999_349
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 152.233.16.130
+  type: ss
+  country: CZ
+- name: CZ_HTTP_9443_674
   password: None
   port: 9443
   server: 152.233.16.174
   skip-cert-verify: true
   tls: true
   type: http
-  udp: true
-  country: CZ
-- name: CZ_VLESS_8443_577
-  server: 95.182.80.144
-  port: 8443
-  type: vless
-  uuid: 2db97b2a-8ce7-484c-99b2-51d96e563937
-  tls: true
-  reality-opts:
-    public-key: yIpL6HUCUCvLQFSqgDwVGKW6V-w5DnRqItA8nwd3VCI
-    short-id: 52c46bf7fdd3b5be
-  servername: www.speedtest.net
-  client-fingerprint: chrome
-  network: tcp
   udp: true
   country: CZ
 proxy-groups:
@@ -41,8 +34,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - CZ_HTTP_9443_533
-  - CZ_VLESS_8443_577
+  - CZ_SS_19999_349
+  - CZ_HTTP_9443_674
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -55,8 +48,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - CZ_HTTP_9443_533
-  - CZ_VLESS_8443_577
+  - CZ_SS_19999_349
+  - CZ_HTTP_9443_674
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -68,8 +61,8 @@ proxy-groups:
 - name: 🌍 CZ
   type: url-test
   proxies:
-  - CZ_HTTP_9443_533
-  - CZ_VLESS_8443_577
+  - CZ_SS_19999_349
+  - CZ_HTTP_9443_674
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

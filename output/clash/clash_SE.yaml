@@ -5,7 +5,17 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: SE_HYSTERIA2_443_547
+- type: ss
+  name: SE_SS_19999_343
+  server: 45.159.13.9
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  country: SE
+- name: SE_HYSTERIA2_443_646
   password: d4ca9415f0eac7897472e1e5b86d2e96
   port: 443
   server: promo.betust.net
@@ -15,22 +25,11 @@ proxies:
   type: hysteria2
   country: SE
 - cipher: aes-256-gcm
-  name: SE_SS_19999_307
+  name: SE_SS_19999_342
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 138.199.55.243
   type: ss
-  country: SE
-- name: SE_VMESS_1270_445
-  type: vmess
-  network: tcp
-  server: 62.93.166.184
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
   country: SE
 proxy-groups:
 - name: 🚀 节点选择
@@ -45,9 +44,9 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SE_HYSTERIA2_443_547
-  - SE_SS_19999_307
-  - SE_VMESS_1270_445
+  - SE_SS_19999_343
+  - SE_HYSTERIA2_443_646
+  - SE_SS_19999_342
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -60,9 +59,9 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SE_SS_19999_307
-  - SE_VMESS_1270_445
-  - SE_HYSTERIA2_443_547
+  - SE_SS_19999_342
+  - SE_SS_19999_343
+  - SE_HYSTERIA2_443_646
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -74,9 +73,9 @@ proxy-groups:
 - name: 🌍 SE
   type: url-test
   proxies:
-  - SE_HYSTERIA2_443_547
-  - SE_SS_19999_307
-  - SE_VMESS_1270_445
+  - SE_SS_19999_343
+  - SE_HYSTERIA2_443_646
+  - SE_SS_19999_342
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

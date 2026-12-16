@@ -5,15 +5,17 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: TR_VMESS_26779_1044
+- name: TR_VMESS_11371_570
   type: vmess
-  network: tcp
-  server: 155.103.70.195
-  port: 26779
-  uuid: 82648b5b-b01f-4bee-b9dd-260144fe6be4
-  skip-cert-verify: true
+  server: 168.222.66.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  ws-opts: null
   country: TR
 proxy-groups:
 - name: 🚀 节点选择
@@ -28,7 +30,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - TR_VMESS_26779_1044
+  - TR_VMESS_11371_570
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -41,7 +43,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - TR_VMESS_26779_1044
+  - TR_VMESS_11371_570
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -53,7 +55,7 @@ proxy-groups:
 - name: 🌍 TR
   type: url-test
   proxies:
-  - TR_VMESS_26779_1044
+  - TR_VMESS_11371_570
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

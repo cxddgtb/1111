@@ -5,13 +5,12 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: HR_HTTP_443_481
-  password: None
-  port: 443
-  server: 154.47.29.161
-  skip-cert-verify: true
-  tls: true
-  type: http
+- cipher: aes-256-gcm
+  name: HR_SS_19999_358
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 82.47.142.9
+  type: ss
   country: HR
 proxy-groups:
 - name: 🚀 节点选择
@@ -26,7 +25,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - HR_HTTP_443_481
+  - HR_SS_19999_358
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -39,7 +38,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - HR_HTTP_443_481
+  - HR_SS_19999_358
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -51,7 +50,7 @@ proxy-groups:
 - name: 🌍 HR
   type: url-test
   proxies:
-  - HR_HTTP_443_481
+  - HR_SS_19999_358
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

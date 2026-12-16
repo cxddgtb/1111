@@ -5,32 +5,60 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: AE_VMESS_1270_446
-  type: vmess
+- type: vmess
+  name: AE_VMESS_1270_510
+  server: 151.247.88.44
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+  country: AE
+- type: vmess
+  name: AE_VMESS_11371_523
+  server: 151.247.88.87
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+  country: AE
+- type: vmess
+  name: AE_VMESS_1270_525
   server: 151.247.88.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
   cipher: auto
-  network: tcp
+  alterId: 0
+  udp: true
   tls: true
   servername: xmfhlpy.com
-  ws-opts: null
+  sni: xmfhlpy.com
+  skip-cert-verify: false
   country: AE
-- name: AE_VLESS_14430_698
-  network: ws
-  port: 14430
-  server: 95.174.68.188
-  servername: 95.174.68.188
-  tls: false
+- name: AE_VLESS_14430_843
   type: vless
+  server: 95.174.68.188
+  port: 14430
   uuid: 965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0
+  network: ws
+  tls: false
+  servername: 95.174.68.188
+  client-fingerprint: chrome
   ws-opts:
+    path: /vless
     headers:
       Host: 95.174.68.188
-    path: /vless
   country: AE
-- name: AE_HYSTERIA2_13337_1337
+- name: AE_HYSTERIA2_13337_452
   password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
   port: 13337
   server: 128.254.186.163
@@ -40,14 +68,14 @@ proxies:
   type: hysteria2
   country: AE
 - cipher: aes-256-gcm
-  name: AE_SS_19999_239
+  name: AE_SS_19999_287
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.241.19.36
   type: ss
   country: AE
 - cipher: aes-256-gcm
-  name: AE_SS_19999_234
+  name: AE_SS_19999_298
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.241.19.29
@@ -66,11 +94,13 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - AE_VMESS_1270_446
-  - AE_VLESS_14430_698
-  - AE_HYSTERIA2_13337_1337
-  - AE_SS_19999_239
-  - AE_SS_19999_234
+  - AE_VMESS_1270_510
+  - AE_VMESS_11371_523
+  - AE_VMESS_1270_525
+  - AE_VLESS_14430_843
+  - AE_HYSTERIA2_13337_452
+  - AE_SS_19999_287
+  - AE_SS_19999_298
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -83,11 +113,13 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - AE_SS_19999_234
-  - AE_SS_19999_239
-  - AE_VMESS_1270_446
-  - AE_VLESS_14430_698
-  - AE_HYSTERIA2_13337_1337
+  - AE_SS_19999_287
+  - AE_SS_19999_298
+  - AE_HYSTERIA2_13337_452
+  - AE_VMESS_1270_510
+  - AE_VMESS_11371_523
+  - AE_VMESS_1270_525
+  - AE_VLESS_14430_843
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -99,11 +131,13 @@ proxy-groups:
 - name: 🌍 AE
   type: url-test
   proxies:
-  - AE_VMESS_1270_446
-  - AE_VLESS_14430_698
-  - AE_HYSTERIA2_13337_1337
-  - AE_SS_19999_239
-  - AE_SS_19999_234
+  - AE_VMESS_1270_510
+  - AE_VMESS_11371_523
+  - AE_VMESS_1270_525
+  - AE_VLESS_14430_843
+  - AE_HYSTERIA2_13337_452
+  - AE_SS_19999_287
+  - AE_SS_19999_298
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
