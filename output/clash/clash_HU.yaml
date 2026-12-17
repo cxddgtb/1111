@@ -5,15 +5,16 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: HU_HTTP_443_522
-  port: 443
-  server: 146.70.203.18
+- name: HU_VMESS_1270_552
+  type: vmess
+  network: tcp
+  server: 212.11.29.35
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
-  sub_tag: R002-260618
   tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
+  alterId: 0
+  cipher: auto
   country: HU
 proxy-groups:
 - name: 🚀 节点选择
@@ -28,7 +29,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - HU_HTTP_443_522
+  - HU_VMESS_1270_552
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -41,7 +42,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - HU_HTTP_443_522
+  - HU_VMESS_1270_552
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -53,7 +54,7 @@ proxy-groups:
 - name: 🌍 HU
   type: url-test
   proxies:
-  - HU_HTTP_443_522
+  - HU_VMESS_1270_552
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

@@ -5,21 +5,74 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- type: vmess
-  name: BE_VMESS_11371_473
+- name: BE_VMESS_1270_405
+  type: vmess
+  network: tcp
+  server: 82.152.192.233
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: BE
+- name: BE_VMESS_11371_421
+  type: vmess
+  network: tcp
+  server: 82.152.192.183
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: BE
+- name: BE_VMESS_1270_428
+  type: vmess
+  network: tcp
+  server: 195.86.42.144
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: BE
+- name: BE_VMESS_11371_414
+  type: vmess
+  network: tcp
   server: 82.152.192.64
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  cipher: auto
-  alterId: 0
-  udp: true
+  skip-cert-verify: true
   tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
-  skip-cert-verify: false
+  alterId: 0
+  cipher: auto
+  country: BE
+- name: BE_VMESS_1270_419
+  type: vmess
+  network: tcp
+  server: 82.152.192.161
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: BE
+- name: BE_VMESS_1270_425
+  type: vmess
+  network: tcp
+  server: 82.152.192.38
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
   country: BE
 - type: vmess
-  name: BE_VMESS_1270_480
+  name: BE_VMESS_1270_430
   server: 82.152.192.110
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -31,58 +84,7 @@ proxies:
   sni: xmfhlpy.com
   skip-cert-verify: false
   country: BE
-- type: vmess
-  name: BE_VMESS_1270_489
-  server: 82.152.192.233
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  cipher: auto
-  alterId: 0
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
-  skip-cert-verify: false
-  country: BE
-- type: vmess
-  name: BE_VMESS_1270_459
-  server: 82.152.192.161
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  cipher: auto
-  alterId: 0
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
-  skip-cert-verify: false
-  country: BE
-- type: vmess
-  name: BE_VMESS_1270_481
-  server: 82.152.192.38
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  cipher: auto
-  alterId: 0
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
-  skip-cert-verify: false
-  country: BE
-- name: BE_VMESS_1270_488
-  type: vmess
-  server: 195.86.42.144
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
-  country: BE
-- name: BE_HTTP_443_813
+- name: BE_HTTP_443_675
   port: 443
   server: 146.70.123.98
   skip-cert-verify: true
@@ -103,13 +105,14 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - BE_VMESS_11371_473
-  - BE_VMESS_1270_480
-  - BE_VMESS_1270_489
-  - BE_VMESS_1270_459
-  - BE_VMESS_1270_481
-  - BE_VMESS_1270_488
-  - BE_HTTP_443_813
+  - BE_VMESS_1270_405
+  - BE_VMESS_11371_421
+  - BE_VMESS_1270_428
+  - BE_VMESS_11371_414
+  - BE_VMESS_1270_419
+  - BE_VMESS_1270_425
+  - BE_VMESS_1270_430
+  - BE_HTTP_443_675
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -122,13 +125,14 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - BE_VMESS_1270_459
-  - BE_VMESS_11371_473
-  - BE_VMESS_1270_480
-  - BE_VMESS_1270_481
-  - BE_VMESS_1270_488
-  - BE_VMESS_1270_489
-  - BE_HTTP_443_813
+  - BE_VMESS_1270_405
+  - BE_VMESS_11371_414
+  - BE_VMESS_1270_419
+  - BE_VMESS_11371_421
+  - BE_VMESS_1270_425
+  - BE_VMESS_1270_428
+  - BE_VMESS_1270_430
+  - BE_HTTP_443_675
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -140,13 +144,14 @@ proxy-groups:
 - name: 🌍 BE
   type: url-test
   proxies:
-  - BE_VMESS_11371_473
-  - BE_VMESS_1270_480
-  - BE_VMESS_1270_489
-  - BE_VMESS_1270_459
-  - BE_VMESS_1270_481
-  - BE_VMESS_1270_488
-  - BE_HTTP_443_813
+  - BE_VMESS_1270_405
+  - BE_VMESS_11371_421
+  - BE_VMESS_1270_428
+  - BE_VMESS_11371_414
+  - BE_VMESS_1270_419
+  - BE_VMESS_1270_425
+  - BE_VMESS_1270_430
+  - BE_HTTP_443_675
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

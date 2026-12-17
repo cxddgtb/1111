@@ -5,16 +5,12 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: PT_HTTP_443_931
-  password: None
-  port: 443
-  server: 149.22.86.1
-  skip-cert-verify: true
-  sub_tag: P002-260618
-  tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
+- name: PT_SS_19999_360
+  server: 185.231.233.146
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   country: PT
 proxy-groups:
 - name: 🚀 节点选择
@@ -29,7 +25,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - PT_HTTP_443_931
+  - PT_SS_19999_360
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -42,7 +38,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - PT_HTTP_443_931
+  - PT_SS_19999_360
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -54,7 +50,7 @@ proxy-groups:
 - name: 🌍 PT
   type: url-test
   proxies:
-  - PT_HTTP_443_931
+  - PT_SS_19999_360
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

@@ -6,7 +6,7 @@ log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
 - type: vmess
-  name: UA_VMESS_1270_473
+  name: UA_VMESS_1270_428
   server: 188.191.111.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -18,30 +18,36 @@ proxies:
   sni: xmfhlpy.com
   skip-cert-verify: false
   country: UA
-- name: UA_VLESS_443_2486
-  type: vless
-  server: 91.196.163.185
-  port: 443
-  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
-  udp: true
-  tls: true
-  skip-cert-verify: false
-  servername: uk1.connectsuite.org
-  network: ws
-  ws-opts:
-    path: /cdn-cgi/ws
-    headers:
-      Host: uk1.connectsuite.org
-  country: UA
 - cipher: aes-256-gcm
-  name: UA_SS_19999_323
+  name: UA_SS_19999_313
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 185.164.175.81
   type: ss
   country: UA
-- name: UA_SS_19999_450
+- cipher: aes-256-gcm
+  name: UA_SS_19999_407
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
   server: 178.94.237.9
+  type: ss
+  country: UA
+- name: UA_VLESS_443_2725
+  type: vless
+  server: 91.196.163.185
+  port: 443
+  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
+  network: ws
+  tls: true
+  servername: uk1.connectsuite.org
+  client-fingerprint: chrome
+  ws-opts:
+    path: /cdn-cgi/ws
+    headers:
+      Host: uk1.connectsuite.org
+  country: UA
+- name: UA_SS_19999_284
+  server: 188.191.111.29
   port: 19999
   type: ss
   cipher: aes-256-gcm
@@ -60,10 +66,11 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - UA_VMESS_1270_473
-  - UA_VLESS_443_2486
-  - UA_SS_19999_323
-  - UA_SS_19999_450
+  - UA_VMESS_1270_428
+  - UA_SS_19999_313
+  - UA_SS_19999_407
+  - UA_VLESS_443_2725
+  - UA_SS_19999_284
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -76,10 +83,11 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - UA_SS_19999_323
-  - UA_SS_19999_450
-  - UA_VMESS_1270_473
-  - UA_VLESS_443_2486
+  - UA_SS_19999_284
+  - UA_SS_19999_313
+  - UA_SS_19999_407
+  - UA_VMESS_1270_428
+  - UA_VLESS_443_2725
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -91,10 +99,11 @@ proxy-groups:
 - name: 🌍 UA
   type: url-test
   proxies:
-  - UA_VMESS_1270_473
-  - UA_VLESS_443_2486
-  - UA_SS_19999_323
-  - UA_SS_19999_450
+  - UA_VMESS_1270_428
+  - UA_SS_19999_313
+  - UA_SS_19999_407
+  - UA_VLESS_443_2725
+  - UA_SS_19999_284
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
