@@ -5,46 +5,19 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: FI_VLESS_443_532
-  type: vless
-  network: xhttp
-  server: 196.196.203.58
-  port: 443
-  uuid: a7db48c8-f072-4dac-ac17-32eb6f04d11d
-  servername: a7db48c8.adhara.sarl
-  skip-cert-verify: false
-  tls: true
-  udp: true
-  tfo: false
-  client-fingerprint: chrome
-  country: FI
-- name: FI_VLESS_8009_803
-  type: vless
-  network: tcp
-  server: 46.62.152.237
-  port: 8009
-  uuid: d5d738da-85e7-5ed0-fad0-491488c77ccf
-  servername: hy.cksurge.ir
-  skip-cert-verify: false
-  tls: true
-  udp: true
-  tfo: false
-  client-fingerprint: chrome
-  flow: ''
+- cipher: aes-256-gcm
+  name: FI_SS_19999_278
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 107.149.35.18
+  type: ss
   country: FI
 - cipher: aes-256-gcm
-  name: FI_SS_40647_532
+  name: FI_SS_40647_280
   password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
   port: 40647
   server: 213.176.92.148
   type: ss
-  country: FI
-- name: FI_SS_19999_323
-  server: 107.149.35.18
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   country: FI
 proxy-groups:
 - name: 🚀 节点选择
@@ -59,10 +32,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - FI_VLESS_443_532
-  - FI_VLESS_8009_803
-  - FI_SS_40647_532
-  - FI_SS_19999_323
+  - FI_SS_19999_278
+  - FI_SS_40647_280
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -75,10 +46,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - FI_SS_19999_323
-  - FI_VLESS_443_532
-  - FI_SS_40647_532
-  - FI_VLESS_8009_803
+  - FI_SS_19999_278
+  - FI_SS_40647_280
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -90,10 +59,8 @@ proxy-groups:
 - name: 🌍 FI
   type: url-test
   proxies:
-  - FI_VLESS_443_532
-  - FI_VLESS_8009_803
-  - FI_SS_40647_532
-  - FI_SS_19999_323
+  - FI_SS_19999_278
+  - FI_SS_40647_280
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

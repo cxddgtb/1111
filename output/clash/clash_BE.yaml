@@ -5,74 +5,64 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: BE_VMESS_1270_405
-  type: vmess
-  network: tcp
-  server: 82.152.192.233
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: BE
-- name: BE_VMESS_11371_421
-  type: vmess
-  network: tcp
-  server: 82.152.192.183
+- name: BE_VMESS_11371_374
+  server: 82.152.192.77
   port: 11371
+  type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
   alterId: 0
   cipher: auto
-  country: BE
-- name: BE_VMESS_1270_428
-  type: vmess
-  network: tcp
-  server: 195.86.42.144
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
   tls: true
-  alterId: 0
-  cipher: auto
+  skip-cert-verify: true
+  servername: xmfhlpy.com
   country: BE
-- name: BE_VMESS_11371_414
-  type: vmess
-  network: tcp
-  server: 82.152.192.64
+- name: BE_VMESS_11371_363
+  server: 82.152.192.6
   port: 11371
+  type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
   alterId: 0
   cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
   country: BE
-- name: BE_VMESS_1270_419
-  type: vmess
-  network: tcp
-  server: 82.152.192.161
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: BE_HTTP_443_568
+  port: 443
+  server: 146.70.123.98
   skip-cert-verify: true
   tls: true
-  alterId: 0
-  cipher: auto
+  type: http
+  udp: true
   country: BE
-- name: BE_VMESS_1270_425
-  type: vmess
-  network: tcp
+- type: vmess
+  name: BE_VMESS_1270_364
   server: 82.152.192.38
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
   cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
   country: BE
 - type: vmess
-  name: BE_VMESS_1270_430
+  name: BE_VMESS_11371_357
+  server: 82.152.192.64
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+  country: BE
+- type: vmess
+  name: BE_VMESS_1270_368
   server: 82.152.192.110
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -84,13 +74,108 @@ proxies:
   sni: xmfhlpy.com
   skip-cert-verify: false
   country: BE
-- name: BE_HTTP_443_675
-  port: 443
-  server: 146.70.123.98
-  skip-cert-verify: true
-  tls: true
-  type: http
+- type: vmess
+  name: BE_VMESS_1270_376
+  server: 82.152.192.233
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
   udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+  country: BE
+- type: ss
+  name: BE_SS_19999_254
+  server: 82.152.192.242
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  country: BE
+- type: ss
+  name: BE_SS_19999_252
+  server: 82.152.192.95
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  country: BE
+- type: ss
+  name: BE_SS_19999_253
+  server: 82.152.192.162
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  country: BE
+- type: ss
+  name: BE_SS_19999_247
+  server: 82.152.192.87
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  country: BE
+- type: ss
+  name: BE_SS_19999_260
+  server: 82.152.192.226
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  country: BE
+- type: ss
+  name: BE_SS_19999_239
+  server: 82.152.192.218
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  country: BE
+- type: ss
+  name: BE_SS_19999_254_2
+  server: 82.152.192.194
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  country: BE
+- type: ss
+  name: BE_SS_19999_263
+  server: 82.152.192.111
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  country: BE
+- type: ss
+  name: BE_SS_19999_240
+  server: 82.152.192.154
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
   country: BE
 proxy-groups:
 - name: 🚀 节点选择
@@ -105,14 +190,22 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - BE_VMESS_1270_405
-  - BE_VMESS_11371_421
-  - BE_VMESS_1270_428
-  - BE_VMESS_11371_414
-  - BE_VMESS_1270_419
-  - BE_VMESS_1270_425
-  - BE_VMESS_1270_430
-  - BE_HTTP_443_675
+  - BE_VMESS_11371_374
+  - BE_VMESS_11371_363
+  - BE_HTTP_443_568
+  - BE_VMESS_1270_364
+  - BE_VMESS_11371_357
+  - BE_VMESS_1270_368
+  - BE_VMESS_1270_376
+  - BE_SS_19999_254
+  - BE_SS_19999_252
+  - BE_SS_19999_253
+  - BE_SS_19999_247
+  - BE_SS_19999_260
+  - BE_SS_19999_239
+  - BE_SS_19999_254_2
+  - BE_SS_19999_263
+  - BE_SS_19999_240
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -125,14 +218,22 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - BE_VMESS_1270_405
-  - BE_VMESS_11371_414
-  - BE_VMESS_1270_419
-  - BE_VMESS_11371_421
-  - BE_VMESS_1270_425
-  - BE_VMESS_1270_428
-  - BE_VMESS_1270_430
-  - BE_HTTP_443_675
+  - BE_SS_19999_239
+  - BE_SS_19999_240
+  - BE_SS_19999_247
+  - BE_SS_19999_252
+  - BE_SS_19999_253
+  - BE_SS_19999_254
+  - BE_SS_19999_254_2
+  - BE_SS_19999_260
+  - BE_SS_19999_263
+  - BE_VMESS_11371_357
+  - BE_VMESS_11371_363
+  - BE_VMESS_1270_364
+  - BE_VMESS_1270_368
+  - BE_VMESS_11371_374
+  - BE_VMESS_1270_376
+  - BE_HTTP_443_568
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -144,14 +245,22 @@ proxy-groups:
 - name: 🌍 BE
   type: url-test
   proxies:
-  - BE_VMESS_1270_405
-  - BE_VMESS_11371_421
-  - BE_VMESS_1270_428
-  - BE_VMESS_11371_414
-  - BE_VMESS_1270_419
-  - BE_VMESS_1270_425
-  - BE_VMESS_1270_430
-  - BE_HTTP_443_675
+  - BE_VMESS_11371_374
+  - BE_VMESS_11371_363
+  - BE_HTTP_443_568
+  - BE_VMESS_1270_364
+  - BE_VMESS_11371_357
+  - BE_VMESS_1270_368
+  - BE_VMESS_1270_376
+  - BE_SS_19999_254
+  - BE_SS_19999_252
+  - BE_SS_19999_253
+  - BE_SS_19999_247
+  - BE_SS_19999_260
+  - BE_SS_19999_239
+  - BE_SS_19999_254_2
+  - BE_SS_19999_263
+  - BE_SS_19999_240
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

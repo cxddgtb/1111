@@ -5,9 +5,45 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
+- type: vmess
+  name: BD_VMESS_1270_602
+  server: 155.117.215.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+  country: BD
+- type: vmess
+  name: BD_VMESS_11371_601
+  server: 155.117.215.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+  country: BD
 - type: ss
-  name: BD_SS_19999_345
-  server: 158.173.247.66
+  name: BD_SS_19999_392
+  server: 155.117.215.9
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  country: BD
+- type: ss
+  name: BD_SS_19999_399
+  server: 155.117.215.18
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
@@ -28,7 +64,10 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - BD_SS_19999_345
+  - BD_VMESS_1270_602
+  - BD_VMESS_11371_601
+  - BD_SS_19999_392
+  - BD_SS_19999_399
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -41,7 +80,10 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - BD_SS_19999_345
+  - BD_SS_19999_392
+  - BD_SS_19999_399
+  - BD_VMESS_11371_601
+  - BD_VMESS_1270_602
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -53,7 +95,10 @@ proxy-groups:
 - name: 🌍 BD
   type: url-test
   proxies:
-  - BD_SS_19999_345
+  - BD_VMESS_1270_602
+  - BD_VMESS_11371_601
+  - BD_SS_19999_392
+  - BD_SS_19999_399
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

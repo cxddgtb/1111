@@ -5,16 +5,29 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: NO_VMESS_1270_512
-  type: vmess
-  network: tcp
-  server: 82.40.51.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
+- name: NO_VLESS_52014_445
+  server: 82.40.51.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   tls: true
-  alterId: 0
-  cipher: auto
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
+  country: 'NO'
+- type: ss
+  name: NO_SS_19999_315
+  server: 82.40.51.18
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
   country: 'NO'
 proxy-groups:
 - name: 🚀 节点选择
@@ -29,7 +42,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - NO_VMESS_1270_512
+  - NO_VLESS_52014_445
+  - NO_SS_19999_315
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -42,7 +56,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - NO_VMESS_1270_512
+  - NO_SS_19999_315
+  - NO_VLESS_52014_445
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -54,7 +69,8 @@ proxy-groups:
 - name: 🌍 NO
   type: url-test
   proxies:
-  - NO_VMESS_1270_512
+  - NO_VLESS_52014_445
+  - NO_SS_19999_315
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

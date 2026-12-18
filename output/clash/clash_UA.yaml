@@ -5,34 +5,69 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- type: vmess
-  name: UA_VMESS_1270_428
-  server: 188.191.111.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  cipher: auto
-  alterId: 0
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
-  skip-cert-verify: false
+- cipher: aes-256-gcm
+  name: UA_SS_19999_252
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 188.191.111.29
+  type: ss
   country: UA
 - cipher: aes-256-gcm
-  name: UA_SS_19999_313
+  name: UA_SS_19999_263
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 185.164.175.81
   type: ss
   country: UA
 - cipher: aes-256-gcm
-  name: UA_SS_19999_407
+  name: UA_SS_19999_391
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 178.94.237.9
   type: ss
   country: UA
-- name: UA_VLESS_443_2725
+- alterId: 0
+  cipher: auto
+  name: UA_VMESS_11371_346
+  port: 11371
+  server: 188.191.111.46
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  country: UA
+- alterId: 0
+  cipher: auto
+  name: UA_VMESS_11371_375
+  port: 11371
+  server: 185.164.175.42
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  country: UA
+- name: UA_VMESS_11371_366
+  server: 188.191.111.6
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  country: UA
+- name: UA_SS_19999_236
+  type: ss
+  server: 188.191.111.39
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  country: UA
+- name: UA_VLESS_443_868
   type: vless
   server: 91.196.163.185
   port: 443
@@ -46,12 +81,26 @@ proxies:
     headers:
       Host: uk1.connectsuite.org
   country: UA
-- name: UA_SS_19999_284
-  server: 188.191.111.29
-  port: 19999
+- name: UA_SS_19999_260
   type: ss
+  server: 188.191.111.49
+  port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  country: UA
+- type: vmess
+  name: UA_VMESS_1270_377
+  server: 188.191.111.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
   country: UA
 proxy-groups:
 - name: 🚀 节点选择
@@ -66,11 +115,16 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - UA_VMESS_1270_428
-  - UA_SS_19999_313
-  - UA_SS_19999_407
-  - UA_VLESS_443_2725
-  - UA_SS_19999_284
+  - UA_SS_19999_252
+  - UA_SS_19999_263
+  - UA_SS_19999_391
+  - UA_VMESS_11371_346
+  - UA_VMESS_11371_375
+  - UA_VMESS_11371_366
+  - UA_SS_19999_236
+  - UA_VLESS_443_868
+  - UA_SS_19999_260
+  - UA_VMESS_1270_377
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -83,11 +137,16 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - UA_SS_19999_284
-  - UA_SS_19999_313
-  - UA_SS_19999_407
-  - UA_VMESS_1270_428
-  - UA_VLESS_443_2725
+  - UA_SS_19999_236
+  - UA_SS_19999_252
+  - UA_SS_19999_260
+  - UA_SS_19999_263
+  - UA_VMESS_11371_346
+  - UA_VMESS_11371_366
+  - UA_VMESS_11371_375
+  - UA_VMESS_1270_377
+  - UA_SS_19999_391
+  - UA_VLESS_443_868
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -99,11 +158,16 @@ proxy-groups:
 - name: 🌍 UA
   type: url-test
   proxies:
-  - UA_VMESS_1270_428
-  - UA_SS_19999_313
-  - UA_SS_19999_407
-  - UA_VLESS_443_2725
-  - UA_SS_19999_284
+  - UA_SS_19999_252
+  - UA_SS_19999_263
+  - UA_SS_19999_391
+  - UA_VMESS_11371_346
+  - UA_VMESS_11371_375
+  - UA_VMESS_11371_366
+  - UA_SS_19999_236
+  - UA_VLESS_443_868
+  - UA_SS_19999_260
+  - UA_VMESS_1270_377
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

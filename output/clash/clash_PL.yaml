@@ -5,47 +5,12 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: PL_VMESS_11371_497
-  type: vmess
-  network: tcp
-  server: 178.95.224.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: PL
-- type: vmess
-  name: PL_VMESS_2096_829
-  server: 31.77.75.78.sslip.io
-  port: 2096
-  uuid: 55eb34d8-5d1a-4417-9ef8-93d7afdbf721
-  cipher: auto
-  alterId: 0
-  udp: true
-  tls: true
-  servername: 31.77.75.78.sslip.io
-  sni: 31.77.75.78.sslip.io
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /ws
-  country: PL
-- type: vless
-  name: PL_VLESS_443_2324
-  server: 212.2.39.52
-  port: 443
-  uuid: 2d6b68d0-8376-4338-8225-db1c8226a6eb
-  udp: true
-  tls: true
-  servername: 8d3887t.nl25.h1clayd.shop
-  sni: 8d3887t.nl25.h1clayd.shop
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM
-    short-id: 3c32e1d148f1b29c
+- cipher: aes-256-gcm
+  name: PL_SS_19999_304
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.95.224.9
+  type: ss
   country: PL
 proxy-groups:
 - name: 🚀 节点选择
@@ -60,9 +25,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - PL_VMESS_11371_497
-  - PL_VMESS_2096_829
-  - PL_VLESS_443_2324
+  - PL_SS_19999_304
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -75,9 +38,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - PL_VMESS_11371_497
-  - PL_VMESS_2096_829
-  - PL_VLESS_443_2324
+  - PL_SS_19999_304
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -89,9 +50,7 @@ proxy-groups:
 - name: 🌍 PL
   type: url-test
   proxies:
-  - PL_VMESS_11371_497
-  - PL_VMESS_2096_829
-  - PL_VLESS_443_2324
+  - PL_SS_19999_304
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
