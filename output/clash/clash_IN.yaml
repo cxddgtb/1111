@@ -5,40 +5,17 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: IN_VLESS_14430_617
-  network: ws
-  port: 14430
-  server: 13.140.56.100
-  tls: false
+- name: IN_VLESS_14430_706
   type: vless
+  network: ws
+  server: 13.140.56.100
+  port: 14430
   uuid: 68512eac-cd53-4de3-8d1e-08f6e04af1a9
+  tls: false
   ws-opts:
     headers:
       Host: 13.140.56.100
     path: /vless
-  country: IN
-- type: vmess
-  name: IN_VMESS_1270_601
-  server: 155.117.141.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  cipher: auto
-  alterId: 0
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
-  skip-cert-verify: false
-  country: IN
-- type: ss
-  name: IN_SS_19999_396
-  server: 155.117.141.18
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
   country: IN
 proxy-groups:
 - name: 🚀 节点选择
@@ -53,9 +30,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - IN_VLESS_14430_617
-  - IN_VMESS_1270_601
-  - IN_SS_19999_396
+  - IN_VLESS_14430_706
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -68,9 +43,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - IN_SS_19999_396
-  - IN_VMESS_1270_601
-  - IN_VLESS_14430_617
+  - IN_VLESS_14430_706
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -82,9 +55,7 @@ proxy-groups:
 - name: 🌍 IN
   type: url-test
   proxies:
-  - IN_VLESS_14430_617
-  - IN_VMESS_1270_601
-  - IN_SS_19999_396
+  - IN_VLESS_14430_706
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

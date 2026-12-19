@@ -5,21 +5,13 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: MX_SOCKS5_62000_509
-  password: VvUAFi2E
-  port: 62000
-  server: 72.57.228.87
-  skip-cert-verify: true
-  type: socks5
-  username: UBXich0K
-  country: MX
-- name: MX_SOCKS5_62000_506
-  password: VvUAFi2E
-  port: 62000
-  server: 72.57.228.30
-  skip-cert-verify: true
-  type: socks5
-  username: UBXich0K
+- name: MX_SS_19999_99
+  server: 151.242.20.36
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
   country: MX
 proxy-groups:
 - name: 🚀 节点选择
@@ -34,8 +26,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - MX_SOCKS5_62000_509
-  - MX_SOCKS5_62000_506
+  - MX_SS_19999_99
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -48,8 +39,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - MX_SOCKS5_62000_506
-  - MX_SOCKS5_62000_509
+  - MX_SS_19999_99
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -61,8 +51,7 @@ proxy-groups:
 - name: 🌍 MX
   type: url-test
   proxies:
-  - MX_SOCKS5_62000_509
-  - MX_SOCKS5_62000_506
+  - MX_SS_19999_99
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

@@ -5,20 +5,19 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- type: vless
-  name: SC_VLESS_443_1083
-  server: 196.242.10.27
+- name: SC_VLESS_443_1666
+  type: vless
+  server: 196.196.148.187
   port: 443
-  uuid: 2d6b68d0-8376-4338-8225-db1c8226a6eb
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  flow: xtls-rprx-vision
   udp: true
   tls: true
-  servername: 8d3887t.nl25.h1clayd.shop
-  sni: 8d3887t.nl25.h1clayd.shop
-  skip-cert-verify: false
   client-fingerprint: chrome
+  servername: 33999at.de22.hopnode.icu
   reality-opts:
-    public-key: U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM
-    short-id: 3c32e1d148f1b29c
+    public-key: HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q
+    short-id: 217d9020b82aa769
   country: SC
 proxy-groups:
 - name: 🚀 节点选择
@@ -33,7 +32,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SC_VLESS_443_1083
+  - SC_VLESS_443_1666
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -46,7 +45,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SC_VLESS_443_1083
+  - SC_VLESS_443_1666
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -58,7 +57,7 @@ proxy-groups:
 - name: 🌍 SC
   type: url-test
   proxies:
-  - SC_VLESS_443_1083
+  - SC_VLESS_443_1666
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

@@ -5,11 +5,11 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: LT_VMESS_11371_406
+- name: LT_VMESS_1270_401
   type: vmess
   network: tcp
-  server: 87.86.208.15
-  port: 11371
+  server: 87.86.208.8
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
   tls: true
@@ -29,7 +29,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - LT_VMESS_11371_406
+  - LT_VMESS_1270_401
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -42,7 +42,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - LT_VMESS_11371_406
+  - LT_VMESS_1270_401
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -54,7 +54,7 @@ proxy-groups:
 - name: 🌍 LT
   type: url-test
   proxies:
-  - LT_VMESS_11371_406
+  - LT_VMESS_1270_401
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

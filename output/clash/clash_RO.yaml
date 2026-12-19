@@ -5,7 +5,18 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: RO_HTTP_9002_667
+- name: RO_VMESS_1270_531
+  type: vmess
+  network: tcp
+  server: 172.111.130.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: RO
+- name: RO_HTTP_9002_702
   password: None
   port: 9002
   server: 193.176.84.24
@@ -27,7 +38,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - RO_HTTP_9002_667
+  - RO_VMESS_1270_531
+  - RO_HTTP_9002_702
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -40,7 +52,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - RO_HTTP_9002_667
+  - RO_VMESS_1270_531
+  - RO_HTTP_9002_702
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -52,7 +65,8 @@ proxy-groups:
 - name: 🌍 RO
   type: url-test
   proxies:
-  - RO_HTTP_9002_667
+  - RO_VMESS_1270_531
+  - RO_HTTP_9002_702
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

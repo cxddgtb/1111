@@ -5,7 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: TJ_VMESS_1270_417
+- name: TJ_VMESS_1270_399
   type: vmess
   network: tcp
   server: 186.241.190.8
@@ -16,10 +16,32 @@ proxies:
   alterId: 0
   cipher: auto
   country: TJ
-- name: TJ_VMESS_11371_405
+- name: TJ_VMESS_1270_402
+  type: vmess
+  network: tcp
+  server: 186.241.190.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: TJ
+- name: TJ_VMESS_11371_399
   type: vmess
   network: tcp
   server: 186.241.190.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: TJ
+- name: TJ_VMESS_11371_402
+  type: vmess
+  network: tcp
+  server: 186.241.190.15
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
@@ -40,8 +62,10 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - TJ_VMESS_1270_417
-  - TJ_VMESS_11371_405
+  - TJ_VMESS_1270_399
+  - TJ_VMESS_1270_402
+  - TJ_VMESS_11371_399
+  - TJ_VMESS_11371_402
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -54,8 +78,10 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - TJ_VMESS_11371_405
-  - TJ_VMESS_1270_417
+  - TJ_VMESS_1270_399
+  - TJ_VMESS_11371_399
+  - TJ_VMESS_1270_402
+  - TJ_VMESS_11371_402
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -67,8 +93,10 @@ proxy-groups:
 - name: 🌍 TJ
   type: url-test
   proxies:
-  - TJ_VMESS_1270_417
-  - TJ_VMESS_11371_405
+  - TJ_VMESS_1270_399
+  - TJ_VMESS_1270_402
+  - TJ_VMESS_11371_399
+  - TJ_VMESS_11371_402
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

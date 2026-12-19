@@ -5,31 +5,53 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- type: vless
-  name: EE_VLESS_443_668
-  server: 79.182.72.146
+- name: EE_VLESS_443_567
+  type: vless
+  server: 79.182.72.87
   port: 443
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  flow: xtls-rprx-vision
+  uuid: cd4d6821-8096-4f63-b853-9e587d72dadc
   udp: true
   tls: true
-  servername: 6eceedt.tr2.safetunn.shop
-  sni: 6eceedt.tr2.safetunn.shop
-  skip-cert-verify: false
   client-fingerprint: firefox
+  servername: 0dbe20t.pl9.pellwick.top
   reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
+    public-key: NZUxn8OHbUou4yBh1fE0XN1F2n6qjxYRh0P1AvUtDhM
+    short-id: a0b179dd8354b7b2
   country: EE
-- type: ss
-  name: EE_SS_19999_288
-  server: 5.253.176.70
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
+- name: EE_VLESS_443_1310
+  type: vless
+  server: 79.182.72.116
+  port: 443
+  uuid: 66f5b7f5-061a-4d6d-bef2-49c91a6ce4c2
   udp: true
-  tls: false
-  skip-cert-verify: false
+  tls: true
+  client-fingerprint: firefox
+  servername: 4cbbbbt.nl28.hopnode.icu
+  reality-opts:
+    public-key: udbCmKnlykY2WcKxqubtj6zQ-KqYFxWzrEGsyouqynQ
+    short-id: fa70d1e471ada5da
+  country: EE
+- name: EE_VMESS_11371_415
+  type: vmess
+  network: tcp
+  server: 158.173.197.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: EE
+- name: EE_VMESS_11371_402
+  type: vmess
+  network: tcp
+  server: 158.173.197.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
   country: EE
 proxy-groups:
 - name: 🚀 节点选择
@@ -44,8 +66,10 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - EE_VLESS_443_668
-  - EE_SS_19999_288
+  - EE_VLESS_443_567
+  - EE_VLESS_443_1310
+  - EE_VMESS_11371_415
+  - EE_VMESS_11371_402
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -58,8 +82,10 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - EE_SS_19999_288
-  - EE_VLESS_443_668
+  - EE_VMESS_11371_402
+  - EE_VMESS_11371_415
+  - EE_VLESS_443_567
+  - EE_VLESS_443_1310
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -71,8 +97,10 @@ proxy-groups:
 - name: 🌍 EE
   type: url-test
   proxies:
-  - EE_VLESS_443_668
-  - EE_SS_19999_288
+  - EE_VLESS_443_567
+  - EE_VLESS_443_1310
+  - EE_VMESS_11371_415
+  - EE_VMESS_11371_402
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

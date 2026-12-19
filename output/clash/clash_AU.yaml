@@ -5,8 +5,22 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
+- name: AU_VMESS_1270_435
+  type: vmess
+  network: tcp
+  server: 158.173.18.208
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  alterId: 0
+  cipher: auto
+  delay: 1298
+  country: AU
 - cipher: aes-256-gcm
-  name: AU_SS_19999_346
+  name: AU_SS_19999_286
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 158.173.18.209
@@ -25,7 +39,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - AU_SS_19999_346
+  - AU_VMESS_1270_435
+  - AU_SS_19999_286
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -38,7 +53,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - AU_SS_19999_346
+  - AU_SS_19999_286
+  - AU_VMESS_1270_435
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -50,7 +66,8 @@ proxy-groups:
 - name: 🌍 AU
   type: url-test
   proxies:
-  - AU_SS_19999_346
+  - AU_VMESS_1270_435
+  - AU_SS_19999_286
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

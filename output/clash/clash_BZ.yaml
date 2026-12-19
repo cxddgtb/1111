@@ -5,7 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: BZ_VLESS_443_82
+- name: BZ_VLESS_443_83
   type: vless
   network: ws
   server: 45.135.235.255
@@ -35,7 +35,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - BZ_VLESS_443_82
+  - BZ_VLESS_443_83
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -48,7 +48,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - BZ_VLESS_443_82
+  - BZ_VLESS_443_83
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -60,7 +60,7 @@ proxy-groups:
 - name: 🌍 BZ
   type: url-test
   proxies:
-  - BZ_VLESS_443_82
+  - BZ_VLESS_443_83
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

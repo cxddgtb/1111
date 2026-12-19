@@ -5,28 +5,48 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- cipher: chacha20-ietf-poly1305
-  name: RU_SS_43558_334
-  password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
-  port: 43558
-  server: 130.49.189.158
-  type: ss
-  country: RU
-- type: vless
-  name: RU_VLESS_443_699
-  server: 157.22.192.233
+- name: RU_VLESS_443_1986
+  type: vless
+  server: 45.15.179.54
   port: 443
-  uuid: 235235d8-698d-4d1e-8174-f81d8ec0991d
-  flow: xtls-rprx-vision
+  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
   udp: true
   tls: true
-  servername: www.wildberries.ru
-  sni: www.wildberries.ru
-  skip-cert-verify: false
-  client-fingerprint: firefox
+  client-fingerprint: chrome
+  servername: bdc5a0t.lt4.h1clayd.click
   reality-opts:
-    public-key: H-qLz5id6T1EZqkQfiLR4L313-UdNuNq30Dw5uT-sjI
-    short-id: 843f1527bf032568
+    public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
+    short-id: 0b7a02ad3ef5b4e3
+  country: RU
+- name: RU_VLESS_8506_545
+  type: vless
+  network: tcp
+  server: 188.130.139.13
+  port: 8506
+  uuid: 878df5a3-3743-433b-b8cf-8120fc62000b
+  servername: figuno.karzino-connected.com
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  country: RU
+- name: RU_VLESS_2053_816
+  type: vless
+  network: ws
+  server: 46.243.234.230
+  port: 2053
+  uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
+  servername: burstwe.net
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  ws-opts:
+    headers:
+      Host: burstwe.net
+    path: /api/v2/events
   country: RU
 proxy-groups:
 - name: 🚀 节点选择
@@ -41,8 +61,9 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - RU_SS_43558_334
-  - RU_VLESS_443_699
+  - RU_VLESS_443_1986
+  - RU_VLESS_8506_545
+  - RU_VLESS_2053_816
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -55,8 +76,9 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - RU_SS_43558_334
-  - RU_VLESS_443_699
+  - RU_VLESS_8506_545
+  - RU_VLESS_2053_816
+  - RU_VLESS_443_1986
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -68,8 +90,9 @@ proxy-groups:
 - name: 🌍 RU
   type: url-test
   proxies:
-  - RU_SS_43558_334
-  - RU_VLESS_443_699
+  - RU_VLESS_443_1986
+  - RU_VLESS_8506_545
+  - RU_VLESS_2053_816
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

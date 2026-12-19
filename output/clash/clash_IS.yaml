@@ -5,15 +5,26 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
+- name: IS_VMESS_11371_398
+  type: vmess
+  network: tcp
+  server: 158.173.199.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: IS
 - cipher: aes-256-gcm
-  name: IS_SS_19999_236
+  name: IS_SS_19999_268
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 158.173.199.9
   type: ss
   country: IS
 - cipher: aes-256-gcm
-  name: IS_SS_19999_410
+  name: IS_SS_19999_442
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 45.133.192.254
@@ -32,8 +43,9 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - IS_SS_19999_236
-  - IS_SS_19999_410
+  - IS_VMESS_11371_398
+  - IS_SS_19999_268
+  - IS_SS_19999_442
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -46,8 +58,9 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - IS_SS_19999_236
-  - IS_SS_19999_410
+  - IS_SS_19999_268
+  - IS_VMESS_11371_398
+  - IS_SS_19999_442
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -59,8 +72,9 @@ proxy-groups:
 - name: 🌍 IS
   type: url-test
   proxies:
-  - IS_SS_19999_236
-  - IS_SS_19999_410
+  - IS_VMESS_11371_398
+  - IS_SS_19999_268
+  - IS_SS_19999_442
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

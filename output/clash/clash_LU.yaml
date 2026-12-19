@@ -5,16 +5,38 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: LU_VMESS_11371_375
+- name: LU_VMESS_11371_403
+  type: vmess
+  network: tcp
   server: 158.173.198.15
   port: 11371
-  type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
   alterId: 0
   cipher: auto
-  tls: true
+  country: LU
+- name: LU_VMESS_1270_402
+  type: vmess
+  network: tcp
+  server: 158.173.198.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
-  servername: xmfhlpy.com
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: LU
+- name: LU_VMESS_1270_403
+  type: vmess
+  network: tcp
+  server: 158.173.198.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
   country: LU
 proxy-groups:
 - name: 🚀 节点选择
@@ -29,7 +51,9 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - LU_VMESS_11371_375
+  - LU_VMESS_11371_403
+  - LU_VMESS_1270_402
+  - LU_VMESS_1270_403
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -42,7 +66,9 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - LU_VMESS_11371_375
+  - LU_VMESS_1270_402
+  - LU_VMESS_11371_403
+  - LU_VMESS_1270_403
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -54,7 +80,9 @@ proxy-groups:
 - name: 🌍 LU
   type: url-test
   proxies:
-  - LU_VMESS_11371_375
+  - LU_VMESS_11371_403
+  - LU_VMESS_1270_402
+  - LU_VMESS_1270_403
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
