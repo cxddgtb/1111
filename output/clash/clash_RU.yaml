@@ -5,20 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: RU_VLESS_443_1986
-  type: vless
-  server: 45.15.179.54
-  port: 443
-  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
-  udp: true
-  tls: true
-  client-fingerprint: chrome
-  servername: bdc5a0t.lt4.h1clayd.click
-  reality-opts:
-    public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
-    short-id: 0b7a02ad3ef5b4e3
-  country: RU
-- name: RU_VLESS_8506_545
+- name: RU_VLESS_8506_499
   type: vless
   network: tcp
   server: 188.130.139.13
@@ -32,21 +19,28 @@ proxies:
   client-fingerprint: chrome
   flow: xtls-rprx-vision
   country: RU
-- name: RU_VLESS_2053_816
+- cipher: chacha20-ietf-poly1305
+  name: RU_SS_43558_347
+  password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
+  port: 43558
+  server: 130.49.189.158
+  type: ss
+  country: RU
+- name: RU_VLESS_443_728
+  server: renderer-bridge-1-707.mirra.now
+  port: 443
   type: vless
-  network: ws
-  server: 46.243.234.230
-  port: 2053
-  uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
-  servername: burstwe.net
-  skip-cert-verify: false
+  uuid: f0797a52-285f-4ef0-98fe-4f24da9cd2d4
   tls: true
+  alpn:
+  - h2
+  servername: renderer-bridge-1-707.mirra.now
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-mode: gun
+    grpc-service-name: VideoRenderer
   udp: true
-  tfo: false
-  ws-opts:
-    headers:
-      Host: burstwe.net
-    path: /api/v2/events
   country: RU
 proxy-groups:
 - name: 🚀 节点选择
@@ -61,9 +55,9 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - RU_VLESS_443_1986
-  - RU_VLESS_8506_545
-  - RU_VLESS_2053_816
+  - RU_VLESS_8506_499
+  - RU_SS_43558_347
+  - RU_VLESS_443_728
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -76,9 +70,9 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - RU_VLESS_8506_545
-  - RU_VLESS_2053_816
-  - RU_VLESS_443_1986
+  - RU_SS_43558_347
+  - RU_VLESS_8506_499
+  - RU_VLESS_443_728
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -90,9 +84,9 @@ proxy-groups:
 - name: 🌍 RU
   type: url-test
   proxies:
-  - RU_VLESS_443_1986
-  - RU_VLESS_8506_545
-  - RU_VLESS_2053_816
+  - RU_VLESS_8506_499
+  - RU_SS_43558_347
+  - RU_VLESS_443_728
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

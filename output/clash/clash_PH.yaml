@@ -5,17 +5,16 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: PH_VMESS_1270_518
+- name: PH_VMESS_11371_594
   type: vmess
-  server: 217.119.143.10
-  port: 1270
+  network: tcp
+  server: 217.119.143.8
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
   alterId: 0
   cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
   country: PH
 proxy-groups:
 - name: 🚀 节点选择
@@ -30,7 +29,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - PH_VMESS_1270_518
+  - PH_VMESS_11371_594
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -43,7 +42,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - PH_VMESS_1270_518
+  - PH_VMESS_11371_594
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -55,7 +54,7 @@ proxy-groups:
 - name: 🌍 PH
   type: url-test
   proxies:
-  - PH_VMESS_1270_518
+  - PH_VMESS_11371_594
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

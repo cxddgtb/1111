@@ -5,13 +5,61 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: MX_SS_19999_99
-  server: 151.242.20.36
-  port: 19999
+- name: MX_VMESS_11371_144
+  type: vmess
+  network: tcp
+  server: 151.242.20.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: MX
+- name: MX_VMESS_1270_144
+  type: vmess
+  network: tcp
+  server: 151.242.20.35
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: MX
+- name: MX_VMESS_11371_147
+  type: vmess
+  network: tcp
+  server: 151.242.20.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: MX
+- name: MX_SS_19999_103
   type: ss
+  server: 151.242.20.27
+  port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+  country: MX
+- name: MX_SS_19999_103_2
+  type: ss
+  server: 151.242.20.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  country: MX
+- name: MX_SOCKS5_62000_282
+  password: VvUAFi2E
+  port: 62000
+  server: 72.57.228.87
+  type: socks5
+  username: UBXich0K
   country: MX
 proxy-groups:
 - name: 🚀 节点选择
@@ -26,7 +74,12 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - MX_SS_19999_99
+  - MX_VMESS_11371_144
+  - MX_VMESS_1270_144
+  - MX_VMESS_11371_147
+  - MX_SS_19999_103
+  - MX_SS_19999_103_2
+  - MX_SOCKS5_62000_282
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -39,7 +92,12 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - MX_SS_19999_99
+  - MX_SS_19999_103
+  - MX_SS_19999_103_2
+  - MX_VMESS_11371_144
+  - MX_VMESS_1270_144
+  - MX_VMESS_11371_147
+  - MX_SOCKS5_62000_282
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -51,7 +109,12 @@ proxy-groups:
 - name: 🌍 MX
   type: url-test
   proxies:
-  - MX_SS_19999_99
+  - MX_VMESS_11371_144
+  - MX_VMESS_1270_144
+  - MX_VMESS_11371_147
+  - MX_SS_19999_103
+  - MX_SS_19999_103_2
+  - MX_SOCKS5_62000_282
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

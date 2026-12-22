@@ -5,70 +5,21 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: NL_VLESS_443_764
+- name: NL_VLESS_80_318
   type: vless
-  server: 5d0319t.nl7.h1clayd.click
-  port: 443
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  udp: true
-  tls: true
-  client-fingerprint: firefox
-  servername: 5d0319t.nl7.h1clayd.click
-  reality-opts:
-    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-    short-id: 361d0dd59c70516f
+  network: ws
+  server: SC-TheNetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  skip-cert-verify: false
+  tls: false
+  encryption: none
+  ws-opts:
+    headers:
+      Host: SC-TheNetherlands1.09vpn.com
+    path: /vless/
   country: NL
-- name: NL_VMESS_11371_414
-  type: vmess
-  network: tcp
-  server: 95.155.131.33
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  delay: 2234
-  country: NL
-- name: NL_VLESS_443_1700
-  type: vless
-  server: 109.66.98.63
-  port: 443
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  client-fingerprint: firefox
-  servername: 33999at.de22.hopnode.icu
-  reality-opts:
-    public-key: HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q
-    short-id: 217d9020b82aa769
-  country: NL
-- name: NL_VLESS_443_2948
-  type: vless
-  server: 13.141.51.162
-  port: 443
-  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
-  udp: true
-  tls: true
-  client-fingerprint: firefox
-  servername: 55661dt.nl9.hopnode.icu
-  reality-opts:
-    public-key: 9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY
-    short-id: e1fe01eaac657173
-  country: NL
-- name: NL_VMESS_1270_398
-  type: vmess
-  network: tcp
-  server: 217.217.212.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: NL
-- name: NL_VMESS_11371_413
+- name: NL_VMESS_11371_298
   type: vmess
   network: tcp
   server: 95.155.131.114
@@ -79,7 +30,51 @@ proxies:
   alterId: 0
   cipher: auto
   country: NL
-- name: NL_VMESS_1270_399
+- name: NL_VMESS_11371_315
+  type: vmess
+  network: tcp
+  server: 82.23.165.69
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: NL
+- name: NL_VMESS_1270_312
+  type: vmess
+  network: tcp
+  server: 82.23.165.71
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: NL
+- name: NL_VMESS_11371_311
+  type: vmess
+  network: tcp
+  server: 95.155.131.69
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: NL
+- name: NL_VMESS_11371_314
+  type: vmess
+  network: tcp
+  server: 217.217.212.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: NL
+- name: NL_VMESS_1270_311
   type: vmess
   network: tcp
   server: 147.90.31.8
@@ -90,10 +85,10 @@ proxies:
   alterId: 0
   cipher: auto
   country: NL
-- name: NL_VMESS_1270_399_2
+- name: NL_VMESS_1270_308
   type: vmess
   network: tcp
-  server: 82.23.165.53
+  server: 217.217.212.17
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
@@ -101,29 +96,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: NL
-- name: NL_VMESS_1270_397
-  type: vmess
-  network: tcp
-  server: 188.166.81.135
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: NL
-- name: NL_VMESS_11371_395
-  type: vmess
-  network: tcp
-  server: 82.23.165.24
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: NL
-- name: NL_VMESS_11371_414_2
+- name: NL_VMESS_11371_310
   type: vmess
   network: tcp
   server: 95.155.131.87
@@ -134,10 +107,54 @@ proxies:
   alterId: 0
   cipher: auto
   country: NL
-- name: NL_VMESS_1270_397_2
+- name: NL_VMESS_11371_308
   type: vmess
   network: tcp
-  server: 209.38.42.238
+  server: 82.23.165.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: NL
+- name: NL_VMESS_11371_292
+  type: vmess
+  network: tcp
+  server: 95.155.131.33
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: NL
+- name: NL_VMESS_11371_299
+  type: vmess
+  network: tcp
+  server: 95.155.131.159
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: NL
+- name: NL_VMESS_11371_308_2
+  type: vmess
+  network: tcp
+  server: 147.90.31.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: NL
+- name: NL_VMESS_1270_313
+  type: vmess
+  network: tcp
+  server: 147.90.31.26
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
@@ -145,7 +162,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: NL
-- name: NL_VMESS_11371_399
+- name: NL_VMESS_11371_309
   type: vmess
   network: tcp
   server: 217.217.212.6
@@ -156,10 +173,10 @@ proxies:
   alterId: 0
   cipher: auto
   country: NL
-- name: NL_VMESS_1270_399_3
+- name: NL_VMESS_1270_332
   type: vmess
   network: tcp
-  server: 89.222.112.196
+  server: leviko-nl9796.shopingggg.ir
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
@@ -167,45 +184,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: NL
-- name: NL_VLESS_443_461
-  type: vless
-  network: tcp
-  server: kejeci.hagrid-connected.com
-  port: 443
-  uuid: 954f7311-ebff-411e-ac47-188ad1f7e3cb
-  servername: kejeci.hagrid-connected.com
-  skip-cert-verify: false
-  tls: true
-  udp: true
-  tfo: false
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  country: NL
-- name: NL_VMESS_1270_401
-  type: vmess
-  server: 147.90.31.26
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
-  country: NL
-- name: NL_VMESS_11371_405
-  type: vmess
-  server: 95.155.131.60
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
-  country: NL
-- name: NL_HYSTERIA2_42848_390
+- name: NL_HYSTERIA2_42848_303
   password: 04920673-035c-410d-94e4-5b1469d3fb6f
   port: 42848
   server: 171.22.183.158
@@ -214,34 +193,69 @@ proxies:
   type: hysteria2
   country: NL
 - cipher: aes-256-gcm
-  name: NL_SS_19999_270
+  name: NL_SS_19999_204
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 217.217.212.36
   type: ss
   country: NL
 - cipher: aes-256-gcm
-  name: NL_SS_19999_267
+  name: NL_SS_19999_210
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 89.222.112.197
   type: ss
   country: NL
 - cipher: chacha20-ietf-poly1305
-  name: NL_SS_8080_307
+  name: NL_SS_8080_226
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
   server: 193.29.139.198
   type: ss
   country: NL
 - cipher: chacha20-ietf-poly1305
-  name: NL_SS_443_260
+  name: NL_SS_443_210
   password: CJmTCCx7Ltud
   port: 443
   server: 108.181.122.170
   type: ss
   country: NL
-- name: NL_HTTP_9002_557
+- name: NL_HTTP_9002_435
+  port: 9002
+  server: 84.17.47.124
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: NL
+- name: NL_HTTP_443_476
+  port: 443
+  server: 149.36.51.129
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: NL
+- name: NL_HTTP_9002_443
+  password: 'null'
+  port: 9002
+  server: 84.17.47.123
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: 'null'
+  x-toolall-mihomo: true
+  country: NL
+- cipher: aes-256-gcm
+  name: NL_SS_19999_221
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 188.221.171.18
+  type: ss
+  udp: true
+  country: NL
+- name: NL_HTTP_9002_433
   password: 'null'
   port: 9002
   server: 84.17.47.148
@@ -251,17 +265,7 @@ proxies:
   udp: true
   username: 'null'
   country: NL
-- name: NL_HTTP_9002_546
-  password: 'null'
-  port: 9002
-  server: 84.17.47.147
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-  country: NL
-- name: NL_HTTP_9002_598
+- name: NL_HTTP_9002_437
   password: 'null'
   port: 9002
   server: 84.17.47.125
@@ -271,7 +275,17 @@ proxies:
   udp: true
   username: 'null'
   country: NL
-- name: NL_HTTP_9002_560
+- name: NL_HTTP_9002_433_2
+  password: 'null'
+  port: 9002
+  server: 84.17.47.147
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: 'null'
+  country: NL
+- name: NL_HTTP_9002_436
   password: None
   port: 9002
   server: 84.17.47.149
@@ -280,80 +294,23 @@ proxies:
   type: http
   udp: true
   country: NL
-- name: NL_HTTP_9002_557_2
-  port: 9002
-  server: 84.17.47.124
-  skip-cert-verify: true
+- name: NL_VLESS_443_482
+  server: 58b1f8x.al1.safetunn.shop
+  port: 443
+  type: vless
+  uuid: 9c4a26fc-cacb-4beb-a13a-9d4df0916277
   tls: true
-  type: http
+  reality-opts:
+    public-key: 38-OvJOFeeSSJvf5k7Lxh11AucOL4pCgp-3oitVaXlk
+    short-id: 09c3a1d58d3db44e
+  servername: 58b1f8x.al1.safetunn.shop
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /bc9b20c9ac7f
+    host: 58b1f8x.al1.safetunn.shop
+    mode: auto
   udp: true
-  country: NL
-- name: NL_HTTP_9002_566
-  password: None
-  port: 9002
-  server: 84.17.47.123
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: NL
-- name: NL_VMESS_1270_406
-  type: vmess
-  server: 95.155.131.62
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
-  country: NL
-- name: NL_VMESS_11371_400
-  type: vmess
-  server: 95.155.131.69
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
-  country: NL
-- name: NL_VMESS_11371_402
-  type: vmess
-  server: 95.155.131.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
-  country: NL
-- name: NL_VMESS_11371_401
-  type: vmess
-  server: 217.217.212.24
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
-  country: NL
-- type: ss
-  name: NL_SS_19999_266
-  server: 217.217.212.9
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
   country: NL
 proxy-groups:
 - name: 🚀 节点选择
@@ -368,39 +325,36 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - NL_VLESS_443_764
-  - NL_VMESS_11371_414
-  - NL_VLESS_443_1700
-  - NL_VLESS_443_2948
-  - NL_VMESS_1270_398
-  - NL_VMESS_11371_413
-  - NL_VMESS_1270_399
-  - NL_VMESS_1270_399_2
-  - NL_VMESS_1270_397
-  - NL_VMESS_11371_395
-  - NL_VMESS_11371_414_2
-  - NL_VMESS_1270_397_2
-  - NL_VMESS_11371_399
-  - NL_VMESS_1270_399_3
-  - NL_VLESS_443_461
-  - NL_VMESS_1270_401
-  - NL_VMESS_11371_405
-  - NL_HYSTERIA2_42848_390
-  - NL_SS_19999_270
-  - NL_SS_19999_267
-  - NL_SS_8080_307
-  - NL_SS_443_260
-  - NL_HTTP_9002_557
-  - NL_HTTP_9002_546
-  - NL_HTTP_9002_598
-  - NL_HTTP_9002_560
-  - NL_HTTP_9002_557_2
-  - NL_HTTP_9002_566
-  - NL_VMESS_1270_406
-  - NL_VMESS_11371_400
-  - NL_VMESS_11371_402
-  - NL_VMESS_11371_401
-  - NL_SS_19999_266
+  - NL_VLESS_80_318
+  - NL_VMESS_11371_298
+  - NL_VMESS_11371_315
+  - NL_VMESS_1270_312
+  - NL_VMESS_11371_311
+  - NL_VMESS_11371_314
+  - NL_VMESS_1270_311
+  - NL_VMESS_1270_308
+  - NL_VMESS_11371_310
+  - NL_VMESS_11371_308
+  - NL_VMESS_11371_292
+  - NL_VMESS_11371_299
+  - NL_VMESS_11371_308_2
+  - NL_VMESS_1270_313
+  - NL_VMESS_11371_309
+  - NL_VMESS_1270_332
+  - NL_HYSTERIA2_42848_303
+  - NL_SS_19999_204
+  - NL_SS_19999_210
+  - NL_SS_8080_226
+  - NL_SS_443_210
+  - NL_HTTP_9002_435
+  - NL_HTTP_443_476
+  - NL_HTTP_9002_443
+  - NL_SS_19999_221
+  - NL_HTTP_9002_433
+  - NL_HTTP_9002_437
+  - NL_HTTP_9002_433_2
+  - NL_HTTP_9002_436
+  - NL_VLESS_443_482
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -413,39 +367,36 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - NL_SS_443_260
-  - NL_SS_19999_266
-  - NL_SS_19999_267
-  - NL_SS_19999_270
-  - NL_SS_8080_307
-  - NL_HYSTERIA2_42848_390
-  - NL_VMESS_11371_395
-  - NL_VMESS_1270_397
-  - NL_VMESS_1270_397_2
-  - NL_VMESS_1270_398
-  - NL_VMESS_1270_399
-  - NL_VMESS_1270_399_2
-  - NL_VMESS_11371_399
-  - NL_VMESS_1270_399_3
-  - NL_VMESS_11371_400
-  - NL_VMESS_1270_401
-  - NL_VMESS_11371_401
-  - NL_VMESS_11371_402
-  - NL_VMESS_11371_405
-  - NL_VMESS_1270_406
-  - NL_VMESS_11371_413
-  - NL_VMESS_11371_414
-  - NL_VMESS_11371_414_2
-  - NL_VLESS_443_461
-  - NL_HTTP_9002_546
-  - NL_HTTP_9002_557
-  - NL_HTTP_9002_557_2
-  - NL_HTTP_9002_560
-  - NL_HTTP_9002_566
-  - NL_HTTP_9002_598
-  - NL_VLESS_443_764
-  - NL_VLESS_443_1700
-  - NL_VLESS_443_2948
+  - NL_SS_19999_204
+  - NL_SS_19999_210
+  - NL_SS_443_210
+  - NL_SS_19999_221
+  - NL_SS_8080_226
+  - NL_VMESS_11371_292
+  - NL_VMESS_11371_298
+  - NL_VMESS_11371_299
+  - NL_HYSTERIA2_42848_303
+  - NL_VMESS_1270_308
+  - NL_VMESS_11371_308
+  - NL_VMESS_11371_308_2
+  - NL_VMESS_11371_309
+  - NL_VMESS_11371_310
+  - NL_VMESS_11371_311
+  - NL_VMESS_1270_311
+  - NL_VMESS_1270_312
+  - NL_VMESS_1270_313
+  - NL_VMESS_11371_314
+  - NL_VMESS_11371_315
+  - NL_VLESS_80_318
+  - NL_VMESS_1270_332
+  - NL_HTTP_9002_433
+  - NL_HTTP_9002_433_2
+  - NL_HTTP_9002_435
+  - NL_HTTP_9002_436
+  - NL_HTTP_9002_437
+  - NL_HTTP_9002_443
+  - NL_HTTP_443_476
+  - NL_VLESS_443_482
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -457,39 +408,36 @@ proxy-groups:
 - name: 🌍 NL
   type: url-test
   proxies:
-  - NL_VLESS_443_764
-  - NL_VMESS_11371_414
-  - NL_VLESS_443_1700
-  - NL_VLESS_443_2948
-  - NL_VMESS_1270_398
-  - NL_VMESS_11371_413
-  - NL_VMESS_1270_399
-  - NL_VMESS_1270_399_2
-  - NL_VMESS_1270_397
-  - NL_VMESS_11371_395
-  - NL_VMESS_11371_414_2
-  - NL_VMESS_1270_397_2
-  - NL_VMESS_11371_399
-  - NL_VMESS_1270_399_3
-  - NL_VLESS_443_461
-  - NL_VMESS_1270_401
-  - NL_VMESS_11371_405
-  - NL_HYSTERIA2_42848_390
-  - NL_SS_19999_270
-  - NL_SS_19999_267
-  - NL_SS_8080_307
-  - NL_SS_443_260
-  - NL_HTTP_9002_557
-  - NL_HTTP_9002_546
-  - NL_HTTP_9002_598
-  - NL_HTTP_9002_560
-  - NL_HTTP_9002_557_2
-  - NL_HTTP_9002_566
-  - NL_VMESS_1270_406
-  - NL_VMESS_11371_400
-  - NL_VMESS_11371_402
-  - NL_VMESS_11371_401
-  - NL_SS_19999_266
+  - NL_VLESS_80_318
+  - NL_VMESS_11371_298
+  - NL_VMESS_11371_315
+  - NL_VMESS_1270_312
+  - NL_VMESS_11371_311
+  - NL_VMESS_11371_314
+  - NL_VMESS_1270_311
+  - NL_VMESS_1270_308
+  - NL_VMESS_11371_310
+  - NL_VMESS_11371_308
+  - NL_VMESS_11371_292
+  - NL_VMESS_11371_299
+  - NL_VMESS_11371_308_2
+  - NL_VMESS_1270_313
+  - NL_VMESS_11371_309
+  - NL_VMESS_1270_332
+  - NL_HYSTERIA2_42848_303
+  - NL_SS_19999_204
+  - NL_SS_19999_210
+  - NL_SS_8080_226
+  - NL_SS_443_210
+  - NL_HTTP_9002_435
+  - NL_HTTP_443_476
+  - NL_HTTP_9002_443
+  - NL_SS_19999_221
+  - NL_HTTP_9002_433
+  - NL_HTTP_9002_437
+  - NL_HTTP_9002_433_2
+  - NL_HTTP_9002_436
+  - NL_VLESS_443_482
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

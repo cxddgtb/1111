@@ -5,16 +5,47 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: LK_VMESS_11371_528
+- name: LK_VMESS_11371_594
   type: vmess
   network: tcp
-  server: 158.173.246.98
+  server: 95.134.118.15
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
   tls: true
   alterId: 0
   cipher: auto
+  country: LK
+- cipher: aes-256-gcm
+  name: LK_SS_19999_394
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 95.134.118.18
+  type: ss
+  country: LK
+- name: LK_VMESS_11371_597
+  server: 95.134.118.6
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+  country: LK
+- name: LK_VMESS_1270_598
+  server: 95.134.118.8
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
   country: LK
 proxy-groups:
 - name: 🚀 节点选择
@@ -29,7 +60,10 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - LK_VMESS_11371_528
+  - LK_VMESS_11371_594
+  - LK_SS_19999_394
+  - LK_VMESS_11371_597
+  - LK_VMESS_1270_598
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -42,7 +76,10 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - LK_VMESS_11371_528
+  - LK_SS_19999_394
+  - LK_VMESS_11371_594
+  - LK_VMESS_11371_597
+  - LK_VMESS_1270_598
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -54,7 +91,10 @@ proxy-groups:
 - name: 🌍 LK
   type: url-test
   proxies:
-  - LK_VMESS_11371_528
+  - LK_VMESS_11371_594
+  - LK_SS_19999_394
+  - LK_VMESS_11371_597
+  - LK_VMESS_1270_598
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

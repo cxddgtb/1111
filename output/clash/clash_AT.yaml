@@ -5,42 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: AT_VLESS_443_1929
-  type: vless
-  server: 45.88.183.55
-  port: 443
-  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
-  udp: true
-  tls: true
-  client-fingerprint: firefox
-  servername: bdc5a0t.lt3.h1clayd.click
-  reality-opts:
-    public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
-    short-id: 0b7a02ad3ef5b4e3
-  country: AT
-- name: AT_VMESS_1270_481
-  type: vmess
-  network: tcp
-  server: 154.47.19.225
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: AT
-- name: AT_VMESS_1270_487
-  type: vmess
-  network: tcp
-  server: 95.177.87.58
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: AT
-- name: AT_VMESS_1270_475
+- name: AT_VMESS_1270_371
   type: vmess
   network: tcp
   server: 95.177.87.46
@@ -51,11 +16,44 @@ proxies:
   alterId: 0
   cipher: auto
   country: AT
-- name: AT_VMESS_11371_475
+- name: AT_VMESS_1270_371_2
   type: vmess
   network: tcp
-  server: 154.47.19.45
-  port: 11371
+  server: 154.47.19.225
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: AT
+- name: AT_VMESS_1270_377
+  type: vmess
+  network: tcp
+  server: 31.77.117.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: AT
+- name: AT_VMESS_1270_385
+  type: vmess
+  network: tcp
+  server: leviko-at5072.shopingggg.ir
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: AT
+- name: AT_VMESS_1270_398
+  type: vmess
+  network: tcp
+  server: leviko-at1150.shopingggg.ir
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
   tls: true
@@ -63,21 +61,11 @@ proxies:
   cipher: auto
   country: AT
 - cipher: chacha20-ietf-poly1305
-  name: AT_SS_8388_305
+  name: AT_SS_8388_255
   password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx
   port: 8388
   server: 152.53.1.57
   type: ss
-  country: AT
-- type: ss
-  name: AT_SS_19999_313
-  server: 31.77.117.18
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
   country: AT
 proxy-groups:
 - name: 🚀 节点选择
@@ -92,13 +80,12 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - AT_VLESS_443_1929
-  - AT_VMESS_1270_481
-  - AT_VMESS_1270_487
-  - AT_VMESS_1270_475
-  - AT_VMESS_11371_475
-  - AT_SS_8388_305
-  - AT_SS_19999_313
+  - AT_VMESS_1270_371
+  - AT_VMESS_1270_371_2
+  - AT_VMESS_1270_377
+  - AT_VMESS_1270_385
+  - AT_VMESS_1270_398
+  - AT_SS_8388_255
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -111,13 +98,12 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - AT_SS_8388_305
-  - AT_SS_19999_313
-  - AT_VMESS_1270_475
-  - AT_VMESS_11371_475
-  - AT_VMESS_1270_481
-  - AT_VMESS_1270_487
-  - AT_VLESS_443_1929
+  - AT_SS_8388_255
+  - AT_VMESS_1270_371
+  - AT_VMESS_1270_371_2
+  - AT_VMESS_1270_377
+  - AT_VMESS_1270_385
+  - AT_VMESS_1270_398
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -129,13 +115,12 @@ proxy-groups:
 - name: 🌍 AT
   type: url-test
   proxies:
-  - AT_VLESS_443_1929
-  - AT_VMESS_1270_481
-  - AT_VMESS_1270_487
-  - AT_VMESS_1270_475
-  - AT_VMESS_11371_475
-  - AT_SS_8388_305
-  - AT_SS_19999_313
+  - AT_VMESS_1270_371
+  - AT_VMESS_1270_371_2
+  - AT_VMESS_1270_377
+  - AT_VMESS_1270_385
+  - AT_VMESS_1270_398
+  - AT_SS_8388_255
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

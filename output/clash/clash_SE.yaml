@@ -5,18 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: SE_VMESS_1270_469
-  type: vmess
-  network: tcp
-  server: 62.93.166.184
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: SE
-- name: SE_VMESS_1270_478
+- name: SE_VMESS_1270_375
   type: vmess
   network: tcp
   server: 45.159.13.8
@@ -27,7 +16,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: SE
-- name: SE_VMESS_11371_466
+- name: SE_VMESS_11371_393
   type: vmess
   network: tcp
   server: 62.93.166.180
@@ -38,10 +27,21 @@ proxies:
   alterId: 0
   cipher: auto
   country: SE
-- name: SE_VMESS_1270_465
+- name: SE_VMESS_11371_388
   type: vmess
   network: tcp
-  server: 138.199.55.230
+  server: 45.159.13.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: SE
+- name: SE_VMESS_1270_377
+  type: vmess
+  network: tcp
+  server: 62.93.166.184
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
@@ -49,7 +49,42 @@ proxies:
   alterId: 0
   cipher: auto
   country: SE
-- name: SE_HYSTERIA2_443_573
+- name: SE_VMESS_1270_394
+  type: vmess
+  network: tcp
+  server: 62.93.166.148
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: SE
+- name: SE_VMESS_1270_412
+  type: vmess
+  network: tcp
+  server: 62.93.166.169
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: SE
+- name: SE_VLESS_8443_428
+  type: vless
+  network: tcp
+  server: 31.76.81.157
+  port: 8443
+  uuid: f4826dca-0f6a-4441-9a04-ec25b016eab5
+  servername: sw3.abyssguard.online
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  flow: xtls-rprx-vision
+  country: SE
+- name: SE_HYSTERIA2_443_393
   obfs: salamander
   obfs-password: da46afcd70aee39439c6bfdafa387235
   password: aa1277571258a76e3274aa6bb30e38aa
@@ -59,26 +94,18 @@ proxies:
   tls: false
   type: hysteria2
   country: SE
-- name: SE_HYSTERIA2_443_627
-  password: d4ca9415f0eac7897472e1e5b86d2e96
-  port: 443
-  server: promo.betust.net
-  skip-cert-verify: true
-  tls: false
-  type: hysteria2
-  country: SE
 - cipher: aes-256-gcm
-  name: SE_SS_19999_322
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 45.159.13.9
-  type: ss
-  country: SE
-- cipher: aes-256-gcm
-  name: SE_SS_19999_315
+  name: SE_SS_19999_253
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 138.199.55.243
+  type: ss
+  country: SE
+- cipher: aes-256-gcm
+  name: SE_SS_19999_267
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 45.159.13.9
   type: ss
   country: SE
 proxy-groups:
@@ -94,14 +121,16 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SE_VMESS_1270_469
-  - SE_VMESS_1270_478
-  - SE_VMESS_11371_466
-  - SE_VMESS_1270_465
-  - SE_HYSTERIA2_443_573
-  - SE_HYSTERIA2_443_627
-  - SE_SS_19999_322
-  - SE_SS_19999_315
+  - SE_VMESS_1270_375
+  - SE_VMESS_11371_393
+  - SE_VMESS_11371_388
+  - SE_VMESS_1270_377
+  - SE_VMESS_1270_394
+  - SE_VMESS_1270_412
+  - SE_VLESS_8443_428
+  - SE_HYSTERIA2_443_393
+  - SE_SS_19999_253
+  - SE_SS_19999_267
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -114,14 +143,16 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SE_SS_19999_315
-  - SE_SS_19999_322
-  - SE_VMESS_1270_465
-  - SE_VMESS_11371_466
-  - SE_VMESS_1270_469
-  - SE_VMESS_1270_478
-  - SE_HYSTERIA2_443_573
-  - SE_HYSTERIA2_443_627
+  - SE_SS_19999_253
+  - SE_SS_19999_267
+  - SE_VMESS_1270_375
+  - SE_VMESS_1270_377
+  - SE_VMESS_11371_388
+  - SE_VMESS_11371_393
+  - SE_HYSTERIA2_443_393
+  - SE_VMESS_1270_394
+  - SE_VMESS_1270_412
+  - SE_VLESS_8443_428
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -133,14 +164,16 @@ proxy-groups:
 - name: 🌍 SE
   type: url-test
   proxies:
-  - SE_VMESS_1270_469
-  - SE_VMESS_1270_478
-  - SE_VMESS_11371_466
-  - SE_VMESS_1270_465
-  - SE_HYSTERIA2_443_573
-  - SE_HYSTERIA2_443_627
-  - SE_SS_19999_322
-  - SE_SS_19999_315
+  - SE_VMESS_1270_375
+  - SE_VMESS_11371_393
+  - SE_VMESS_11371_388
+  - SE_VMESS_1270_377
+  - SE_VMESS_1270_394
+  - SE_VMESS_1270_412
+  - SE_VLESS_8443_428
+  - SE_HYSTERIA2_443_393
+  - SE_SS_19999_253
+  - SE_SS_19999_267
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
