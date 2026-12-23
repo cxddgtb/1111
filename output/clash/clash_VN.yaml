@@ -5,15 +5,19 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: VN_VLESS_2086_564
-  port: 2086
-  server: 150.95.109.109
-  tls: false
+- name: VN_VLESS_2086_425
   type: vless
+  server: 150.95.109.109
+  port: 2086
   uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
+  network: tcp
+  tls: false
+  servername: ''
+  client-fingerprint: chrome
+  ws-opts: null
   country: VN
 - cipher: aes-256-gcm
-  name: VN_SS_19999_504
+  name: VN_SS_19999_531
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 123.31.38.177
@@ -32,8 +36,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - VN_VLESS_2086_564
-  - VN_SS_19999_504
+  - VN_VLESS_2086_425
+  - VN_SS_19999_531
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -46,8 +50,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - VN_SS_19999_504
-  - VN_VLESS_2086_564
+  - VN_VLESS_2086_425
+  - VN_SS_19999_531
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -59,8 +63,8 @@ proxy-groups:
 - name: 🌍 VN
   type: url-test
   proxies:
-  - VN_VLESS_2086_564
-  - VN_SS_19999_504
+  - VN_VLESS_2086_425
+  - VN_SS_19999_531
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

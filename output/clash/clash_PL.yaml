@@ -5,55 +5,21 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: PL_VMESS_1270_353
-  type: vmess
-  network: tcp
-  server: 178.95.224.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: PL
-- name: PL_VMESS_1270_394
-  type: vmess
-  network: tcp
-  server: 84.20.4.84
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: PL
-- name: PL_VMESS_11371_368
-  type: vmess
-  network: tcp
-  server: 178.95.224.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: PL
-- name: PL_HYSTERIA2_42848_443
+- name: PL_HYSTERIA2_42848_568
   password: 04920673-035c-410d-94e4-5b1469d3fb6f
   port: 42848
   server: 91.211.27.231
-  sni: 91.211.27.231
   tls: false
   type: hysteria2
   country: PL
 - cipher: aes-256-gcm
-  name: PL_SS_19999_246
+  name: PL_SS_19999_352
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 178.95.224.9
   type: ss
   country: PL
-- name: PL_HTTP_443_655
+- name: PL_HTTP_443_859
   port: 443
   server: 37.120.156.18
   skip-cert-verify: true
@@ -73,12 +39,9 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - PL_VMESS_1270_353
-  - PL_VMESS_1270_394
-  - PL_VMESS_11371_368
-  - PL_HYSTERIA2_42848_443
-  - PL_SS_19999_246
-  - PL_HTTP_443_655
+  - PL_HYSTERIA2_42848_568
+  - PL_SS_19999_352
+  - PL_HTTP_443_859
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -91,12 +54,9 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - PL_SS_19999_246
-  - PL_VMESS_1270_353
-  - PL_VMESS_11371_368
-  - PL_VMESS_1270_394
-  - PL_HYSTERIA2_42848_443
-  - PL_HTTP_443_655
+  - PL_SS_19999_352
+  - PL_HYSTERIA2_42848_568
+  - PL_HTTP_443_859
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -108,12 +68,9 @@ proxy-groups:
 - name: 🌍 PL
   type: url-test
   proxies:
-  - PL_VMESS_1270_353
-  - PL_VMESS_1270_394
-  - PL_VMESS_11371_368
-  - PL_HYSTERIA2_42848_443
-  - PL_SS_19999_246
-  - PL_HTTP_443_655
+  - PL_HYSTERIA2_42848_568
+  - PL_SS_19999_352
+  - PL_HTTP_443_859
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

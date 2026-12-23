@@ -5,25 +5,14 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: CZ_VMESS_1270_358
-  type: vmess
-  network: tcp
-  server: 91.146.124.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: CZ
 - cipher: aes-256-gcm
-  name: CZ_SS_19999_269
+  name: CZ_SS_19999_378
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 152.233.16.130
   type: ss
   country: CZ
-- name: CZ_HTTP_443_644
+- name: CZ_HTTP_443_1023
   port: 443
   server: 185.216.35.66
   skip-cert-verify: true
@@ -32,7 +21,7 @@ proxies:
   udp: true
   x-toolall-mihomo: true
   country: CZ
-- name: CZ_HTTP_9443_641
+- name: CZ_HTTP_9443_856
   password: None
   port: 9443
   server: 152.233.16.174
@@ -54,10 +43,9 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - CZ_VMESS_1270_358
-  - CZ_SS_19999_269
-  - CZ_HTTP_443_644
-  - CZ_HTTP_9443_641
+  - CZ_SS_19999_378
+  - CZ_HTTP_443_1023
+  - CZ_HTTP_9443_856
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -70,10 +58,9 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - CZ_SS_19999_269
-  - CZ_VMESS_1270_358
-  - CZ_HTTP_9443_641
-  - CZ_HTTP_443_644
+  - CZ_SS_19999_378
+  - CZ_HTTP_9443_856
+  - CZ_HTTP_443_1023
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -85,10 +72,9 @@ proxy-groups:
 - name: 🌍 CZ
   type: url-test
   proxies:
-  - CZ_VMESS_1270_358
-  - CZ_SS_19999_269
-  - CZ_HTTP_443_644
-  - CZ_HTTP_9443_641
+  - CZ_SS_19999_378
+  - CZ_HTTP_443_1023
+  - CZ_HTTP_9443_856
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

@@ -5,155 +5,54 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: AE_VLESS_14430_803
+- name: AE_VLESS_14430_845
   type: vless
-  network: ws
   server: 95.174.68.188
   port: 14430
   uuid: 965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0
-  servername: 95.174.68.188
+  network: ws
   tls: false
+  servername: 95.174.68.188
+  client-fingerprint: chrome
   ws-opts:
+    path: /vless
     headers:
       Host: 95.174.68.188
-    path: /vless
-  country: AE
-- name: AE_VMESS_11371_362
-  type: vmess
-  network: tcp
-  server: 151.247.78.60
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: AE
-- name: AE_VMESS_11371_381
-  type: vmess
-  network: tcp
-  server: 151.247.88.51
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: AE
-- name: AE_VMESS_11371_392
-  type: vmess
-  network: tcp
-  server: 151.247.88.42
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: AE
-- name: AE_VMESS_11371_400
-  type: vmess
-  network: tcp
-  server: 151.247.88.24
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: AE
-- name: AE_VMESS_1270_400
-  type: vmess
-  network: tcp
-  server: 151.247.88.44
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: AE
-- name: AE_VMESS_11371_381_2
-  type: vmess
-  network: tcp
-  server: 151.247.88.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: AE
-- name: AE_VMESS_11371_390
-  type: vmess
-  network: tcp
-  server: 151.247.88.78
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: AE
-- name: AE_VMESS_11371_380
-  type: vmess
-  network: tcp
-  server: 151.247.88.87
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
   country: AE
 - cipher: aes-256-gcm
-  name: AE_SS_19999_251
+  name: AE_SS_19999_332
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 151.247.78.45
+  server: 151.241.19.36
   type: ss
   country: AE
-- name: AE_VLESS_22573_1601
-  network: ws
-  port: 22573
-  server: 84.235.244.108
-  servername: uae.unixzone.us
-  tls: false
-  type: vless
-  uuid: 39947382-3212-41c9-bc3a-589574ac8b23
-  ws-opts:
-    headers:
-      Host: uae.unixzone.us
-    path: /
-  country: AE
 - cipher: aes-256-gcm
-  name: AE_SS_19999_228
+  name: AE_SS_19999_332_2
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.241.19.29
   type: ss
   country: AE
 - cipher: aes-256-gcm
-  name: AE_SS_19999_264
+  name: AE_SS_19999_368
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.247.88.9
   type: ss
   country: AE
 - cipher: aes-256-gcm
-  name: AE_SS_19999_264_2
+  name: AE_SS_19999_358
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.247.88.63
+  type: ss
+  country: AE
+- cipher: aes-256-gcm
+  name: AE_SS_19999_360
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.247.88.27
   type: ss
-  country: AE
-- name: AE_SS_19999_269
-  server: 151.247.88.63
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
   country: AE
 proxy-groups:
 - name: 🚀 节点选择
@@ -168,21 +67,12 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - AE_VLESS_14430_803
-  - AE_VMESS_11371_362
-  - AE_VMESS_11371_381
-  - AE_VMESS_11371_392
-  - AE_VMESS_11371_400
-  - AE_VMESS_1270_400
-  - AE_VMESS_11371_381_2
-  - AE_VMESS_11371_390
-  - AE_VMESS_11371_380
-  - AE_SS_19999_251
-  - AE_VLESS_22573_1601
-  - AE_SS_19999_228
-  - AE_SS_19999_264
-  - AE_SS_19999_264_2
-  - AE_SS_19999_269
+  - AE_VLESS_14430_845
+  - AE_SS_19999_332
+  - AE_SS_19999_332_2
+  - AE_SS_19999_368
+  - AE_SS_19999_358
+  - AE_SS_19999_360
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -195,21 +85,12 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - AE_SS_19999_228
-  - AE_SS_19999_251
-  - AE_SS_19999_264
-  - AE_SS_19999_264_2
-  - AE_SS_19999_269
-  - AE_VMESS_11371_362
-  - AE_VMESS_11371_380
-  - AE_VMESS_11371_381
-  - AE_VMESS_11371_381_2
-  - AE_VMESS_11371_390
-  - AE_VMESS_11371_392
-  - AE_VMESS_11371_400
-  - AE_VMESS_1270_400
-  - AE_VLESS_14430_803
-  - AE_VLESS_22573_1601
+  - AE_SS_19999_332
+  - AE_SS_19999_332_2
+  - AE_SS_19999_358
+  - AE_SS_19999_360
+  - AE_SS_19999_368
+  - AE_VLESS_14430_845
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -221,21 +102,12 @@ proxy-groups:
 - name: 🌍 AE
   type: url-test
   proxies:
-  - AE_VLESS_14430_803
-  - AE_VMESS_11371_362
-  - AE_VMESS_11371_381
-  - AE_VMESS_11371_392
-  - AE_VMESS_11371_400
-  - AE_VMESS_1270_400
-  - AE_VMESS_11371_381_2
-  - AE_VMESS_11371_390
-  - AE_VMESS_11371_380
-  - AE_SS_19999_251
-  - AE_VLESS_22573_1601
-  - AE_SS_19999_228
-  - AE_SS_19999_264
-  - AE_SS_19999_264_2
-  - AE_SS_19999_269
+  - AE_VLESS_14430_845
+  - AE_SS_19999_332
+  - AE_SS_19999_332_2
+  - AE_SS_19999_368
+  - AE_SS_19999_358
+  - AE_SS_19999_360
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
