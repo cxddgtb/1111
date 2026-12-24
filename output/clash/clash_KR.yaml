@@ -5,21 +5,17 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: KR_VLESS_25555_504
-  type: vless
-  server: 152.69.226.63
-  port: 25555
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+- name: KR_VLESS_25555_634
   network: ws
+  port: 25555
+  server: 152.69.226.63
   tls: false
-  servername: ''
-  client-fingerprint: chrome
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
   ws-opts:
     path: /
-    headers:
-      Host: ''
   country: KR
-- name: KR_VMESS_80_616
+- name: KR_VMESS_80_592
   type: vmess
   network: ws
   server: 132.145.80.230
@@ -46,8 +42,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - KR_VLESS_25555_504
-  - KR_VMESS_80_616
+  - KR_VLESS_25555_634
+  - KR_VMESS_80_592
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -60,8 +56,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - KR_VLESS_25555_504
-  - KR_VMESS_80_616
+  - KR_VMESS_80_592
+  - KR_VLESS_25555_634
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -73,8 +69,8 @@ proxy-groups:
 - name: 🌍 KR
   type: url-test
   proxies:
-  - KR_VLESS_25555_504
-  - KR_VMESS_80_616
+  - KR_VLESS_25555_634
+  - KR_VMESS_80_592
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

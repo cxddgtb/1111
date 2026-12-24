@@ -5,7 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: SK_VMESS_1270_391
+- name: SK_VMESS_1270_356
   type: vmess
   network: tcp
   server: 217.79.119.67
@@ -16,22 +16,22 @@ proxies:
   alterId: 0
   cipher: auto
   country: SK
-- name: SK_VMESS_1270_431
+- name: SK_VMESS_11371_364
   type: vmess
   network: tcp
-  server: leviko-sk5332.shopingggg.ir
-  port: 1270
+  server: leviko-sk1622.shopingggg.ir
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
   tls: true
   alterId: 0
   cipher: auto
   country: SK
-- name: SK_VMESS_11371_393
+- name: SK_VMESS_1270_457
   type: vmess
   network: tcp
-  server: leviko-sk1622.shopingggg.ir
-  port: 11371
+  server: leviko-sk5332.shopingggg.ir
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
   tls: true
@@ -51,9 +51,9 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SK_VMESS_1270_391
-  - SK_VMESS_1270_431
-  - SK_VMESS_11371_393
+  - SK_VMESS_1270_356
+  - SK_VMESS_11371_364
+  - SK_VMESS_1270_457
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -66,9 +66,9 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SK_VMESS_1270_391
-  - SK_VMESS_11371_393
-  - SK_VMESS_1270_431
+  - SK_VMESS_1270_356
+  - SK_VMESS_11371_364
+  - SK_VMESS_1270_457
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -80,9 +80,9 @@ proxy-groups:
 - name: 🌍 SK
   type: url-test
   proxies:
-  - SK_VMESS_1270_391
-  - SK_VMESS_1270_431
-  - SK_VMESS_11371_393
+  - SK_VMESS_1270_356
+  - SK_VMESS_11371_364
+  - SK_VMESS_1270_457
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

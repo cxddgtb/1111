@@ -5,19 +5,43 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: SG_VMESS_1270_566
-  type: vmess
-  server: 158.173.142.208
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
+- name: SG_HYSTERIA2_443_713
+  password: ff7af332-575f-4078-b4cc-0c6945a90fa6
+  port: 443
+  server: 66.90.116.144
+  sni: app.streamru30.net
+  tls: false
+  type: hysteria2
   country: SG
-- name: SG_VMESS_18000_402
+- cipher: aes-256-gcm
+  name: SG_SS_19999_447
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 158.173.142.9
+  type: ss
+  country: SG
+- cipher: aes-256-gcm
+  name: SG_SS_19999_450
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.107.74
+  type: ss
+  country: SG
+- cipher: aes-256-gcm
+  name: SG_SS_19999_453
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.106.74
+  type: ss
+  country: SG
+- cipher: aes-256-gcm
+  name: SG_SS_19999_456
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.107.47
+  type: ss
+  country: SG
+- name: SG_VMESS_18000_462
   type: vmess
   network: tcp
   server: 149.88.23.202
@@ -27,7 +51,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: SG
-- name: SG_VMESS_18000_447
+- name: SG_VMESS_18000_462_2
   type: vmess
   network: tcp
   server: 149.88.23.207
@@ -37,60 +61,26 @@ proxies:
   alterId: 0
   cipher: auto
   country: SG
-- alpn:
-  - h3
-  name: SG_HYSTERIA2_443_538
-  password: ff7af332-575f-4078-b4cc-0c6945a90fa6
-  port: 443
-  server: 66.90.116.144
-  sni: app.streamru30.net
-  tls: false
-  type: hysteria2
+- name: SG_VMESS_10086_631
+  type: vmess
+  network: tcp
+  server: 195.133.135.238
+  port: 10086
+  uuid: b831381d-6324-4d53-ad4f-8cda48b30811
+  skip-cert-verify: true
+  alterId: 0
+  cipher: auto
   country: SG
-- cipher: aes-256-gcm
-  name: SG_SS_19999_369
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 158.173.142.9
-  type: ss
-  country: SG
-- cipher: aes-256-gcm
-  name: SG_SS_19999_378
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.88.107.74
-  type: ss
-  country: SG
-- cipher: aes-256-gcm
-  name: SG_SS_19999_392
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.88.106.74
-  type: ss
-  country: SG
-- cipher: aes-256-gcm
-  name: SG_SS_19999_379
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.88.107.47
-  type: ss
-  country: SG
-- cipher: aes-256-gcm
-  name: SG_SS_19999_360
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 158.173.142.209
-  type: ss
-  udp: true
-  country: SG
-- name: SG_HTTP_9443_785
-  port: 9443
-  server: 149.88.99.209
+- name: SG_VMESS_1270_671
+  type: vmess
+  network: tcp
+  server: 158.173.142.208
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
   tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
+  alterId: 0
+  cipher: auto
   country: SG
 proxy-groups:
 - name: 🚀 节点选择
@@ -105,16 +95,15 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SG_VMESS_1270_566
-  - SG_VMESS_18000_402
-  - SG_VMESS_18000_447
-  - SG_HYSTERIA2_443_538
-  - SG_SS_19999_369
-  - SG_SS_19999_378
-  - SG_SS_19999_392
-  - SG_SS_19999_379
-  - SG_SS_19999_360
-  - SG_HTTP_9443_785
+  - SG_HYSTERIA2_443_713
+  - SG_SS_19999_447
+  - SG_SS_19999_450
+  - SG_SS_19999_453
+  - SG_SS_19999_456
+  - SG_VMESS_18000_462
+  - SG_VMESS_18000_462_2
+  - SG_VMESS_10086_631
+  - SG_VMESS_1270_671
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -127,16 +116,15 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SG_SS_19999_360
-  - SG_SS_19999_369
-  - SG_SS_19999_378
-  - SG_SS_19999_379
-  - SG_SS_19999_392
-  - SG_VMESS_18000_402
-  - SG_VMESS_18000_447
-  - SG_HYSTERIA2_443_538
-  - SG_VMESS_1270_566
-  - SG_HTTP_9443_785
+  - SG_SS_19999_447
+  - SG_SS_19999_450
+  - SG_SS_19999_453
+  - SG_SS_19999_456
+  - SG_VMESS_18000_462
+  - SG_VMESS_18000_462_2
+  - SG_VMESS_10086_631
+  - SG_VMESS_1270_671
+  - SG_HYSTERIA2_443_713
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -148,16 +136,15 @@ proxy-groups:
 - name: 🌍 SG
   type: url-test
   proxies:
-  - SG_VMESS_1270_566
-  - SG_VMESS_18000_402
-  - SG_VMESS_18000_447
-  - SG_HYSTERIA2_443_538
-  - SG_SS_19999_369
-  - SG_SS_19999_378
-  - SG_SS_19999_392
-  - SG_SS_19999_379
-  - SG_SS_19999_360
-  - SG_HTTP_9443_785
+  - SG_HYSTERIA2_443_713
+  - SG_SS_19999_447
+  - SG_SS_19999_450
+  - SG_SS_19999_453
+  - SG_SS_19999_456
+  - SG_VMESS_18000_462
+  - SG_VMESS_18000_462_2
+  - SG_VMESS_10086_631
+  - SG_VMESS_1270_671
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

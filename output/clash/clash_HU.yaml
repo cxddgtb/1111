@@ -5,10 +5,10 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: HU_VMESS_1270_552
+- name: HU_VMESS_1270_366
   type: vmess
   network: tcp
-  server: 212.11.29.35
+  server: 87.229.35.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
@@ -29,7 +29,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - HU_VMESS_1270_552
+  - HU_VMESS_1270_366
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -42,7 +42,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - HU_VMESS_1270_552
+  - HU_VMESS_1270_366
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -54,7 +54,7 @@ proxy-groups:
 - name: 🌍 HU
   type: url-test
   proxies:
-  - HU_VMESS_1270_552
+  - HU_VMESS_1270_366
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

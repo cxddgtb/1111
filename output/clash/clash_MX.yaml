@@ -5,39 +5,35 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: MX_VMESS_11371_232
+- name: MX_VMESS_1270_165
   type: vmess
-  server: 151.242.20.33
-  port: 11371
+  server: 151.242.20.8
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
   cipher: auto
-  network: tcp
+  alterId: 0
+  udp: true
   tls: true
+  skip-cert-verify: true
   servername: xmfhlpy.com
-  ws-opts: null
   country: MX
 - cipher: aes-256-gcm
-  name: MX_SS_19999_148
+  name: MX_SS_19999_111
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.242.20.27
   type: ss
-  udp: true
   country: MX
-- cipher: aes-256-gcm
-  name: MX_SS_19999_144
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 151.242.20.9
-  type: ss
-  country: MX
-- name: MX_SOCKS5_62000_464
-  password: VvUAFi2E
-  port: 62000
-  server: 72.57.228.87
-  type: socks5
-  username: UBXich0K
+- name: MX_VMESS_11371_178
+  type: vmess
+  network: tcp
+  server: 151.242.20.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
   country: MX
 proxy-groups:
 - name: 🚀 节点选择
@@ -52,10 +48,9 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - MX_VMESS_11371_232
-  - MX_SS_19999_148
-  - MX_SS_19999_144
-  - MX_SOCKS5_62000_464
+  - MX_VMESS_1270_165
+  - MX_SS_19999_111
+  - MX_VMESS_11371_178
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -68,10 +63,9 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - MX_SS_19999_144
-  - MX_SS_19999_148
-  - MX_VMESS_11371_232
-  - MX_SOCKS5_62000_464
+  - MX_SS_19999_111
+  - MX_VMESS_1270_165
+  - MX_VMESS_11371_178
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -83,10 +77,9 @@ proxy-groups:
 - name: 🌍 MX
   type: url-test
   proxies:
-  - MX_VMESS_11371_232
-  - MX_SS_19999_148
-  - MX_SS_19999_144
-  - MX_SOCKS5_62000_464
+  - MX_VMESS_1270_165
+  - MX_SS_19999_111
+  - MX_VMESS_11371_178
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

@@ -5,33 +5,149 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: FR_VLESS_80_503
-  type: vless
-  server: ov-france1.09vpn.com
-  port: 80
-  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
+- name: FR_VLESS_80_287
   network: ws
-  tls: false
+  port: 80
+  server: ov-france1.09vpn.com
   servername: ov-france1.09vpn.com
-  client-fingerprint: chrome
+  tls: false
+  type: vless
+  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
   ws-opts:
-    path: /vless/
     headers:
       Host: ov-france1.09vpn.com
+    path: /vless/
   country: FR
-- name: FR_VMESS_1270_482
-  type: vmess
-  server: 178.92.58.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
+- cipher: aes-256-gcm
+  name: FR_SS_19999_172
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.92.58.36
+  type: ss
   country: FR
-- name: FR_VLESS_80_501
+- cipher: aes-256-gcm
+  name: FR_SS_19999_204
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 167.17.64.87
+  type: ss
+  country: FR
+- cipher: aes-256-gcm
+  name: FR_SS_19999_207
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 38.109.228.162
+  type: ss
+  country: FR
+- cipher: aes-256-gcm
+  name: FR_SS_19999_202
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 38.109.228.144
+  type: ss
+  country: FR
+- cipher: aes-256-gcm
+  name: FR_SS_19999_206
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 38.109.228.210
+  type: ss
+  country: FR
+- cipher: aes-256-gcm
+  name: FR_SS_19999_202_2
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 23.162.152.22
+  type: ss
+  country: FR
+- cipher: aes-256-gcm
+  name: FR_SS_19999_202_3
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 167.17.64.27
+  type: ss
+  country: FR
+- cipher: aes-256-gcm
+  name: FR_SS_19999_204_2
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 38.109.228.110
+  type: ss
+  country: FR
+- cipher: aes-256-gcm
+  name: FR_SS_19999_198
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 167.17.64.22
+  type: ss
+  country: FR
+- cipher: aes-256-gcm
+  name: FR_SS_19999_203
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 167.17.64.175
+  type: ss
+  country: FR
+- cipher: aes-256-gcm
+  name: FR_SS_19999_204_3
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 172.99.189.142
+  type: ss
+  country: FR
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: 55 Mbps
+  name: FR_HYSTERIA_33221_1735
+  port: 33221
+  protocol: udp
+  server: 62.210.70.191
+  skip-cert-verify: true
+  sni: bing.com
+  type: hysteria
+  up: 11 Mbps
+  country: FR
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  auth_str: dongtaiwang.com
+  down: 55
+  name: FR_HYSTERIA_36699_1374
+  port: 36699
+  protocol: udp
+  server: 163.172.117.163
+  skip-cert-verify: true
+  type: hysteria
+  up: 11
+  country: FR
+- alpn:
+  - h3
+  auth-str: github.com/Alvin9999-newpac/fanqiang
+  auth_str: github.com/Alvin9999-newpac/fanqiang
+  down: 20
+  name: FR_HYSTERIA_55668_1367
+  port: 55668
+  server: 195.154.44.227
+  skip-cert-verify: true
+  type: hysteria
+  up: 20
+  country: FR
+- name: FR_VLESS_80_270
+  type: vless
+  network: ws
+  server: 152.228.162.19
+  port: 80
+  uuid: 5ce84688-f535-46ad-a512-37b17becf6ea
+  skip-cert-verify: false
+  tls: false
+  encryption: none
+  ws-opts:
+    headers:
+      Host: akamaized.net
+    path: /vless/
+  country: FR
+- name: FR_VLESS_80_307
   type: vless
   network: ws
   server: OV-France1.09vpn.com
@@ -47,121 +163,162 @@ proxies:
       Host: OV-France1.09vpn.com
     path: /vless/
   country: FR
-- cipher: aes-256-gcm
-  name: FR_SS_19999_344
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 167.17.64.87
-  type: ss
-  country: FR
-- cipher: aes-256-gcm
-  name: FR_SS_19999_322
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.92.58.36
-  type: ss
-  country: FR
-- cipher: aes-256-gcm
-  name: FR_SS_19999_353
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 38.109.228.162
-  type: ss
-  country: FR
-- cipher: aes-256-gcm
-  name: FR_SS_19999_342
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 38.109.228.210
-  type: ss
-  country: FR
-- cipher: aes-256-gcm
-  name: FR_SS_19999_343
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 38.109.228.144
-  type: ss
-  country: FR
-- cipher: aes-256-gcm
-  name: FR_SS_19999_344_2
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 23.162.152.22
-  type: ss
-  country: FR
-- cipher: aes-256-gcm
-  name: FR_SS_19999_338
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 167.17.64.27
-  type: ss
-  country: FR
-- cipher: aes-256-gcm
-  name: FR_SS_19999_344_3
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 38.109.228.110
-  type: ss
-  country: FR
-- cipher: aes-256-gcm
-  name: FR_SS_19999_344_4
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 172.99.189.142
-  type: ss
-  country: FR
-- cipher: aes-256-gcm
-  name: FR_SS_19999_342_2
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 167.17.64.175
-  type: ss
-  country: FR
-- cipher: aes-256-gcm
-  name: FR_SS_19999_338_2
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 167.17.64.22
-  type: ss
-  country: FR
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
-  name: FR_HYSTERIA_33221_2852
-  port: 33221
-  protocol: udp
-  server: 62.210.70.191
+- name: FR_VMESS_80_331
+  type: vmess
+  network: ws
+  server: 54.37.131.126
+  port: 80
+  uuid: d6f852a4-7eee-4d79-bca6-824e52193ba1
   skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
+  alterId: 0
+  cipher: auto
+  ws-opts:
+    headers:
+      Host: google.whatsapp.snapp.torob.basalam.hesanid8.ir.
+    path: /
   country: FR
-- alpn:
-  - h3
-  auth-str: github.com/Alvin9999-newpac/fanqiang
-  auth_str: github.com/Alvin9999-newpac/fanqiang
-  down: 20
-  name: FR_HYSTERIA_55668_1598
-  port: 55668
-  server: 195.154.44.227
+- name: FR_VMESS_1270_256
+  type: vmess
+  network: tcp
+  server: 178.92.58.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
-  type: hysteria
-  up: 20
-  x-toolall-mihomo: true
+  tls: true
+  alterId: 0
+  cipher: auto
   country: FR
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 55
-  name: FR_HYSTERIA_24667_1655
-  port: 24667
-  server: 62.210.124.132
+- name: FR_VMESS_11371_273
+  type: vmess
+  network: tcp
+  server: 91.134.35.39
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: FR
+- name: FR_VMESS_1270_278
+  type: vmess
+  network: tcp
+  server: 91.134.54.237
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: FR
+- name: FR_VMESS_1270_270
+  type: vmess
+  network: tcp
+  server: 91.134.35.106
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: FR
+- name: FR_VMESS_11371_256
+  type: vmess
+  network: tcp
+  server: 178.92.58.33
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: FR
+- name: FR_VMESS_1270_259
+  type: vmess
+  network: tcp
+  server: 178.92.58.44
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: FR
+- name: FR_VMESS_1270_259_2
+  type: vmess
+  network: tcp
+  server: 178.93.91.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: FR
+- name: FR_VMESS_1270_262
+  type: vmess
+  network: tcp
+  server: 178.93.91.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: FR
+- name: FR_VMESS_11371_261
+  type: vmess
+  network: tcp
+  server: 178.92.58.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: FR
+- name: FR_VMESS_1270_274
+  type: vmess
+  network: tcp
+  server: 91.134.35.72
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: FR
+- name: FR_VMESS_1270_271
+  type: vmess
+  network: tcp
+  server: 46.105.222.157
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: FR
+- name: FR_VMESS_1270_293
+  type: vmess
+  network: tcp
+  server: 162.19.82.57
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: FR
+- name: FR_VMESS_1270_258
+  type: vmess
+  network: tcp
+  server: 178.92.58.26
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
   country: FR
 proxy-groups:
 - name: 🚀 节点选择
@@ -176,23 +333,37 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - FR_VLESS_80_503
-  - FR_VMESS_1270_482
-  - FR_VLESS_80_501
-  - FR_SS_19999_344
-  - FR_SS_19999_322
-  - FR_SS_19999_353
-  - FR_SS_19999_342
-  - FR_SS_19999_343
-  - FR_SS_19999_344_2
-  - FR_SS_19999_338
-  - FR_SS_19999_344_3
-  - FR_SS_19999_344_4
-  - FR_SS_19999_342_2
-  - FR_SS_19999_338_2
-  - FR_HYSTERIA_33221_2852
-  - FR_HYSTERIA_55668_1598
-  - FR_HYSTERIA_24667_1655
+  - FR_VLESS_80_287
+  - FR_SS_19999_172
+  - FR_SS_19999_204
+  - FR_SS_19999_207
+  - FR_SS_19999_202
+  - FR_SS_19999_206
+  - FR_SS_19999_202_2
+  - FR_SS_19999_202_3
+  - FR_SS_19999_204_2
+  - FR_SS_19999_198
+  - FR_SS_19999_203
+  - FR_SS_19999_204_3
+  - FR_HYSTERIA_33221_1735
+  - FR_HYSTERIA_36699_1374
+  - FR_HYSTERIA_55668_1367
+  - FR_VLESS_80_270
+  - FR_VLESS_80_307
+  - FR_VMESS_80_331
+  - FR_VMESS_1270_256
+  - FR_VMESS_11371_273
+  - FR_VMESS_1270_278
+  - FR_VMESS_1270_270
+  - FR_VMESS_11371_256
+  - FR_VMESS_1270_259
+  - FR_VMESS_1270_259_2
+  - FR_VMESS_1270_262
+  - FR_VMESS_11371_261
+  - FR_VMESS_1270_274
+  - FR_VMESS_1270_271
+  - FR_VMESS_1270_293
+  - FR_VMESS_1270_258
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -205,23 +376,37 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - FR_SS_19999_322
-  - FR_SS_19999_338
-  - FR_SS_19999_338_2
-  - FR_SS_19999_342
-  - FR_SS_19999_342_2
-  - FR_SS_19999_343
-  - FR_SS_19999_344
-  - FR_SS_19999_344_2
-  - FR_SS_19999_344_3
-  - FR_SS_19999_344_4
-  - FR_SS_19999_353
-  - FR_VMESS_1270_482
-  - FR_VLESS_80_501
-  - FR_VLESS_80_503
-  - FR_HYSTERIA_55668_1598
-  - FR_HYSTERIA_24667_1655
-  - FR_HYSTERIA_33221_2852
+  - FR_SS_19999_172
+  - FR_SS_19999_198
+  - FR_SS_19999_202
+  - FR_SS_19999_202_2
+  - FR_SS_19999_202_3
+  - FR_SS_19999_203
+  - FR_SS_19999_204
+  - FR_SS_19999_204_2
+  - FR_SS_19999_204_3
+  - FR_SS_19999_206
+  - FR_SS_19999_207
+  - FR_VMESS_1270_256
+  - FR_VMESS_11371_256
+  - FR_VMESS_1270_258
+  - FR_VMESS_1270_259
+  - FR_VMESS_1270_259_2
+  - FR_VMESS_11371_261
+  - FR_VMESS_1270_262
+  - FR_VLESS_80_270
+  - FR_VMESS_1270_270
+  - FR_VMESS_1270_271
+  - FR_VMESS_11371_273
+  - FR_VMESS_1270_274
+  - FR_VMESS_1270_278
+  - FR_VLESS_80_287
+  - FR_VMESS_1270_293
+  - FR_VLESS_80_307
+  - FR_VMESS_80_331
+  - FR_HYSTERIA_55668_1367
+  - FR_HYSTERIA_36699_1374
+  - FR_HYSTERIA_33221_1735
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -233,23 +418,37 @@ proxy-groups:
 - name: 🌍 FR
   type: url-test
   proxies:
-  - FR_VLESS_80_503
-  - FR_VMESS_1270_482
-  - FR_VLESS_80_501
-  - FR_SS_19999_344
-  - FR_SS_19999_322
-  - FR_SS_19999_353
-  - FR_SS_19999_342
-  - FR_SS_19999_343
-  - FR_SS_19999_344_2
-  - FR_SS_19999_338
-  - FR_SS_19999_344_3
-  - FR_SS_19999_344_4
-  - FR_SS_19999_342_2
-  - FR_SS_19999_338_2
-  - FR_HYSTERIA_33221_2852
-  - FR_HYSTERIA_55668_1598
-  - FR_HYSTERIA_24667_1655
+  - FR_VLESS_80_287
+  - FR_SS_19999_172
+  - FR_SS_19999_204
+  - FR_SS_19999_207
+  - FR_SS_19999_202
+  - FR_SS_19999_206
+  - FR_SS_19999_202_2
+  - FR_SS_19999_202_3
+  - FR_SS_19999_204_2
+  - FR_SS_19999_198
+  - FR_SS_19999_203
+  - FR_SS_19999_204_3
+  - FR_HYSTERIA_33221_1735
+  - FR_HYSTERIA_36699_1374
+  - FR_HYSTERIA_55668_1367
+  - FR_VLESS_80_270
+  - FR_VLESS_80_307
+  - FR_VMESS_80_331
+  - FR_VMESS_1270_256
+  - FR_VMESS_11371_273
+  - FR_VMESS_1270_278
+  - FR_VMESS_1270_270
+  - FR_VMESS_11371_256
+  - FR_VMESS_1270_259
+  - FR_VMESS_1270_259_2
+  - FR_VMESS_1270_262
+  - FR_VMESS_11371_261
+  - FR_VMESS_1270_274
+  - FR_VMESS_1270_271
+  - FR_VMESS_1270_293
+  - FR_VMESS_1270_258
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

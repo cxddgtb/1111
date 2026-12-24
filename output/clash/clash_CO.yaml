@@ -5,11 +5,16 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: CO_HTTP_9443_341
-  port: 9443
-  server: 158.247.125.5
+- name: CO_VMESS_11371_257
+  type: vmess
+  network: tcp
+  server: 78.105.114.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
-  type: http
+  tls: true
+  alterId: 0
+  cipher: auto
   country: CO
 proxy-groups:
 - name: 🚀 节点选择
@@ -24,7 +29,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - CO_HTTP_9443_341
+  - CO_VMESS_11371_257
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -37,7 +42,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - CO_HTTP_9443_341
+  - CO_VMESS_11371_257
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -49,7 +54,7 @@ proxy-groups:
 - name: 🌍 CO
   type: url-test
   proxies:
-  - CO_HTTP_9443_341
+  - CO_VMESS_11371_257
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

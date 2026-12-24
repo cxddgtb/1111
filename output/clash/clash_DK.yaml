@@ -5,7 +5,18 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: DK_VMESS_11371_363
+- name: DK_VMESS_1270_315
+  type: vmess
+  network: tcp
+  server: 149.88.109.2
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: DK
+- name: DK_VMESS_11371_307
   type: vmess
   network: tcp
   server: 31.77.118.6
@@ -16,11 +27,11 @@ proxies:
   alterId: 0
   cipher: auto
   country: DK
-- name: DK_VMESS_1270_396
+- name: DK_VMESS_11371_461
   type: vmess
   network: tcp
-  server: 149.88.109.2
-  port: 1270
+  server: leviko-dk7538.shopingggg.ir
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
   tls: true
@@ -40,8 +51,9 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - DK_VMESS_11371_363
-  - DK_VMESS_1270_396
+  - DK_VMESS_1270_315
+  - DK_VMESS_11371_307
+  - DK_VMESS_11371_461
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -54,8 +66,9 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - DK_VMESS_11371_363
-  - DK_VMESS_1270_396
+  - DK_VMESS_11371_307
+  - DK_VMESS_1270_315
+  - DK_VMESS_11371_461
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -67,8 +80,9 @@ proxy-groups:
 - name: 🌍 DK
   type: url-test
   proxies:
-  - DK_VMESS_11371_363
-  - DK_VMESS_1270_396
+  - DK_VMESS_1270_315
+  - DK_VMESS_11371_307
+  - DK_VMESS_11371_461
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

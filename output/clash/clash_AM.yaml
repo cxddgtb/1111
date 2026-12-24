@@ -5,7 +5,22 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: AM_VLESS_8443_1172
+- name: AM_VLESS_443_545
+  type: vless
+  network: xhttp
+  server: es1.efv.me
+  port: 443
+  uuid: a44e64bc-72fb-41e6-97ac-54ab1b97d7b9
+  servername: es1.efv.me
+  tls: true
+  udp: true
+  client-fingerprint: chrome
+  xhttp-opts:
+    host: es1.efv.me
+    mode: stream-one
+    path: /api/v2/upload/3fbb8f8682ada65ff65a0ae3
+  country: AM
+- name: AM_VLESS_8443_1386
   type: vless
   network: ws
   server: 88.218.92.157
@@ -20,7 +35,6 @@ proxies:
   ws-opts:
     headers:
       Host: v2n4.11676767.xyz
-    path: /resource/topics
   country: AM
 proxy-groups:
 - name: 🚀 节点选择
@@ -35,7 +49,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - AM_VLESS_8443_1172
+  - AM_VLESS_443_545
+  - AM_VLESS_8443_1386
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -48,7 +63,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - AM_VLESS_8443_1172
+  - AM_VLESS_443_545
+  - AM_VLESS_8443_1386
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -60,7 +76,8 @@ proxy-groups:
 - name: 🌍 AM
   type: url-test
   proxies:
-  - AM_VLESS_8443_1172
+  - AM_VLESS_443_545
+  - AM_VLESS_8443_1386
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

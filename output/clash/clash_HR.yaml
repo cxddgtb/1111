@@ -5,36 +5,16 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: HR_VMESS_1270_592
+- name: HR_VMESS_1270_363
   type: vmess
+  network: tcp
   server: 82.47.142.17
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
   alterId: 0
   cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
-  country: HR
-- name: HR_VMESS_1270_587
-  type: vmess
-  server: 82.47.142.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
-  country: HR
-- cipher: aes-256-gcm
-  name: HR_SS_19999_414
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 82.47.142.9
-  type: ss
   country: HR
 proxy-groups:
 - name: 🚀 节点选择
@@ -49,9 +29,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - HR_VMESS_1270_592
-  - HR_VMESS_1270_587
-  - HR_SS_19999_414
+  - HR_VMESS_1270_363
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -64,9 +42,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - HR_SS_19999_414
-  - HR_VMESS_1270_587
-  - HR_VMESS_1270_592
+  - HR_VMESS_1270_363
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -78,9 +54,7 @@ proxy-groups:
 - name: 🌍 HR
   type: url-test
   proxies:
-  - HR_VMESS_1270_592
-  - HR_VMESS_1270_587
-  - HR_SS_19999_414
+  - HR_VMESS_1270_363
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
