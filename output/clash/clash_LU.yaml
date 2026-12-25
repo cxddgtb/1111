@@ -5,7 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: LU_VMESS_11371_282
+- name: LU_VMESS_11371_446
   type: vmess
   network: tcp
   server: 158.173.198.6
@@ -16,21 +16,10 @@ proxies:
   alterId: 0
   cipher: auto
   country: LU
-- name: LU_VMESS_1270_269
+- name: LU_VMESS_1270_434
   type: vmess
   network: tcp
   server: 158.173.198.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: LU
-- name: LU_VMESS_1270_280
-  type: vmess
-  network: tcp
-  server: 158.173.198.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
@@ -51,9 +40,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - LU_VMESS_11371_282
-  - LU_VMESS_1270_269
-  - LU_VMESS_1270_280
+  - LU_VMESS_11371_446
+  - LU_VMESS_1270_434
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -66,9 +54,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - LU_VMESS_1270_269
-  - LU_VMESS_1270_280
-  - LU_VMESS_11371_282
+  - LU_VMESS_1270_434
+  - LU_VMESS_11371_446
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -80,9 +67,8 @@ proxy-groups:
 - name: 🌍 LU
   type: url-test
   proxies:
-  - LU_VMESS_11371_282
-  - LU_VMESS_1270_269
-  - LU_VMESS_1270_280
+  - LU_VMESS_11371_446
+  - LU_VMESS_1270_434
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

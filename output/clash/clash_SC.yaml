@@ -5,41 +5,18 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  name: SC_VLESS_8443_327
-  network: xhttp
-  port: 8443
-  server: de1.relaysurf.icu
-  servername: de1.relaysurf.icu
-  tls: true
+- name: SC_VLESS_443_1771
   type: vless
+  server: 196.196.148.227
+  port: 443
+  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
   udp: true
-  uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
-  xhttp-opts:
-    host: de1.relaysurf.icu
-    mode: packet-up
-    path: /connect
-  country: SC
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  name: SC_VLESS_8443_362
-  network: xhttp
-  port: 8443
-  server: de3.relaysurf.icu
-  servername: de3.relaysurf.icu
   tls: true
-  type: vless
-  udp: true
-  uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
-  xhttp-opts:
-    host: de3.relaysurf.icu
-    mode: packet-up
-    path: /connect
+  client-fingerprint: firefox
+  servername: 6d0d3ct.se5.h1clayd.shop
+  reality-opts:
+    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
+    short-id: 5d790b096b251cd7
   country: SC
 proxy-groups:
 - name: 🚀 节点选择
@@ -54,8 +31,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SC_VLESS_8443_327
-  - SC_VLESS_8443_362
+  - SC_VLESS_443_1771
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -68,8 +44,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SC_VLESS_8443_327
-  - SC_VLESS_8443_362
+  - SC_VLESS_443_1771
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -81,8 +56,7 @@ proxy-groups:
 - name: 🌍 SC
   type: url-test
   proxies:
-  - SC_VLESS_8443_327
-  - SC_VLESS_8443_362
+  - SC_VLESS_443_1771
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

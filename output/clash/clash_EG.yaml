@@ -5,10 +5,10 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: EG_VMESS_1270_369
+- name: EG_VMESS_1270_438
   type: vmess
   network: tcp
-  server: leviko-eg9074.shopingggg.ir
+  server: 87.83.235.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
@@ -16,18 +16,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: EG
-- name: EG_VMESS_1270_279
-  type: vmess
-  network: tcp
-  server: 87.83.235.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: EG
-- name: EG_VMESS_11371_283
+- name: EG_VMESS_11371_440
   type: vmess
   network: tcp
   server: 87.83.235.6
@@ -51,9 +40,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - EG_VMESS_1270_369
-  - EG_VMESS_1270_279
-  - EG_VMESS_11371_283
+  - EG_VMESS_1270_438
+  - EG_VMESS_11371_440
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -66,9 +54,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - EG_VMESS_1270_279
-  - EG_VMESS_11371_283
-  - EG_VMESS_1270_369
+  - EG_VMESS_1270_438
+  - EG_VMESS_11371_440
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -80,9 +67,8 @@ proxy-groups:
 - name: 🌍 EG
   type: url-test
   proxies:
-  - EG_VMESS_1270_369
-  - EG_VMESS_1270_279
-  - EG_VMESS_11371_283
+  - EG_VMESS_1270_438
+  - EG_VMESS_11371_440
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

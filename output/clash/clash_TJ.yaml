@@ -5,10 +5,10 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: TJ_VMESS_11371_270
+- name: TJ_VMESS_11371_436
   type: vmess
   network: tcp
-  server: 186.241.190.15
+  server: 186.241.190.6
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
@@ -16,7 +16,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: TJ
-- name: TJ_VMESS_1270_279
+- name: TJ_VMESS_1270_434
   type: vmess
   network: tcp
   server: 186.241.190.17
@@ -27,22 +27,22 @@ proxies:
   alterId: 0
   cipher: auto
   country: TJ
-- name: TJ_VMESS_1270_279_2
+- name: TJ_VMESS_11371_438
   type: vmess
   network: tcp
-  server: 186.241.190.8
-  port: 1270
+  server: 186.241.190.15
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
   tls: true
   alterId: 0
   cipher: auto
   country: TJ
-- name: TJ_VMESS_11371_447
+- name: TJ_VMESS_1270_442
   type: vmess
   network: tcp
-  server: leviko-tj4084.shopingggg.ir
-  port: 11371
+  server: 186.241.190.8
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
   tls: true
@@ -62,10 +62,10 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - TJ_VMESS_11371_270
-  - TJ_VMESS_1270_279
-  - TJ_VMESS_1270_279_2
-  - TJ_VMESS_11371_447
+  - TJ_VMESS_11371_436
+  - TJ_VMESS_1270_434
+  - TJ_VMESS_11371_438
+  - TJ_VMESS_1270_442
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -78,10 +78,10 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - TJ_VMESS_11371_270
-  - TJ_VMESS_1270_279
-  - TJ_VMESS_1270_279_2
-  - TJ_VMESS_11371_447
+  - TJ_VMESS_1270_434
+  - TJ_VMESS_11371_436
+  - TJ_VMESS_11371_438
+  - TJ_VMESS_1270_442
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -93,10 +93,10 @@ proxy-groups:
 - name: 🌍 TJ
   type: url-test
   proxies:
-  - TJ_VMESS_11371_270
-  - TJ_VMESS_1270_279
-  - TJ_VMESS_1270_279_2
-  - TJ_VMESS_11371_447
+  - TJ_VMESS_11371_436
+  - TJ_VMESS_1270_434
+  - TJ_VMESS_11371_438
+  - TJ_VMESS_1270_442
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

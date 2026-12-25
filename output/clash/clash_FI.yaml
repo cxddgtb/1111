@@ -5,50 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- cipher: aes-256-gcm
-  name: FI_SS_40647_274
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-  port: 40647
-  server: 213.176.92.148
-  type: ss
-  country: FI
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  name: FI_VLESS_8443_377
-  network: xhttp
-  port: 8443
-  server: fi2.relayhub.icu
-  servername: fi2.relayhub.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
-  xhttp-opts:
-    host: fi2.relayhub.icu
-    mode: packet-up
-    path: /connect
-  country: FI
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  name: FI_VLESS_8443_389
-  network: xhttp
-  port: 8443
-  server: fi1.relaysurf.icu
-  servername: fi1.relaysurf.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
-  xhttp-opts:
-    host: fi1.relaysurf.icu
-    mode: packet-up
-    path: /connect
-  country: FI
-- name: FI_VMESS_11371_330
+- name: FI_VMESS_11371_486
   type: vmess
   network: tcp
   server: 107.149.35.6
@@ -59,18 +16,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: FI
-- name: FI_VMESS_1270_334
-  type: vmess
-  network: tcp
-  server: 107.149.35.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: FI
-- name: FI_VMESS_11371_335
+- name: FI_VMESS_11371_490
   type: vmess
   network: tcp
   server: 107.149.35.15
@@ -80,44 +26,6 @@ proxies:
   tls: true
   alterId: 0
   cipher: auto
-  country: FI
-- name: FI_VMESS_11371_463
-  type: vmess
-  network: tcp
-  server: leviko-fi1385.shopingggg.ir
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: FI
-- name: FI_VLESS_8009_448
-  type: vless
-  network: tcp
-  server: 46.62.152.237
-  port: 8009
-  uuid: d5d738da-85e7-5ed0-fad0-491488c77ccf
-  servername: hy.cksurge.ir
-  skip-cert-verify: false
-  tls: true
-  udp: true
-  tfo: false
-  client-fingerprint: chrome
-  flow: ''
-  country: FI
-- name: FI_VLESS_8009_622
-  type: vless
-  network: tcp
-  server: static.237.152.62.46.clients.your-server.de
-  port: 8009
-  uuid: d5d738da-85e7-5ed0-fad0-491488c77ccf
-  servername: hy.cksurge.ir
-  skip-cert-verify: false
-  tls: true
-  udp: true
-  tfo: false
-  client-fingerprint: chrome
   country: FI
 proxy-groups:
 - name: 🚀 节点选择
@@ -132,15 +40,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - FI_SS_40647_274
-  - FI_VLESS_8443_377
-  - FI_VLESS_8443_389
-  - FI_VMESS_11371_330
-  - FI_VMESS_1270_334
-  - FI_VMESS_11371_335
-  - FI_VMESS_11371_463
-  - FI_VLESS_8009_448
-  - FI_VLESS_8009_622
+  - FI_VMESS_11371_486
+  - FI_VMESS_11371_490
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -153,15 +54,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - FI_SS_40647_274
-  - FI_VMESS_11371_330
-  - FI_VMESS_1270_334
-  - FI_VMESS_11371_335
-  - FI_VLESS_8443_377
-  - FI_VLESS_8443_389
-  - FI_VLESS_8009_448
-  - FI_VMESS_11371_463
-  - FI_VLESS_8009_622
+  - FI_VMESS_11371_486
+  - FI_VMESS_11371_490
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -173,15 +67,8 @@ proxy-groups:
 - name: 🌍 FI
   type: url-test
   proxies:
-  - FI_SS_40647_274
-  - FI_VLESS_8443_377
-  - FI_VLESS_8443_389
-  - FI_VMESS_11371_330
-  - FI_VMESS_1270_334
-  - FI_VMESS_11371_335
-  - FI_VMESS_11371_463
-  - FI_VLESS_8009_448
-  - FI_VLESS_8009_622
+  - FI_VMESS_11371_486
+  - FI_VMESS_11371_490
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

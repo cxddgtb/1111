@@ -5,16 +5,16 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: BR_VMESS_1270_361
-  type: vmess
-  network: tcp
-  server: 103.14.27.207
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- auth: 21a94b87-449a-4542-8537-af5f97599d5b
+  name: BR_HYSTERIA2_33000_606
+  password: 21a94b87-449a-4542-8537-af5f97599d5b
+  port: 33000
+  ports: 33000-39000
+  server: hy1.kipfel.dev
   skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
+  sni: hy1.kipfel.dev
+  type: hysteria2
+  udp: true
   country: BR
 proxy-groups:
 - name: 🚀 节点选择
@@ -29,7 +29,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - BR_VMESS_1270_361
+  - BR_HYSTERIA2_33000_606
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -42,7 +42,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - BR_VMESS_1270_361
+  - BR_HYSTERIA2_33000_606
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -54,7 +54,7 @@ proxy-groups:
 - name: 🌍 BR
   type: url-test
   proxies:
-  - BR_VMESS_1270_361
+  - BR_HYSTERIA2_33000_606
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

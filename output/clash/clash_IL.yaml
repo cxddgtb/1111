@@ -5,21 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- cipher: aes-256-gcm
-  name: IL_SS_19999_261
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 79.176.255.18
-  type: ss
-  country: IL
-- cipher: aes-256-gcm
-  name: IL_SS_19999_258
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 79.176.255.9
-  type: ss
-  country: IL
-- name: IL_VMESS_1270_450
+- name: IL_VMESS_1270_592
   type: vmess
   network: tcp
   server: 169.150.248.97
@@ -29,6 +15,20 @@ proxies:
   tls: true
   alterId: 0
   cipher: auto
+  country: IL
+- cipher: aes-256-gcm
+  name: IL_SS_19999_354
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 79.176.255.18
+  type: ss
+  country: IL
+- cipher: aes-256-gcm
+  name: IL_SS_19999_366
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 79.176.255.9
+  type: ss
   country: IL
 proxy-groups:
 - name: 🚀 节点选择
@@ -43,9 +43,9 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - IL_SS_19999_261
-  - IL_SS_19999_258
-  - IL_VMESS_1270_450
+  - IL_VMESS_1270_592
+  - IL_SS_19999_354
+  - IL_SS_19999_366
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -58,9 +58,9 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - IL_SS_19999_258
-  - IL_SS_19999_261
-  - IL_VMESS_1270_450
+  - IL_SS_19999_354
+  - IL_SS_19999_366
+  - IL_VMESS_1270_592
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -72,9 +72,9 @@ proxy-groups:
 - name: 🌍 IL
   type: url-test
   proxies:
-  - IL_SS_19999_261
-  - IL_SS_19999_258
-  - IL_VMESS_1270_450
+  - IL_VMESS_1270_592
+  - IL_SS_19999_354
+  - IL_SS_19999_366
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
