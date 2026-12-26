@@ -5,7 +5,29 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: FI_VMESS_11371_486
+- name: FI_VMESS_1270_542
+  type: vmess
+  network: tcp
+  server: 107.149.35.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: FI
+- name: FI_VMESS_11371_529
+  type: vmess
+  network: tcp
+  server: 107.149.35.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: FI
+- name: FI_VMESS_11371_531
   type: vmess
   network: tcp
   server: 107.149.35.6
@@ -16,16 +38,43 @@ proxies:
   alterId: 0
   cipher: auto
   country: FI
-- name: FI_VMESS_11371_490
-  type: vmess
-  network: tcp
-  server: 107.149.35.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
+- cipher: aes-256-gcm
+  name: FI_SS_40647_373
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  port: 40647
+  server: 213.176.92.148
+  type: ss
+  country: FI
+- name: FI_VLESS_443_731
+  server: 164.5.225.111
+  port: 443
+  type: vless
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
   tls: true
-  alterId: 0
-  cipher: auto
+  packet-encoding: xudp
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+  servername: 6eceedt.tr2.safetunn.shop
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
+  country: FI
+- name: FI_VLESS_443_1105
+  server: 6eceedt.tr2.safetunn.shop
+  port: 443
+  type: vless
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+  servername: 6eceedt.tr2.safetunn.shop
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
   country: FI
 proxy-groups:
 - name: 🚀 节点选择
@@ -40,8 +89,12 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - FI_VMESS_11371_486
-  - FI_VMESS_11371_490
+  - FI_VMESS_1270_542
+  - FI_VMESS_11371_529
+  - FI_VMESS_11371_531
+  - FI_SS_40647_373
+  - FI_VLESS_443_731
+  - FI_VLESS_443_1105
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -54,8 +107,12 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - FI_VMESS_11371_486
-  - FI_VMESS_11371_490
+  - FI_SS_40647_373
+  - FI_VMESS_11371_529
+  - FI_VMESS_11371_531
+  - FI_VMESS_1270_542
+  - FI_VLESS_443_731
+  - FI_VLESS_443_1105
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -67,8 +124,12 @@ proxy-groups:
 - name: 🌍 FI
   type: url-test
   proxies:
-  - FI_VMESS_11371_486
-  - FI_VMESS_11371_490
+  - FI_VMESS_1270_542
+  - FI_VMESS_11371_529
+  - FI_VMESS_11371_531
+  - FI_SS_40647_373
+  - FI_VLESS_443_731
+  - FI_VLESS_443_1105
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

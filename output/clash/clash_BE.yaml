@@ -5,18 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: BE_VMESS_1270_443
-  type: vmess
-  network: tcp
-  server: 82.152.192.209
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: BE
-- name: BE_VMESS_11371_454
+- name: BE_VMESS_11371_510
   type: vmess
   network: tcp
   server: 82.152.192.207
@@ -27,21 +16,10 @@ proxies:
   alterId: 0
   cipher: auto
   country: BE
-- name: BE_VMESS_11371_443
+- name: BE_VMESS_1270_510
   type: vmess
   network: tcp
-  server: 82.152.192.50
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: BE
-- name: BE_VMESS_1270_436
-  type: vmess
-  network: tcp
-  server: 82.152.192.38
+  server: 82.152.192.31
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
@@ -49,73 +27,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: BE
-- name: BE_VMESS_1270_442
-  type: vmess
-  network: tcp
-  server: 82.152.192.201
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: BE
-- name: BE_VMESS_1270_468
-  type: vmess
-  network: tcp
-  server: 82.152.192.177
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: BE
-- name: BE_VMESS_1270_434
-  type: vmess
-  network: tcp
-  server: 82.152.192.94
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: BE
-- name: BE_VMESS_1270_438
-  type: vmess
-  network: tcp
-  server: 82.152.192.217
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: BE
-- name: BE_VMESS_1270_470
-  type: vmess
-  network: tcp
-  server: 195.86.42.144
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: BE
-- name: BE_VMESS_11371_436
-  type: vmess
-  network: tcp
-  server: 82.152.192.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: BE
-- name: BE_VMESS_11371_444
+- name: BE_VMESS_11371_513
   type: vmess
   network: tcp
   server: 82.152.192.167
@@ -125,14 +37,6 @@ proxies:
   tls: true
   alterId: 0
   cipher: auto
-  country: BE
-- name: BE_HTTP_443_766
-  port: 443
-  server: 146.70.123.98
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
   country: BE
 proxy-groups:
 - name: 🚀 节点选择
@@ -147,18 +51,9 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - BE_VMESS_1270_443
-  - BE_VMESS_11371_454
-  - BE_VMESS_11371_443
-  - BE_VMESS_1270_436
-  - BE_VMESS_1270_442
-  - BE_VMESS_1270_468
-  - BE_VMESS_1270_434
-  - BE_VMESS_1270_438
-  - BE_VMESS_1270_470
-  - BE_VMESS_11371_436
-  - BE_VMESS_11371_444
-  - BE_HTTP_443_766
+  - BE_VMESS_11371_510
+  - BE_VMESS_1270_510
+  - BE_VMESS_11371_513
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -171,18 +66,9 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - BE_VMESS_1270_434
-  - BE_VMESS_1270_436
-  - BE_VMESS_11371_436
-  - BE_VMESS_1270_438
-  - BE_VMESS_1270_442
-  - BE_VMESS_1270_443
-  - BE_VMESS_11371_443
-  - BE_VMESS_11371_444
-  - BE_VMESS_11371_454
-  - BE_VMESS_1270_468
-  - BE_VMESS_1270_470
-  - BE_HTTP_443_766
+  - BE_VMESS_11371_510
+  - BE_VMESS_1270_510
+  - BE_VMESS_11371_513
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -194,18 +80,9 @@ proxy-groups:
 - name: 🌍 BE
   type: url-test
   proxies:
-  - BE_VMESS_1270_443
-  - BE_VMESS_11371_454
-  - BE_VMESS_11371_443
-  - BE_VMESS_1270_436
-  - BE_VMESS_1270_442
-  - BE_VMESS_1270_468
-  - BE_VMESS_1270_434
-  - BE_VMESS_1270_438
-  - BE_VMESS_1270_470
-  - BE_VMESS_11371_436
-  - BE_VMESS_11371_444
-  - BE_HTTP_443_766
+  - BE_VMESS_11371_510
+  - BE_VMESS_1270_510
+  - BE_VMESS_11371_513
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

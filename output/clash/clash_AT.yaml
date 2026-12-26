@@ -5,7 +5,40 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: AT_VMESS_1270_517
+- name: AT_VMESS_1270_529
+  type: vmess
+  network: tcp
+  server: 95.177.87.58
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: AT
+- name: AT_VMESS_11371_539
+  type: vmess
+  network: tcp
+  server: 154.47.19.45
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: AT
+- name: AT_VMESS_11371_960
+  type: vmess
+  network: tcp
+  server: leviko-at9219.shopingggg.ir
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: AT
+- name: AT_VMESS_1270_528
   type: vmess
   network: tcp
   server: 154.47.19.225
@@ -16,7 +49,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: AT
-- name: AT_VMESS_1270_517_2
+- name: AT_VMESS_1270_525
   type: vmess
   network: tcp
   server: 31.77.117.17
@@ -28,11 +61,26 @@ proxies:
   cipher: auto
   country: AT
 - cipher: chacha20-ietf-poly1305
-  name: AT_SS_8388_343
+  name: AT_SS_8388_350
   password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx
   port: 8388
   server: 152.53.1.57
   type: ss
+  country: AT
+- name: AT_VLESS_8443_939
+  server: austria3.tofreedom.ru
+  port: 8443
+  type: vless
+  uuid: 0cbc7167-5ac4-54f0-a4b9-f5c72dc77bc7
+  tls: true
+  servername: austria3.tofreedom.ru
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: austria3.tofreedom.ru
+    mode: auto
+  udp: true
   country: AT
 proxy-groups:
 - name: 🚀 节点选择
@@ -47,9 +95,13 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - AT_VMESS_1270_517
-  - AT_VMESS_1270_517_2
-  - AT_SS_8388_343
+  - AT_VMESS_1270_529
+  - AT_VMESS_11371_539
+  - AT_VMESS_11371_960
+  - AT_VMESS_1270_528
+  - AT_VMESS_1270_525
+  - AT_SS_8388_350
+  - AT_VLESS_8443_939
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -62,9 +114,13 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - AT_SS_8388_343
-  - AT_VMESS_1270_517
-  - AT_VMESS_1270_517_2
+  - AT_SS_8388_350
+  - AT_VMESS_1270_525
+  - AT_VMESS_1270_528
+  - AT_VMESS_1270_529
+  - AT_VMESS_11371_539
+  - AT_VLESS_8443_939
+  - AT_VMESS_11371_960
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -76,9 +132,13 @@ proxy-groups:
 - name: 🌍 AT
   type: url-test
   proxies:
-  - AT_VMESS_1270_517
-  - AT_VMESS_1270_517_2
-  - AT_SS_8388_343
+  - AT_VMESS_1270_529
+  - AT_VMESS_11371_539
+  - AT_VMESS_11371_960
+  - AT_VMESS_1270_528
+  - AT_VMESS_1270_525
+  - AT_SS_8388_350
+  - AT_VLESS_8443_939
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

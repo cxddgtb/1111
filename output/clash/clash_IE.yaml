@@ -5,31 +5,12 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: IE_VMESS_1270_463
-  type: vmess
-  network: tcp
-  server: 151.245.149.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: IE
-- name: IE_SS_443_291
-  server: 34.244.181.74
+- name: IE_SS_443_276
+  server: 52.215.204.80
   port: 443
   type: ss
   cipher: 2022-blake3-chacha20-poly1305
-  password: vVa973vgk9WS+wcjL7DujT0DBtTelUl6hUJLjX3Noe8=
-  udp: true
-  country: IE
-- name: IE_SS_443_299
-  server: 34.242.86.74
-  port: 443
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: y9RqGlm3DxwvmFxl+wmbCcCkxdN6gnFU7RNd02+u3rs=
+  password: QZ3CXqhkg4R9gPFkT/NRXEJOBR3UgF9y/o0ZYZH3ul0=
   udp: true
   country: IE
 proxy-groups:
@@ -45,9 +26,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - IE_VMESS_1270_463
-  - IE_SS_443_291
-  - IE_SS_443_299
+  - IE_SS_443_276
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -60,9 +39,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - IE_SS_443_291
-  - IE_SS_443_299
-  - IE_VMESS_1270_463
+  - IE_SS_443_276
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -74,9 +51,7 @@ proxy-groups:
 - name: 🌍 IE
   type: url-test
   proxies:
-  - IE_VMESS_1270_463
-  - IE_SS_443_291
-  - IE_SS_443_299
+  - IE_SS_443_276
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

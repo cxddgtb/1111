@@ -5,7 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: ZA_VMESS_1270_841
+- name: ZA_VMESS_1270_880
   type: vmess
   network: tcp
   server: 217.217.207.8
@@ -17,7 +17,7 @@ proxies:
   cipher: auto
   country: ZA
 - cipher: chacha20-ietf-poly1305
-  name: ZA_SS_443_556
+  name: ZA_SS_443_580
   password: aduB9HGxQHjA2SBMRjkHX6
   port: 443
   server: 102.37.156.224
@@ -36,8 +36,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - ZA_VMESS_1270_841
-  - ZA_SS_443_556
+  - ZA_VMESS_1270_880
+  - ZA_SS_443_580
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -50,8 +50,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - ZA_SS_443_556
-  - ZA_VMESS_1270_841
+  - ZA_SS_443_580
+  - ZA_VMESS_1270_880
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -63,8 +63,8 @@ proxy-groups:
 - name: 🌍 ZA
   type: url-test
   proxies:
-  - ZA_VMESS_1270_841
-  - ZA_SS_443_556
+  - ZA_VMESS_1270_880
+  - ZA_SS_443_580
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

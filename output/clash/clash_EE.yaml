@@ -5,7 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: EE_VMESS_1270_435
+- name: EE_VMESS_1270_455
   type: vmess
   network: tcp
   server: 158.173.197.8
@@ -16,25 +16,70 @@ proxies:
   alterId: 0
   cipher: auto
   country: EE
+- name: EE_VMESS_1270_464
+  type: vmess
+  network: tcp
+  server: 158.173.197.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: EE
 - cipher: aes-256-gcm
-  name: EE_SS_19999_289
+  name: EE_SS_19999_311
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 158.173.197.18
   type: ss
   country: EE
-- name: EE_VLESS_443_672
-  server: 79.182.72.14
-  port: 443
+- name: EE_VLESS_8443_518
+  server: 132.243.65.220
+  port: 8443
   type: vless
-  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
   tls: true
-  reality-opts:
-    public-key: ndzG-2RYd6SzaNQwok_pua1ZRvHooxdrXXF7x2cEoWs
-    short-id: ae8143e4b336a2cf
-  servername: db55a1t.ch3.dunmore.icu
+  alpn:
+  - h2
+  - http/1.1
+  servername: ee3.relayhub.icu
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    mode: packet-up
+  udp: true
+  country: EE
+- name: EE_VLESS_8443_510
+  server: 132.243.65.36
+  port: 8443
+  type: vless
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  tls: true
+  alpn:
+  - h2
+  - http/1.1
+  servername: ee1.relayhub.icu
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    mode: packet-up
+  udp: true
+  country: EE
+- name: EE_VLESS_8443_526
+  server: 132.243.65.76
+  port: 8443
+  type: vless
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  tls: true
+  servername: ee2.relaysurf.icu
   client-fingerprint: firefox
-  network: tcp
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    mode: packet-up
   udp: true
   country: EE
 proxy-groups:
@@ -50,9 +95,12 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - EE_VMESS_1270_435
-  - EE_SS_19999_289
-  - EE_VLESS_443_672
+  - EE_VMESS_1270_455
+  - EE_VMESS_1270_464
+  - EE_SS_19999_311
+  - EE_VLESS_8443_518
+  - EE_VLESS_8443_510
+  - EE_VLESS_8443_526
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -65,9 +113,12 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - EE_SS_19999_289
-  - EE_VMESS_1270_435
-  - EE_VLESS_443_672
+  - EE_SS_19999_311
+  - EE_VMESS_1270_455
+  - EE_VMESS_1270_464
+  - EE_VLESS_8443_510
+  - EE_VLESS_8443_518
+  - EE_VLESS_8443_526
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -79,9 +130,12 @@ proxy-groups:
 - name: 🌍 EE
   type: url-test
   proxies:
-  - EE_VMESS_1270_435
-  - EE_SS_19999_289
-  - EE_VLESS_443_672
+  - EE_VMESS_1270_455
+  - EE_VMESS_1270_464
+  - EE_SS_19999_311
+  - EE_VLESS_8443_518
+  - EE_VLESS_8443_510
+  - EE_VLESS_8443_526
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

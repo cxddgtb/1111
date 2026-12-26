@@ -5,7 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: NO_VMESS_1270_516
+- name: NO_VMESS_1270_539
   type: vmess
   network: tcp
   server: 82.40.51.17
@@ -16,7 +16,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: 'NO'
-- name: NO_VMESS_11371_514
+- name: NO_VMESS_11371_544
   type: vmess
   network: tcp
   server: 82.40.51.6
@@ -27,7 +27,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: 'NO'
-- name: NO_VMESS_11371_545
+- name: NO_VMESS_11371_554
   type: vmess
   network: tcp
   server: 84.75.165.24
@@ -38,7 +38,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: 'NO'
-- name: NO_VMESS_1270_547
+- name: NO_VMESS_1270_541
   type: vmess
   network: tcp
   server: 217.79.117.20
@@ -62,10 +62,10 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - NO_VMESS_1270_516
-  - NO_VMESS_11371_514
-  - NO_VMESS_11371_545
-  - NO_VMESS_1270_547
+  - NO_VMESS_1270_539
+  - NO_VMESS_11371_544
+  - NO_VMESS_11371_554
+  - NO_VMESS_1270_541
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -78,10 +78,10 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - NO_VMESS_11371_514
-  - NO_VMESS_1270_516
-  - NO_VMESS_11371_545
-  - NO_VMESS_1270_547
+  - NO_VMESS_1270_539
+  - NO_VMESS_1270_541
+  - NO_VMESS_11371_544
+  - NO_VMESS_11371_554
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -93,10 +93,10 @@ proxy-groups:
 - name: 🌍 NO
   type: url-test
   proxies:
-  - NO_VMESS_1270_516
-  - NO_VMESS_11371_514
-  - NO_VMESS_11371_545
-  - NO_VMESS_1270_547
+  - NO_VMESS_1270_539
+  - NO_VMESS_11371_544
+  - NO_VMESS_11371_554
+  - NO_VMESS_1270_541
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
