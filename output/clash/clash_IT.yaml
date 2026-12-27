@@ -5,86 +5,65 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: IT_VMESS_11371_530
+- name: IT_VMESS_11371_493
   type: vmess
-  network: tcp
   server: 202.50.253.69
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
   alterId: 0
   cipher: auto
-  country: IT
-- name: IT_VMESS_11371_531
-  type: vmess
   network: tcp
-  server: 202.50.253.96
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
   tls: true
-  alterId: 0
-  cipher: auto
-  country: IT
-- name: IT_VMESS_1270_522
-  type: vmess
-  network: tcp
-  server: 81.22.36.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
+  servername: xmfhlpy.com
+  ws-opts: null
   country: IT
 - cipher: aes-256-gcm
-  name: IT_SS_19999_342
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.101
-  type: ss
-  country: IT
-- cipher: aes-256-gcm
-  name: IT_SS_19999_350
+  name: IT_SS_19999_323
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.119
   type: ss
   country: IT
 - cipher: aes-256-gcm
-  name: IT_SS_2999_342
+  name: IT_SS_2999_327
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 2999
   server: 202.50.253.36
   type: ss
   country: IT
 - cipher: aes-256-gcm
-  name: IT_SS_19999_339
+  name: IT_SS_19999_327
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 202.50.253.81
+  server: 202.50.253.101
   type: ss
   country: IT
 - cipher: aes-256-gcm
-  name: IT_SS_8388_361
+  name: IT_SS_8388_319
   password: itzvpn@321
   port: 8388
   server: 57.131.27.21
   type: ss
   country: IT
 - cipher: aes-256-gcm
-  name: IT_SS_19999_352
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.63
-  type: ss
-  country: IT
-- cipher: aes-256-gcm
-  name: IT_SS_19999_349
+  name: IT_SS_19999_322
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.90
+  type: ss
+  country: IT
+- cipher: aes-256-gcm
+  name: IT_SS_19999_324
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.81
+  type: ss
+  country: IT
+- cipher: aes-256-gcm
+  name: IT_SS_19999_329
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.63
   type: ss
   country: IT
 proxy-groups:
@@ -100,16 +79,14 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - IT_VMESS_11371_530
-  - IT_VMESS_11371_531
-  - IT_VMESS_1270_522
-  - IT_SS_19999_342
-  - IT_SS_19999_350
-  - IT_SS_2999_342
-  - IT_SS_19999_339
-  - IT_SS_8388_361
-  - IT_SS_19999_352
-  - IT_SS_19999_349
+  - IT_VMESS_11371_493
+  - IT_SS_19999_323
+  - IT_SS_2999_327
+  - IT_SS_19999_327
+  - IT_SS_8388_319
+  - IT_SS_19999_322
+  - IT_SS_19999_324
+  - IT_SS_19999_329
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -122,16 +99,14 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - IT_SS_19999_339
-  - IT_SS_19999_342
-  - IT_SS_2999_342
-  - IT_SS_19999_349
-  - IT_SS_19999_350
-  - IT_SS_19999_352
-  - IT_SS_8388_361
-  - IT_VMESS_1270_522
-  - IT_VMESS_11371_530
-  - IT_VMESS_11371_531
+  - IT_SS_8388_319
+  - IT_SS_19999_322
+  - IT_SS_19999_323
+  - IT_SS_19999_324
+  - IT_SS_2999_327
+  - IT_SS_19999_327
+  - IT_SS_19999_329
+  - IT_VMESS_11371_493
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -143,16 +118,14 @@ proxy-groups:
 - name: 🌍 IT
   type: url-test
   proxies:
-  - IT_VMESS_11371_530
-  - IT_VMESS_11371_531
-  - IT_VMESS_1270_522
-  - IT_SS_19999_342
-  - IT_SS_19999_350
-  - IT_SS_2999_342
-  - IT_SS_19999_339
-  - IT_SS_8388_361
-  - IT_SS_19999_352
-  - IT_SS_19999_349
+  - IT_VMESS_11371_493
+  - IT_SS_19999_323
+  - IT_SS_2999_327
+  - IT_SS_19999_327
+  - IT_SS_8388_319
+  - IT_SS_19999_322
+  - IT_SS_19999_324
+  - IT_SS_19999_329
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
