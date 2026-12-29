@@ -5,16 +5,27 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: TR_VLESS_443_641
-  type: vless
-  server: bg.puflino.com
-  port: 443
-  uuid: a7c21f9e-dc40-4fbe-a805-ba20e5f8c6c9
+- name: TR_VMESS_1270_522
+  type: vmess
   network: tcp
+  server: 168.222.66.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
   tls: true
-  servername: bg.guildharbor.net
-  client-fingerprint: chrome
-  ws-opts: null
+  alterId: 0
+  cipher: auto
+  country: TR
+- name: TR_VMESS_11371_534
+  type: vmess
+  network: tcp
+  server: 168.222.66.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
   country: TR
 proxy-groups:
 - name: 🚀 节点选择
@@ -29,7 +40,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - TR_VLESS_443_641
+  - TR_VMESS_1270_522
+  - TR_VMESS_11371_534
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -42,7 +54,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - TR_VLESS_443_641
+  - TR_VMESS_1270_522
+  - TR_VMESS_11371_534
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -54,7 +67,8 @@ proxy-groups:
 - name: 🌍 TR
   type: url-test
   proxies:
-  - TR_VLESS_443_641
+  - TR_VMESS_1270_522
+  - TR_VMESS_11371_534
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

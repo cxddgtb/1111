@@ -5,57 +5,112 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
+- name: ES_VMESS_11371_487
+  type: vmess
+  network: tcp
+  server: 93.177.115.87
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: ES
+- name: ES_VMESS_11371_473
+  type: vmess
+  network: tcp
+  server: 93.177.115.96
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: ES
+- name: ES_VMESS_1270_483
+  type: vmess
+  network: tcp
+  server: 80.174.120.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: ES
+- name: ES_VMESS_11371_473_2
+  type: vmess
+  network: tcp
+  server: 93.177.115.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: ES
+- name: ES_VMESS_11371_472
+  type: vmess
+  network: tcp
+  server: 93.177.115.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: ES
 - cipher: aes-256-gcm
-  name: ES_SS_19999_352
+  name: ES_SS_19999_328
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 93.177.115.72
   type: ss
   country: ES
 - cipher: aes-256-gcm
-  name: ES_SS_19999_353
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 93.177.115.99
-  type: ss
-  country: ES
-- cipher: aes-256-gcm
-  name: ES_SS_19999_353_2
+  name: ES_SS_19999_328_2
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 93.177.115.63
   type: ss
   country: ES
 - cipher: aes-256-gcm
-  name: ES_SS_19999_353_3
+  name: ES_SS_19999_329
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 93.177.115.99
+  type: ss
+  country: ES
+- cipher: aes-256-gcm
+  name: ES_SS_19999_327
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 93.177.115.45
   type: ss
   country: ES
 - cipher: aes-256-gcm
-  name: ES_SS_19999_353_4
+  name: ES_SS_19999_328_3
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 93.177.115.18
   type: ss
   country: ES
 - cipher: aes-256-gcm
-  name: ES_SS_19999_352_2
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 93.177.115.9
-  type: ss
-  country: ES
-- cipher: aes-256-gcm
-  name: ES_SS_19999_353_5
+  name: ES_SS_19999_328_4
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 93.177.115.81
   type: ss
   country: ES
+- cipher: aes-256-gcm
+  name: ES_SS_19999_327_2
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 93.177.115.9
+  type: ss
+  country: ES
 - cipher: chacha20-ietf-poly1305
-  name: ES_SS_443_354
+  name: ES_SS_443_322
   password: qItG8SueYQcP
   port: 443
   server: 108.181.121.170
@@ -74,14 +129,19 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - ES_SS_19999_352
-  - ES_SS_19999_353
-  - ES_SS_19999_353_2
-  - ES_SS_19999_353_3
-  - ES_SS_19999_353_4
-  - ES_SS_19999_352_2
-  - ES_SS_19999_353_5
-  - ES_SS_443_354
+  - ES_VMESS_11371_487
+  - ES_VMESS_11371_473
+  - ES_VMESS_1270_483
+  - ES_VMESS_11371_473_2
+  - ES_VMESS_11371_472
+  - ES_SS_19999_328
+  - ES_SS_19999_328_2
+  - ES_SS_19999_329
+  - ES_SS_19999_327
+  - ES_SS_19999_328_3
+  - ES_SS_19999_328_4
+  - ES_SS_19999_327_2
+  - ES_SS_443_322
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -94,14 +154,19 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - ES_SS_19999_352
-  - ES_SS_19999_352_2
-  - ES_SS_19999_353
-  - ES_SS_19999_353_2
-  - ES_SS_19999_353_3
-  - ES_SS_19999_353_4
-  - ES_SS_19999_353_5
-  - ES_SS_443_354
+  - ES_SS_443_322
+  - ES_SS_19999_327
+  - ES_SS_19999_327_2
+  - ES_SS_19999_328
+  - ES_SS_19999_328_2
+  - ES_SS_19999_328_3
+  - ES_SS_19999_328_4
+  - ES_SS_19999_329
+  - ES_VMESS_11371_472
+  - ES_VMESS_11371_473
+  - ES_VMESS_11371_473_2
+  - ES_VMESS_1270_483
+  - ES_VMESS_11371_487
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -113,14 +178,19 @@ proxy-groups:
 - name: 🌍 ES
   type: url-test
   proxies:
-  - ES_SS_19999_352
-  - ES_SS_19999_353
-  - ES_SS_19999_353_2
-  - ES_SS_19999_353_3
-  - ES_SS_19999_353_4
-  - ES_SS_19999_352_2
-  - ES_SS_19999_353_5
-  - ES_SS_443_354
+  - ES_VMESS_11371_487
+  - ES_VMESS_11371_473
+  - ES_VMESS_1270_483
+  - ES_VMESS_11371_473_2
+  - ES_VMESS_11371_472
+  - ES_SS_19999_328
+  - ES_SS_19999_328_2
+  - ES_SS_19999_329
+  - ES_SS_19999_327
+  - ES_SS_19999_328_3
+  - ES_SS_19999_328_4
+  - ES_SS_19999_327_2
+  - ES_SS_443_322
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

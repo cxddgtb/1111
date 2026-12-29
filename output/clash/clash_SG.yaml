@@ -5,219 +5,76 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: SG_VMESS_11371_490
+- name: SG_VLESS_45119_567
+  type: vless
+  server: 138.2.102.168
+  port: 45119
+  uuid: 61d839a8-2bc8-4739-a737-585d8fa38350
+  network: ws
+  tls: false
+  servername: ''
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: 138.2.102.168
+  country: SG
+- name: SG_VMESS_18000_363
   type: vmess
-  server: 91.124.168.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  server: 149.88.23.202
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  skip-cert-verify: true
   alterId: 0
   cipher: auto
+  country: SG
+- name: SG_VMESS_18000_363_2
+  type: vmess
   network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
-  country: SG
-- name: SG_VLESS_443_509
-  type: vless
-  server: 213.35.126.38
-  port: 443
-  uuid: 9744a73b-359d-4524-818d-0935f015692c
-  network: ws
-  tls: false
-  servername: ''
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: 213.35.126.38
-  country: SG
-- name: SG_VLESS_2053_586
-  type: vless
-  server: 217.142.185.237
-  port: 2053
-  uuid: 5c03c190-b7e7-40ee-bdff-df71a1be8e29
-  network: ws
-  tls: false
-  servername: ''
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: 217.142.185.237
-  country: SG
-- name: SG_HYSTERIA2_443_545
-  password: ff7af332-575f-4078-b4cc-0c6945a90fa6
-  port: 443
-  server: 66.90.116.144
-  sni: app.streamru30.net
-  tls: false
-  type: hysteria2
+  server: 149.88.23.207
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  skip-cert-verify: true
+  alterId: 0
+  cipher: auto
   country: SG
 - cipher: aes-256-gcm
-  name: SG_SS_19999_323
+  name: SG_SS_19999_353
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 91.124.168.9
+  type: ss
+  country: SG
+- cipher: aes-256-gcm
+  name: SG_SS_19999_353_2
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 158.173.142.9
   type: ss
   country: SG
 - cipher: aes-256-gcm
-  name: SG_SS_19999_323_2
+  name: SG_SS_19999_357
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 149.88.106.74
   type: ss
   country: SG
 - cipher: aes-256-gcm
-  name: SG_SS_19999_327
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.88.107.47
-  type: ss
-  country: SG
-- cipher: aes-256-gcm
-  name: SG_SS_19999_324
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 91.124.168.9
-  type: ss
-  udp: true
-  country: SG
-- cipher: aes-256-gcm
-  name: SG_SS_19999_328
+  name: SG_SS_19999_357_2
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 149.88.107.74
   type: ss
   country: SG
-- name: SG_HTTP_443_803
-  port: 443
-  server: 154.26.138.216
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
+- cipher: aes-256-gcm
+  name: SG_SS_19999_389
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.107.47
+  type: ss
   country: SG
-- name: SG_HTTP_443_840
-  port: 443
-  server: 154.26.138.186
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: SG
-- name: SG_HTTP_9443_655
-  port: 9443
-  server: 149.88.99.209
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
-  country: SG
-- name: SG_SOCKS5_62000_840
-  password: c0a34a
-  port: 62000
-  server: 66.80.2.252
-  type: socks5
-  username: usereb7d
-  country: SG
-- name: SG_HTTP_443_666
-  port: 443
-  server: 185.250.38.137
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: SG
-- name: SG_HTTP_443_795
-  port: 443
-  server: 154.26.138.157
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: SG
-- name: SG_HTTP_443_837
-  port: 443
-  server: 154.26.139.29
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: SG
-- name: SG_HTTP_443_844
-  port: 443
-  server: 154.26.138.241
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: SG
-- name: SG_HTTP_443_808
-  port: 443
-  server: 154.26.138.248
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: SG
-- name: SG_HTTP_443_820
-  port: 443
-  server: 194.233.73.140
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: SG
-- name: SG_HTTP_443_805
-  port: 443
-  server: 154.26.138.166
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: SG
-- name: SG_HTTP_443_903
-  port: 443
-  server: 154.26.139.24
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: SG
-- name: SG_HTTP_443_816
-  port: 443
-  server: 154.26.138.244
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: SG
-- name: SG_HTTP_443_819
-  port: 443
-  server: 154.26.138.253
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: SG
-- name: SG_HTTP_443_808_2
-  port: 443
-  server: 154.26.139.7
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: SG
-- name: SG_HTTP_443_829
-  port: 443
-  server: 154.26.138.240
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: SG
-- name: SG_HTTP_443_938
+- name: SG_HTTP_443_919
   port: 443
   server: 154.26.139.14
   skip-cert-verify: true
@@ -225,39 +82,15 @@ proxies:
   type: http
   udp: true
   country: SG
-- name: SG_HTTP_443_815
+- name: SG_HTTP_443_945
   port: 443
-  server: 154.26.138.246
+  server: 154.26.138.236
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
   country: SG
-- name: SG_HTTP_443_802
-  port: 443
-  server: 154.26.138.229
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: SG
-- name: SG_HTTP_443_1082
-  port: 443
-  server: 154.26.139.23
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: SG
-- name: SG_HTTP_443_1236
-  port: 443
-  server: 185.250.38.135
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: SG
-- name: SG_HTTP_443_877
+- name: SG_HTTP_443_993
   port: 443
   server: 154.26.138.78
   skip-cert-verify: true
@@ -265,7 +98,135 @@ proxies:
   type: http
   udp: true
   country: SG
-- name: SG_HTTP_443_812
+- name: SG_HTTP_443_1120
+  port: 443
+  server: 154.26.138.246
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: SG
+- name: SG_HTTP_443_736
+  port: 443
+  server: 185.250.38.135
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: SG
+- name: SG_HTTP_443_916
+  port: 443
+  server: 154.26.139.29
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: SG
+- name: SG_HTTP_443_910
+  port: 443
+  server: 154.26.138.157
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: SG
+- name: SG_HTTP_443_910_2
+  port: 443
+  server: 154.26.138.241
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: SG
+- name: SG_HTTP_443_926
+  port: 443
+  server: 154.26.139.24
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: SG
+- name: SG_HTTP_443_919_2
+  port: 443
+  server: 154.26.138.248
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: SG
+- name: SG_HTTP_443_947
+  port: 443
+  server: 154.26.138.166
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: SG
+- name: SG_HTTP_443_922
+  port: 443
+  server: 154.26.138.244
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: SG
+- name: SG_HTTP_443_981
+  port: 443
+  server: 154.26.138.253
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: SG
+- name: SG_HTTP_443_1053
+  port: 443
+  server: 194.233.73.140
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: SG
+- name: SG_HTTP_443_947_2
+  port: 443
+  server: 154.26.139.7
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: SG
+- name: SG_HTTP_443_911
+  port: 443
+  server: 154.26.139.23
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: SG
+- name: SG_HTTP_443_976
+  port: 443
+  server: 154.26.138.186
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: SG
+- name: SG_HTTP_443_911_2
+  port: 443
+  server: 154.26.138.240
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: SG
+- name: SG_HTTP_443_924
+  port: 443
+  server: 154.26.138.229
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: SG
+- name: SG_HTTP_443_913
   port: 443
   server: 154.26.138.233
   skip-cert-verify: true
@@ -273,7 +234,15 @@ proxies:
   type: http
   udp: true
   country: SG
-- name: SG_HTTP_443_806
+- name: SG_HTTP_443_910_3
+  port: 443
+  server: 154.26.138.216
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  country: SG
+- name: SG_HTTP_443_926_2
   port: 443
   server: 154.26.138.249
   skip-cert-verify: true
@@ -281,17 +250,9 @@ proxies:
   type: http
   udp: true
   country: SG
-- name: SG_HTTP_443_867
+- name: SG_HTTP_443_1140
   port: 443
   server: 154.26.139.27
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  country: SG
-- name: SG_HTTP_443_1421
-  port: 443
-  server: 154.26.138.236
   skip-cert-verify: true
   tls: true
   type: http
@@ -310,41 +271,37 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SG_VMESS_11371_490
-  - SG_VLESS_443_509
-  - SG_VLESS_2053_586
-  - SG_HYSTERIA2_443_545
-  - SG_SS_19999_323
-  - SG_SS_19999_323_2
-  - SG_SS_19999_327
-  - SG_SS_19999_324
-  - SG_SS_19999_328
-  - SG_HTTP_443_803
-  - SG_HTTP_443_840
-  - SG_HTTP_9443_655
-  - SG_SOCKS5_62000_840
-  - SG_HTTP_443_666
-  - SG_HTTP_443_795
-  - SG_HTTP_443_837
-  - SG_HTTP_443_844
-  - SG_HTTP_443_808
-  - SG_HTTP_443_820
-  - SG_HTTP_443_805
-  - SG_HTTP_443_903
-  - SG_HTTP_443_816
-  - SG_HTTP_443_819
-  - SG_HTTP_443_808_2
-  - SG_HTTP_443_829
-  - SG_HTTP_443_938
-  - SG_HTTP_443_815
-  - SG_HTTP_443_802
-  - SG_HTTP_443_1082
-  - SG_HTTP_443_1236
-  - SG_HTTP_443_877
-  - SG_HTTP_443_812
-  - SG_HTTP_443_806
-  - SG_HTTP_443_867
-  - SG_HTTP_443_1421
+  - SG_VLESS_45119_567
+  - SG_VMESS_18000_363
+  - SG_VMESS_18000_363_2
+  - SG_SS_19999_353
+  - SG_SS_19999_353_2
+  - SG_SS_19999_357
+  - SG_SS_19999_357_2
+  - SG_SS_19999_389
+  - SG_HTTP_443_919
+  - SG_HTTP_443_945
+  - SG_HTTP_443_993
+  - SG_HTTP_443_1120
+  - SG_HTTP_443_736
+  - SG_HTTP_443_916
+  - SG_HTTP_443_910
+  - SG_HTTP_443_910_2
+  - SG_HTTP_443_926
+  - SG_HTTP_443_919_2
+  - SG_HTTP_443_947
+  - SG_HTTP_443_922
+  - SG_HTTP_443_981
+  - SG_HTTP_443_1053
+  - SG_HTTP_443_947_2
+  - SG_HTTP_443_911
+  - SG_HTTP_443_976
+  - SG_HTTP_443_911_2
+  - SG_HTTP_443_924
+  - SG_HTTP_443_913
+  - SG_HTTP_443_910_3
+  - SG_HTTP_443_926_2
+  - SG_HTTP_443_1140
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -357,41 +314,37 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SG_SS_19999_323
-  - SG_SS_19999_323_2
-  - SG_SS_19999_324
-  - SG_SS_19999_327
-  - SG_SS_19999_328
-  - SG_VMESS_11371_490
-  - SG_VLESS_443_509
-  - SG_HYSTERIA2_443_545
-  - SG_VLESS_2053_586
-  - SG_HTTP_9443_655
-  - SG_HTTP_443_666
-  - SG_HTTP_443_795
-  - SG_HTTP_443_802
-  - SG_HTTP_443_803
-  - SG_HTTP_443_805
-  - SG_HTTP_443_806
-  - SG_HTTP_443_808
-  - SG_HTTP_443_808_2
-  - SG_HTTP_443_812
-  - SG_HTTP_443_815
-  - SG_HTTP_443_816
-  - SG_HTTP_443_819
-  - SG_HTTP_443_820
-  - SG_HTTP_443_829
-  - SG_HTTP_443_837
-  - SG_HTTP_443_840
-  - SG_SOCKS5_62000_840
-  - SG_HTTP_443_844
-  - SG_HTTP_443_867
-  - SG_HTTP_443_877
-  - SG_HTTP_443_903
-  - SG_HTTP_443_938
-  - SG_HTTP_443_1082
-  - SG_HTTP_443_1236
-  - SG_HTTP_443_1421
+  - SG_SS_19999_353
+  - SG_SS_19999_353_2
+  - SG_SS_19999_357
+  - SG_SS_19999_357_2
+  - SG_VMESS_18000_363
+  - SG_VMESS_18000_363_2
+  - SG_SS_19999_389
+  - SG_VLESS_45119_567
+  - SG_HTTP_443_736
+  - SG_HTTP_443_910
+  - SG_HTTP_443_910_2
+  - SG_HTTP_443_910_3
+  - SG_HTTP_443_911
+  - SG_HTTP_443_911_2
+  - SG_HTTP_443_913
+  - SG_HTTP_443_916
+  - SG_HTTP_443_919
+  - SG_HTTP_443_919_2
+  - SG_HTTP_443_922
+  - SG_HTTP_443_924
+  - SG_HTTP_443_926
+  - SG_HTTP_443_926_2
+  - SG_HTTP_443_945
+  - SG_HTTP_443_947
+  - SG_HTTP_443_947_2
+  - SG_HTTP_443_976
+  - SG_HTTP_443_981
+  - SG_HTTP_443_993
+  - SG_HTTP_443_1053
+  - SG_HTTP_443_1120
+  - SG_HTTP_443_1140
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -403,41 +356,37 @@ proxy-groups:
 - name: 🌍 SG
   type: url-test
   proxies:
-  - SG_VMESS_11371_490
-  - SG_VLESS_443_509
-  - SG_VLESS_2053_586
-  - SG_HYSTERIA2_443_545
-  - SG_SS_19999_323
-  - SG_SS_19999_323_2
-  - SG_SS_19999_327
-  - SG_SS_19999_324
-  - SG_SS_19999_328
-  - SG_HTTP_443_803
-  - SG_HTTP_443_840
-  - SG_HTTP_9443_655
-  - SG_SOCKS5_62000_840
-  - SG_HTTP_443_666
-  - SG_HTTP_443_795
-  - SG_HTTP_443_837
-  - SG_HTTP_443_844
-  - SG_HTTP_443_808
-  - SG_HTTP_443_820
-  - SG_HTTP_443_805
-  - SG_HTTP_443_903
-  - SG_HTTP_443_816
-  - SG_HTTP_443_819
-  - SG_HTTP_443_808_2
-  - SG_HTTP_443_829
-  - SG_HTTP_443_938
-  - SG_HTTP_443_815
-  - SG_HTTP_443_802
-  - SG_HTTP_443_1082
-  - SG_HTTP_443_1236
-  - SG_HTTP_443_877
-  - SG_HTTP_443_812
-  - SG_HTTP_443_806
-  - SG_HTTP_443_867
-  - SG_HTTP_443_1421
+  - SG_VLESS_45119_567
+  - SG_VMESS_18000_363
+  - SG_VMESS_18000_363_2
+  - SG_SS_19999_353
+  - SG_SS_19999_353_2
+  - SG_SS_19999_357
+  - SG_SS_19999_357_2
+  - SG_SS_19999_389
+  - SG_HTTP_443_919
+  - SG_HTTP_443_945
+  - SG_HTTP_443_993
+  - SG_HTTP_443_1120
+  - SG_HTTP_443_736
+  - SG_HTTP_443_916
+  - SG_HTTP_443_910
+  - SG_HTTP_443_910_2
+  - SG_HTTP_443_926
+  - SG_HTTP_443_919_2
+  - SG_HTTP_443_947
+  - SG_HTTP_443_922
+  - SG_HTTP_443_981
+  - SG_HTTP_443_1053
+  - SG_HTTP_443_947_2
+  - SG_HTTP_443_911
+  - SG_HTTP_443_976
+  - SG_HTTP_443_911_2
+  - SG_HTTP_443_924
+  - SG_HTTP_443_913
+  - SG_HTTP_443_910_3
+  - SG_HTTP_443_926_2
+  - SG_HTTP_443_1140
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

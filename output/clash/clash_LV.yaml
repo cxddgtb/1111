@@ -5,10 +5,10 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: LV_VMESS_11371_469
+- name: LV_VMESS_11371_403
   type: vmess
   network: tcp
-  server: 87.82.206.6
+  server: 87.82.206.15
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
@@ -16,18 +16,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: LV
-- name: LV_VMESS_1270_459
-  type: vmess
-  network: tcp
-  server: 87.82.206.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: LV
-- name: LV_VMESS_1270_459_2
+- name: LV_VMESS_1270_400
   type: vmess
   network: tcp
   server: 87.82.206.17
@@ -37,21 +26,6 @@ proxies:
   tls: true
   alterId: 0
   cipher: auto
-  country: LV
-- name: LV_VLESS_443_539
-  server: 195.123.213.218
-  port: 443
-  type: vless
-  uuid: d59ebc9b-7dbb-4794-a033-c6688b986d70
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: yPYdZ8v0Sq9aIWHXPQHzmYPLCCJEc4AHFC5FJrNzKSw
-    short-id: 3893b2c91ed5b2e3
-  servername: www.cloudflare.com
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
   country: LV
 proxy-groups:
 - name: 🚀 节点选择
@@ -66,10 +40,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - LV_VMESS_11371_469
-  - LV_VMESS_1270_459
-  - LV_VMESS_1270_459_2
-  - LV_VLESS_443_539
+  - LV_VMESS_11371_403
+  - LV_VMESS_1270_400
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -82,10 +54,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - LV_VMESS_1270_459
-  - LV_VMESS_1270_459_2
-  - LV_VMESS_11371_469
-  - LV_VLESS_443_539
+  - LV_VMESS_1270_400
+  - LV_VMESS_11371_403
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -97,10 +67,8 @@ proxy-groups:
 - name: 🌍 LV
   type: url-test
   proxies:
-  - LV_VMESS_11371_469
-  - LV_VMESS_1270_459
-  - LV_VMESS_1270_459_2
-  - LV_VLESS_443_539
+  - LV_VMESS_11371_403
+  - LV_VMESS_1270_400
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

@@ -5,18 +5,70 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: SC_VLESS_443_755
+- name: SC_VLESS_443_568
   type: vless
-  server: 196.196.148.227
+  server: api.ferrin.uk
   port: 443
-  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
-  udp: true
+  uuid: a7eb55b9-4309-4c82-a50b-913ea60afa58
+  network: xhttp
   tls: true
+  servername: a7eb55b9.ferrin.uk
   client-fingerprint: chrome
-  servername: 6d0d3ct.se5.h1clayd.shop
-  reality-opts:
-    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-    short-id: 5d790b096b251cd7
+  ws-opts: null
+  country: SC
+- name: SC_VLESS_443_461
+  type: vless
+  network: xhttp
+  server: 196.240.5.35
+  port: 443
+  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
+  servername: bc28780a.ferrin.uk
+  tls: true
+  udp: true
+  client-fingerprint: firefox
+  xhttp-opts:
+    mode: auto
+    path: /
+  encryption: none
+  xudp: true
+  country: SC
+- name: SC_VLESS_443_459
+  type: vless
+  network: xhttp
+  server: 196.240.4.34
+  port: 443
+  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
+  servername: bc28780a.ferrin.uk
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  country: SC
+- name: SC_VLESS_443_470
+  type: vless
+  network: xhttp
+  server: 196.240.7.7
+  port: 443
+  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
+  servername: bc28780a.ferrin.uk
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  country: SC
+- name: SC_VLESS_443_587
+  type: vless
+  network: xhttp
+  server: 196.240.7.9
+  port: 443
+  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
+  servername: bc28780a.ferrin.uk
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
   country: SC
 proxy-groups:
 - name: 🚀 节点选择
@@ -31,7 +83,11 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SC_VLESS_443_755
+  - SC_VLESS_443_568
+  - SC_VLESS_443_461
+  - SC_VLESS_443_459
+  - SC_VLESS_443_470
+  - SC_VLESS_443_587
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -44,7 +100,11 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SC_VLESS_443_755
+  - SC_VLESS_443_459
+  - SC_VLESS_443_461
+  - SC_VLESS_443_470
+  - SC_VLESS_443_568
+  - SC_VLESS_443_587
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -56,7 +116,11 @@ proxy-groups:
 - name: 🌍 SC
   type: url-test
   proxies:
-  - SC_VLESS_443_755
+  - SC_VLESS_443_568
+  - SC_VLESS_443_461
+  - SC_VLESS_443_459
+  - SC_VLESS_443_470
+  - SC_VLESS_443_587
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

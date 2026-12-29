@@ -5,21 +5,10 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: BG_VMESS_1270_347
+- name: BG_VMESS_11371_474
   type: vmess
   network: tcp
-  server: 82.22.99.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: BG
-- name: BG_VMESS_11371_366
-  type: vmess
-  network: tcp
-  server: leviko-bg2234.shopingggg.ir
+  server: 82.22.99.6
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
@@ -40,8 +29,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - BG_VMESS_1270_347
-  - BG_VMESS_11371_366
+  - BG_VMESS_11371_474
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -54,8 +42,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - BG_VMESS_1270_347
-  - BG_VMESS_11371_366
+  - BG_VMESS_11371_474
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -67,8 +54,7 @@ proxy-groups:
 - name: 🌍 BG
   type: url-test
   proxies:
-  - BG_VMESS_1270_347
-  - BG_VMESS_11371_366
+  - BG_VMESS_11371_474
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

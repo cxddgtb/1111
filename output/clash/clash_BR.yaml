@@ -5,79 +5,18 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: BR_VMESS_11371_559
+- name: BR_VMESS_11371_479
   type: vmess
-  server: 151.244.213.33
+  network: tcp
+  server: 151.244.213.15
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
   alterId: 0
   cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
   country: BR
-- name: BR_VMESS_11371_558
-  type: vmess
-  server: 151.244.213.51
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
-  country: BR
-- name: BR_VMESS_1270_546
-  type: vmess
-  server: 151.244.213.62
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
-  country: BR
-- name: BR_VMESS_1270_557
-  type: vmess
-  server: 151.244.213.53
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
-  country: BR
-- name: BR_VMESS_11371_545
-  type: vmess
-  server: 151.244.213.60
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
-  country: BR
-- name: BR_VMESS_11371_544
-  type: vmess
-  server: 151.244.213.42
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
-  country: BR
-- name: BR_HYSTERIA2_33000_556
+- name: BR_HYSTERIA2_33000_496
   password: 21a94b87-449a-4542-8537-af5f97599d5b
   port: 33000
   server: 134.65.224.86
@@ -86,44 +25,39 @@ proxies:
   type: hysteria2
   country: BR
 - cipher: aes-256-gcm
-  name: BR_SS_19999_370
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 151.244.213.45
-  type: ss
-  udp: true
-  country: BR
-- cipher: aes-256-gcm
-  name: BR_SS_19999_371
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 151.244.213.54
-  type: ss
-  udp: true
-  country: BR
-- cipher: aes-256-gcm
-  name: BR_SS_19999_370_2
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 151.244.213.9
-  type: ss
-  udp: true
-  country: BR
-- cipher: aes-256-gcm
-  name: BR_SS_19999_361
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 151.244.213.27
-  type: ss
-  udp: true
-  country: BR
-- cipher: aes-256-gcm
-  name: BR_SS_19999_369
+  name: BR_SS_19999_317
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.244.213.36
   type: ss
-  udp: true
+  country: BR
+- cipher: aes-256-gcm
+  name: BR_SS_19999_326
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.244.213.45
+  type: ss
+  country: BR
+- cipher: aes-256-gcm
+  name: BR_SS_19999_327
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.244.213.54
+  type: ss
+  country: BR
+- cipher: aes-256-gcm
+  name: BR_SS_19999_326_2
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.244.213.9
+  type: ss
+  country: BR
+- cipher: aes-256-gcm
+  name: BR_SS_19999_327_2
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.244.213.27
+  type: ss
   country: BR
 proxy-groups:
 - name: 🚀 节点选择
@@ -138,18 +72,13 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - BR_VMESS_11371_559
-  - BR_VMESS_11371_558
-  - BR_VMESS_1270_546
-  - BR_VMESS_1270_557
-  - BR_VMESS_11371_545
-  - BR_VMESS_11371_544
-  - BR_HYSTERIA2_33000_556
-  - BR_SS_19999_370
-  - BR_SS_19999_371
-  - BR_SS_19999_370_2
-  - BR_SS_19999_361
-  - BR_SS_19999_369
+  - BR_VMESS_11371_479
+  - BR_HYSTERIA2_33000_496
+  - BR_SS_19999_317
+  - BR_SS_19999_326
+  - BR_SS_19999_327
+  - BR_SS_19999_326_2
+  - BR_SS_19999_327_2
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -162,18 +91,13 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - BR_SS_19999_361
-  - BR_SS_19999_369
-  - BR_SS_19999_370
-  - BR_SS_19999_370_2
-  - BR_SS_19999_371
-  - BR_VMESS_11371_544
-  - BR_VMESS_11371_545
-  - BR_VMESS_1270_546
-  - BR_HYSTERIA2_33000_556
-  - BR_VMESS_1270_557
-  - BR_VMESS_11371_558
-  - BR_VMESS_11371_559
+  - BR_SS_19999_317
+  - BR_SS_19999_326
+  - BR_SS_19999_326_2
+  - BR_SS_19999_327
+  - BR_SS_19999_327_2
+  - BR_VMESS_11371_479
+  - BR_HYSTERIA2_33000_496
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -185,18 +109,13 @@ proxy-groups:
 - name: 🌍 BR
   type: url-test
   proxies:
-  - BR_VMESS_11371_559
-  - BR_VMESS_11371_558
-  - BR_VMESS_1270_546
-  - BR_VMESS_1270_557
-  - BR_VMESS_11371_545
-  - BR_VMESS_11371_544
-  - BR_HYSTERIA2_33000_556
-  - BR_SS_19999_370
-  - BR_SS_19999_371
-  - BR_SS_19999_370_2
-  - BR_SS_19999_361
-  - BR_SS_19999_369
+  - BR_VMESS_11371_479
+  - BR_HYSTERIA2_33000_496
+  - BR_SS_19999_317
+  - BR_SS_19999_326
+  - BR_SS_19999_327
+  - BR_SS_19999_326_2
+  - BR_SS_19999_327_2
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

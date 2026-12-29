@@ -5,20 +5,29 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
+- name: RU_VLESS_443_937
+  type: vless
+  network: ws
+  server: cdn.dobrotogether.fun
+  port: 443
+  uuid: 00000000-0000-0001-0000-000000000000
+  servername: cdn.dobrotogether.fun
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  ws-opts:
+    headers:
+      Host: cdn.dobrotogether.fun
+    path: /session-ws
+  country: RU
 - cipher: chacha20-ietf-poly1305
-  name: RU_SS_43558_416
+  name: RU_SS_43558_396
   password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
   port: 43558
   server: 130.49.189.158
   type: ss
-  country: RU
-- name: RU_SS_22_500
-  type: ss
-  server: 185.184.128.1
-  port: 22
-  cipher: chacha20-ietf-poly1305
-  password: YxcLKKJQXxQYojaF
-  udp: true
   country: RU
 proxy-groups:
 - name: 🚀 节点选择
@@ -33,8 +42,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - RU_SS_43558_416
-  - RU_SS_22_500
+  - RU_VLESS_443_937
+  - RU_SS_43558_396
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -47,8 +56,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - RU_SS_43558_416
-  - RU_SS_22_500
+  - RU_SS_43558_396
+  - RU_VLESS_443_937
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -60,8 +69,8 @@ proxy-groups:
 - name: 🌍 RU
   type: url-test
   proxies:
-  - RU_SS_43558_416
-  - RU_SS_22_500
+  - RU_VLESS_443_937
+  - RU_SS_43558_396
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
