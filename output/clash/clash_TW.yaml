@@ -5,15 +5,13 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: TW_TROJAN_443_1533
+- name: TW_TROJAN_443_2043
   type: trojan
-  network: tcp
   server: zhilegelian444.bpca2026.top
   port: 443
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  skip-cert-verify: true
-  udp: true
+  password: 9efd3f19-c7cb-4fa9-8d66-0598043597dc
   sni: zhilegelian444.bpca2026.top
+  network: tcp
   country: TW
 proxy-groups:
 - name: 🚀 节点选择
@@ -28,7 +26,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - TW_TROJAN_443_1533
+  - TW_TROJAN_443_2043
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -41,7 +39,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - TW_TROJAN_443_1533
+  - TW_TROJAN_443_2043
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -53,7 +51,7 @@ proxy-groups:
 - name: 🌍 TW
   type: url-test
   proxies:
-  - TW_TROJAN_443_1533
+  - TW_TROJAN_443_2043
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

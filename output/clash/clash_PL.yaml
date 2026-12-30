@@ -5,18 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: PL_VMESS_1270_490
-  type: vmess
-  network: tcp
-  server: 178.95.224.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: PL
-- name: PL_HYSTERIA2_42848_538
+- name: PL_HYSTERIA2_42848_410
   password: 04920673-035c-410d-94e4-5b1469d3fb6f
   port: 42848
   server: 91.211.27.231
@@ -25,18 +14,27 @@ proxies:
   type: hysteria2
   country: PL
 - cipher: aes-256-gcm
-  name: PL_SS_19999_321
+  name: PL_SS_19999_224
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 84.20.4.84
+  type: ss
+  country: PL
+- cipher: aes-256-gcm
+  name: PL_SS_19999_228
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 178.95.224.9
   type: ss
   country: PL
-- cipher: aes-256-gcm
-  name: PL_SS_19999_330
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 84.20.4.84
-  type: ss
+- name: PL_HTTP_443_463
+  password: 'null'
+  port: 443
+  server: 151.115.54.133
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
   country: PL
 proxy-groups:
 - name: 🚀 节点选择
@@ -51,10 +49,10 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - PL_VMESS_1270_490
-  - PL_HYSTERIA2_42848_538
-  - PL_SS_19999_321
-  - PL_SS_19999_330
+  - PL_HYSTERIA2_42848_410
+  - PL_SS_19999_224
+  - PL_SS_19999_228
+  - PL_HTTP_443_463
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -67,10 +65,10 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - PL_SS_19999_321
-  - PL_SS_19999_330
-  - PL_VMESS_1270_490
-  - PL_HYSTERIA2_42848_538
+  - PL_SS_19999_224
+  - PL_SS_19999_228
+  - PL_HYSTERIA2_42848_410
+  - PL_HTTP_443_463
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -82,10 +80,10 @@ proxy-groups:
 - name: 🌍 PL
   type: url-test
   proxies:
-  - PL_VMESS_1270_490
-  - PL_HYSTERIA2_42848_538
-  - PL_SS_19999_321
-  - PL_SS_19999_330
+  - PL_HYSTERIA2_42848_410
+  - PL_SS_19999_224
+  - PL_SS_19999_228
+  - PL_HTTP_443_463
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

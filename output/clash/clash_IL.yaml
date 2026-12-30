@@ -6,14 +6,14 @@ log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
 - cipher: aes-256-gcm
-  name: IL_SS_19999_337
+  name: IL_SS_19999_260
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 79.176.255.18
   type: ss
   country: IL
 - cipher: aes-256-gcm
-  name: IL_SS_19999_336
+  name: IL_SS_19999_261
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 79.176.255.9
@@ -32,8 +32,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - IL_SS_19999_337
-  - IL_SS_19999_336
+  - IL_SS_19999_260
+  - IL_SS_19999_261
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -46,8 +46,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - IL_SS_19999_336
-  - IL_SS_19999_337
+  - IL_SS_19999_260
+  - IL_SS_19999_261
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -59,8 +59,8 @@ proxy-groups:
 - name: 🌍 IL
   type: url-test
   proxies:
-  - IL_SS_19999_337
-  - IL_SS_19999_336
+  - IL_SS_19999_260
+  - IL_SS_19999_261
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

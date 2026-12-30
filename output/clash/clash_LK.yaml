@@ -5,19 +5,8 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: LK_VMESS_1270_528
-  type: vmess
-  network: tcp
-  server: 95.134.118.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: LK
 - cipher: aes-256-gcm
-  name: LK_SS_19999_350
+  name: LK_SS_19999_448
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 95.134.118.18
@@ -36,8 +25,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - LK_VMESS_1270_528
-  - LK_SS_19999_350
+  - LK_SS_19999_448
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -50,8 +38,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - LK_SS_19999_350
-  - LK_VMESS_1270_528
+  - LK_SS_19999_448
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -63,8 +50,7 @@ proxy-groups:
 - name: 🌍 LK
   type: url-test
   proxies:
-  - LK_VMESS_1270_528
-  - LK_SS_19999_350
+  - LK_SS_19999_448
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
