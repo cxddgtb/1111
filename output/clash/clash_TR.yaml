@@ -5,22 +5,22 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: TR_VMESS_1270_522
+- name: TR_VMESS_11371_513
   type: vmess
   network: tcp
-  server: 168.222.66.17
-  port: 1270
+  server: 168.222.66.15
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
   tls: true
   alterId: 0
   cipher: auto
   country: TR
-- name: TR_VMESS_11371_534
+- name: TR_VMESS_1270_529
   type: vmess
   network: tcp
-  server: 168.222.66.15
-  port: 11371
+  server: 168.222.66.17
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
   tls: true
@@ -40,8 +40,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - TR_VMESS_1270_522
-  - TR_VMESS_11371_534
+  - TR_VMESS_11371_513
+  - TR_VMESS_1270_529
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -54,8 +54,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - TR_VMESS_1270_522
-  - TR_VMESS_11371_534
+  - TR_VMESS_11371_513
+  - TR_VMESS_1270_529
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -67,8 +67,8 @@ proxy-groups:
 - name: 🌍 TR
   type: url-test
   proxies:
-  - TR_VMESS_1270_522
-  - TR_VMESS_11371_534
+  - TR_VMESS_11371_513
+  - TR_VMESS_1270_529
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

@@ -5,32 +5,59 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: RU_VLESS_443_733
+- name: RU_VLESS_443_538
   type: vless
+  network: tcp
+  server: 81.163.22.114
+  port: 443
+  uuid: 00000000-0000-0001-0000-000000000000
+  servername: oecxdhvdfbmwptoldi.fcloudservices.lat
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  country: RU
+- name: RU_VLESS_443_958
+  type: vless
+  network: ws
+  server: cdn.dobrotogether.fun
+  port: 443
+  uuid: 00000000-0000-0001-0000-000000000000
+  servername: cdn.dobrotogether.fun
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  ws-opts:
+    headers:
+      Host: cdn.dobrotogether.fun
+    path: /session-ws
+  country: RU
+- name: RU_VLESS_443_1026
+  type: vless
+  network: ws
   server: cdn.playremote.stream
   port: 443
   uuid: 00000000-0000-0001-0000-000000000000
-  network: ws
-  tls: true
   servername: cdn.playremote.stream
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
   client-fingerprint: chrome
+  flow: ''
   ws-opts:
-    path: /session-ws
     headers:
       Host: cdn.playremote.stream
+    path: /session-ws
   country: RU
 - cipher: chacha20-ietf-poly1305
-  name: RU_SS_43558_299
+  name: RU_SS_43558_391
   password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
   port: 43558
   server: 130.49.189.158
-  type: ss
-  country: RU
-- cipher: chacha20-ietf-poly1305
-  name: RU_SS_22_419
-  password: YxcLKKJQXxQYojaF
-  port: 22
-  server: 185.184.128.1
   type: ss
   country: RU
 proxy-groups:
@@ -46,9 +73,10 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - RU_VLESS_443_733
-  - RU_SS_43558_299
-  - RU_SS_22_419
+  - RU_VLESS_443_538
+  - RU_VLESS_443_958
+  - RU_VLESS_443_1026
+  - RU_SS_43558_391
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -61,9 +89,10 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - RU_SS_43558_299
-  - RU_SS_22_419
-  - RU_VLESS_443_733
+  - RU_SS_43558_391
+  - RU_VLESS_443_538
+  - RU_VLESS_443_958
+  - RU_VLESS_443_1026
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -75,9 +104,10 @@ proxy-groups:
 - name: 🌍 RU
   type: url-test
   proxies:
-  - RU_VLESS_443_733
-  - RU_SS_43558_299
-  - RU_SS_22_419
+  - RU_VLESS_443_538
+  - RU_VLESS_443_958
+  - RU_VLESS_443_1026
+  - RU_SS_43558_391
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

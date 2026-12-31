@@ -5,21 +5,74 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
+- name: SE_VMESS_11371_468
+  type: vmess
+  network: tcp
+  server: 45.159.13.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: SE
+- name: SE_VMESS_1270_472
+  type: vmess
+  network: tcp
+  server: 62.93.166.174
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: SE
+- name: SE_VMESS_1270_466
+  type: vmess
+  network: tcp
+  server: 45.159.13.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: SE
+- name: SE_VMESS_1270_477
+  type: vmess
+  network: tcp
+  server: 62.93.166.148
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: SE
+- name: SE_VLESS_443_622
+  type: vless
+  network: ws
+  server: 13.61.204.146
+  port: 443
+  uuid: 63c3eab5-4333-463c-aaff-e2b1dfbadad5
+  servername: aws92-a1f3.ir-learn.com
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  ws-opts:
+    headers:
+      Host: aws92-a1f3.ir-learn.com
+    path: /Cpanel/Api/Logs/key=u8zmbhdn7zk43f552yzlxctyfd50wgzy5g0hp8amn01wxgymuu39vsvqvvpdot3n
+  country: SE
 - cipher: aes-256-gcm
-  name: SE_SS_19999_225
+  name: SE_SS_19999_321
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 45.159.13.9
   type: ss
   country: SE
-- cipher: aes-256-gcm
-  name: SE_SS_19999_231
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 138.199.55.243
-  type: ss
-  country: SE
-- name: SE_HTTP_8443_498
+- name: SE_HTTP_8443_703
   port: 8443
   server: 77.221.136.60
   skip-cert-verify: true
@@ -40,9 +93,13 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SE_SS_19999_225
-  - SE_SS_19999_231
-  - SE_HTTP_8443_498
+  - SE_VMESS_11371_468
+  - SE_VMESS_1270_472
+  - SE_VMESS_1270_466
+  - SE_VMESS_1270_477
+  - SE_VLESS_443_622
+  - SE_SS_19999_321
+  - SE_HTTP_8443_703
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -55,9 +112,13 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SE_SS_19999_225
-  - SE_SS_19999_231
-  - SE_HTTP_8443_498
+  - SE_SS_19999_321
+  - SE_VMESS_1270_466
+  - SE_VMESS_11371_468
+  - SE_VMESS_1270_472
+  - SE_VMESS_1270_477
+  - SE_VLESS_443_622
+  - SE_HTTP_8443_703
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -69,9 +130,13 @@ proxy-groups:
 - name: 🌍 SE
   type: url-test
   proxies:
-  - SE_SS_19999_225
-  - SE_SS_19999_231
-  - SE_HTTP_8443_498
+  - SE_VMESS_11371_468
+  - SE_VMESS_1270_472
+  - SE_VMESS_1270_466
+  - SE_VMESS_1270_477
+  - SE_VLESS_443_622
+  - SE_SS_19999_321
+  - SE_HTTP_8443_703
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

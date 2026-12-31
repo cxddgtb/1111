@@ -5,31 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: IT_VMESS_11371_315
-  type: vmess
-  server: 202.50.253.78
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
-  country: IT
-- name: IT_VMESS_11371_324
-  type: vmess
-  server: 202.50.253.87
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  ws-opts: null
-  country: IT
-- name: IT_VMESS_11371_313
+- name: IT_VMESS_11371_453
   type: vmess
   server: 202.50.253.60
   port: 11371
@@ -41,57 +17,69 @@ proxies:
   servername: xmfhlpy.com
   ws-opts: null
   country: IT
+- name: IT_VMESS_11371_452
+  type: vmess
+  server: 202.50.253.87
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  ws-opts: null
+  country: IT
+- name: IT_VMESS_11371_452_2
+  type: vmess
+  network: tcp
+  server: 202.50.253.51
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: IT
 - cipher: aes-256-gcm
-  name: IT_SS_19999_207
+  name: IT_SS_19999_299
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.101
   type: ss
   country: IT
 - cipher: aes-256-gcm
-  name: IT_SS_19999_207_2
+  name: IT_SS_19999_299_2
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.119
   type: ss
   country: IT
 - cipher: aes-256-gcm
-  name: IT_SS_2999_204
+  name: IT_SS_2999_300
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 2999
   server: 202.50.253.36
   type: ss
   country: IT
 - cipher: aes-256-gcm
-  name: IT_SS_8388_213
+  name: IT_SS_8388_333
   password: itzvpn@321
   port: 8388
   server: 57.131.27.21
   type: ss
   country: IT
-- cipher: aes-256-gcm
-  name: IT_SS_19999_211
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.83
-  type: ss
-  udp: true
-  country: IT
-- cipher: aes-256-gcm
-  name: IT_SS_19999_210
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.56
-  type: ss
-  udp: true
-  country: IT
-- cipher: aes-256-gcm
-  name: IT_SS_19999_211_2
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.74
-  type: ss
-  udp: true
+- down: ''
+  fingerprint: ''
+  name: IT_HYSTERIA2_52446_430
+  obfs: salamander
+  obfs-password: 38db7215428a2328ac66f512b3782c7d
+  password: 28b48446ccb714a831ed40b9dbd845e9
+  port: 52446
+  server: 104.105.95.80
+  skip-cert-verify: true
+  sni: api.push.apple.com
+  type: hysteria2
+  up: ''
   country: IT
 proxy-groups:
 - name: 🚀 节点选择
@@ -106,16 +94,14 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - IT_VMESS_11371_315
-  - IT_VMESS_11371_324
-  - IT_VMESS_11371_313
-  - IT_SS_19999_207
-  - IT_SS_19999_207_2
-  - IT_SS_2999_204
-  - IT_SS_8388_213
-  - IT_SS_19999_211
-  - IT_SS_19999_210
-  - IT_SS_19999_211_2
+  - IT_VMESS_11371_453
+  - IT_VMESS_11371_452
+  - IT_VMESS_11371_452_2
+  - IT_SS_19999_299
+  - IT_SS_19999_299_2
+  - IT_SS_2999_300
+  - IT_SS_8388_333
+  - IT_HYSTERIA2_52446_430
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -128,16 +114,14 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - IT_SS_2999_204
-  - IT_SS_19999_207
-  - IT_SS_19999_207_2
-  - IT_SS_19999_210
-  - IT_SS_19999_211
-  - IT_SS_19999_211_2
-  - IT_SS_8388_213
-  - IT_VMESS_11371_313
-  - IT_VMESS_11371_315
-  - IT_VMESS_11371_324
+  - IT_SS_19999_299
+  - IT_SS_19999_299_2
+  - IT_SS_2999_300
+  - IT_SS_8388_333
+  - IT_HYSTERIA2_52446_430
+  - IT_VMESS_11371_452
+  - IT_VMESS_11371_452_2
+  - IT_VMESS_11371_453
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -149,16 +133,14 @@ proxy-groups:
 - name: 🌍 IT
   type: url-test
   proxies:
-  - IT_VMESS_11371_315
-  - IT_VMESS_11371_324
-  - IT_VMESS_11371_313
-  - IT_SS_19999_207
-  - IT_SS_19999_207_2
-  - IT_SS_2999_204
-  - IT_SS_8388_213
-  - IT_SS_19999_211
-  - IT_SS_19999_210
-  - IT_SS_19999_211_2
+  - IT_VMESS_11371_453
+  - IT_VMESS_11371_452
+  - IT_VMESS_11371_452_2
+  - IT_SS_19999_299
+  - IT_SS_19999_299_2
+  - IT_SS_2999_300
+  - IT_SS_8388_333
+  - IT_HYSTERIA2_52446_430
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

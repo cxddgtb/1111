@@ -5,19 +5,37 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
+- name: AU_VMESS_1270_428
+  type: vmess
+  network: tcp
+  server: 158.173.18.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: AU
 - cipher: aes-256-gcm
-  name: AU_SS_19999_371
+  name: AU_SS_19999_290
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 158.173.18.209
+  type: ss
+  country: AU
+- cipher: aes-256-gcm
+  name: AU_SS_19999_302
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 158.173.18.9
   type: ss
   country: AU
-- cipher: aes-256-gcm
-  name: AU_SS_19999_373
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 158.173.18.209
-  type: ss
+- name: AU_HTTP_443_702
+  port: 443
+  server: 103.62.50.130
+  skip-cert-verify: true
+  tls: true
+  type: http
   country: AU
 proxy-groups:
 - name: 🚀 节点选择
@@ -32,8 +50,10 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - AU_SS_19999_371
-  - AU_SS_19999_373
+  - AU_VMESS_1270_428
+  - AU_SS_19999_290
+  - AU_SS_19999_302
+  - AU_HTTP_443_702
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -46,8 +66,10 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - AU_SS_19999_371
-  - AU_SS_19999_373
+  - AU_SS_19999_290
+  - AU_SS_19999_302
+  - AU_VMESS_1270_428
+  - AU_HTTP_443_702
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -59,8 +81,10 @@ proxy-groups:
 - name: 🌍 AU
   type: url-test
   proxies:
-  - AU_SS_19999_371
-  - AU_SS_19999_373
+  - AU_VMESS_1270_428
+  - AU_SS_19999_290
+  - AU_SS_19999_302
+  - AU_HTTP_443_702
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
