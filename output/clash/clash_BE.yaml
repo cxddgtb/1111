@@ -5,10 +5,10 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: BE_VMESS_1270_417
+- name: BE_VMESS_1270_297
   type: vmess
   network: tcp
-  server: 82.152.192.177
+  server: 195.86.42.144
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
@@ -16,18 +16,7 @@ proxies:
   alterId: 0
   cipher: auto
   country: BE
-- name: BE_VMESS_1270_416
-  type: vmess
-  network: tcp
-  server: 82.152.192.217
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: BE
-- name: BE_VMESS_11371_422
+- name: BE_VMESS_11371_301
   type: vmess
   network: tcp
   server: 82.152.192.167
@@ -51,9 +40,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - BE_VMESS_1270_417
-  - BE_VMESS_1270_416
-  - BE_VMESS_11371_422
+  - BE_VMESS_1270_297
+  - BE_VMESS_11371_301
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -66,9 +54,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - BE_VMESS_1270_416
-  - BE_VMESS_1270_417
-  - BE_VMESS_11371_422
+  - BE_VMESS_1270_297
+  - BE_VMESS_11371_301
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -80,9 +67,8 @@ proxy-groups:
 - name: 🌍 BE
   type: url-test
   proxies:
-  - BE_VMESS_1270_417
-  - BE_VMESS_1270_416
-  - BE_VMESS_11371_422
+  - BE_VMESS_1270_297
+  - BE_VMESS_11371_301
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

@@ -5,16 +5,14 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: IR_VLESS_443_979
-  type: vless
-  server: 5.61.28.51
+- client-fingerprint: chrome
+  name: IR_VLESS_443_1340
   port: 443
-  uuid: eaeb9077-b90c-45e3-a52c-da847f5f86d7
-  network: tcp
-  tls: true
+  server: 5.61.28.51
   servername: v5p.sabermusic.ir
-  client-fingerprint: chrome
-  ws-opts: null
+  tls: true
+  type: vless
+  uuid: eaeb9077-b90c-45e3-a52c-da847f5f86d7
   country: IR
 proxy-groups:
 - name: 🚀 节点选择
@@ -29,7 +27,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - IR_VLESS_443_979
+  - IR_VLESS_443_1340
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -42,7 +40,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - IR_VLESS_443_979
+  - IR_VLESS_443_1340
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -54,7 +52,7 @@ proxy-groups:
 - name: 🌍 IR
   type: url-test
   proxies:
-  - IR_VLESS_443_979
+  - IR_VLESS_443_1340
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

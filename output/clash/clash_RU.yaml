@@ -5,7 +5,48 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: RU_VLESS_443_538
+- client-fingerprint: chrome
+  name: RU_VLESS_7443_579
+  network: ws
+  port: 7443
+  server: 201.24.113.15
+  servername: rockdash113.argonaft2.online
+  tls: true
+  type: vless
+  uuid: 69d4ab17-6127-4dd2-a5da-b583f29c1993
+  ws-opts:
+    headers:
+      Host: rockdash113.argonaft2.online
+    path: /api
+  country: RU
+- cipher: chacha20-ietf-poly1305
+  name: RU_SS_43558_331
+  password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
+  port: 43558
+  server: 130.49.189.158
+  type: ss
+  country: RU
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  encryption: none
+  name: RU_VLESS_8444_622
+  network: xhttp
+  port: 8444
+  server: 185.126.66.103
+  servername: ru-366-72e2.tunel-to-russia.site
+  tls: true
+  type: vless
+  udp: true
+  uuid: 68e18236-7c1d-4649-b7a1-34a530e50b16
+  xhttp-opts:
+    host: ru-366-72e2.tunel-to-russia.site
+    mode: auto
+    path: /xh
+  xudp: true
+  country: RU
+- name: RU_VLESS_443_396
   type: vless
   network: tcp
   server: 81.163.22.114
@@ -18,7 +59,7 @@ proxies:
   tfo: false
   client-fingerprint: chrome
   country: RU
-- name: RU_VLESS_443_958
+- name: RU_VLESS_443_949
   type: vless
   network: ws
   server: cdn.dobrotogether.fun
@@ -35,7 +76,7 @@ proxies:
       Host: cdn.dobrotogether.fun
     path: /session-ws
   country: RU
-- name: RU_VLESS_443_1026
+- name: RU_VLESS_443_944
   type: vless
   network: ws
   server: cdn.playremote.stream
@@ -53,13 +94,6 @@ proxies:
       Host: cdn.playremote.stream
     path: /session-ws
   country: RU
-- cipher: chacha20-ietf-poly1305
-  name: RU_SS_43558_391
-  password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
-  port: 43558
-  server: 130.49.189.158
-  type: ss
-  country: RU
 proxy-groups:
 - name: 🚀 节点选择
   type: select
@@ -73,10 +107,12 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - RU_VLESS_443_538
-  - RU_VLESS_443_958
-  - RU_VLESS_443_1026
-  - RU_SS_43558_391
+  - RU_VLESS_7443_579
+  - RU_SS_43558_331
+  - RU_VLESS_8444_622
+  - RU_VLESS_443_396
+  - RU_VLESS_443_949
+  - RU_VLESS_443_944
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -89,10 +125,12 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - RU_SS_43558_391
-  - RU_VLESS_443_538
-  - RU_VLESS_443_958
-  - RU_VLESS_443_1026
+  - RU_SS_43558_331
+  - RU_VLESS_443_396
+  - RU_VLESS_7443_579
+  - RU_VLESS_8444_622
+  - RU_VLESS_443_944
+  - RU_VLESS_443_949
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -104,10 +142,12 @@ proxy-groups:
 - name: 🌍 RU
   type: url-test
   proxies:
-  - RU_VLESS_443_538
-  - RU_VLESS_443_958
-  - RU_VLESS_443_1026
-  - RU_SS_43558_391
+  - RU_VLESS_7443_579
+  - RU_SS_43558_331
+  - RU_VLESS_8444_622
+  - RU_VLESS_443_396
+  - RU_VLESS_443_949
+  - RU_VLESS_443_944
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

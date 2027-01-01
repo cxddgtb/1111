@@ -5,30 +5,8 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: PT_VMESS_1270_645
-  type: vmess
-  network: tcp
-  server: 185.222.203.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: PT
-- name: PT_VMESS_11371_635
-  type: vmess
-  network: tcp
-  server: 185.222.203.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: PT
 - cipher: aes-256-gcm
-  name: PT_SS_19999_365
+  name: PT_SS_19999_273
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 185.231.233.146
@@ -47,9 +25,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - PT_VMESS_1270_645
-  - PT_VMESS_11371_635
-  - PT_SS_19999_365
+  - PT_SS_19999_273
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -62,9 +38,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - PT_SS_19999_365
-  - PT_VMESS_11371_635
-  - PT_VMESS_1270_645
+  - PT_SS_19999_273
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -76,9 +50,7 @@ proxy-groups:
 - name: 🌍 PT
   type: url-test
   proxies:
-  - PT_VMESS_1270_645
-  - PT_VMESS_11371_635
-  - PT_SS_19999_365
+  - PT_SS_19999_273
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

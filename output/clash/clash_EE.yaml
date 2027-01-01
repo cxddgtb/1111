@@ -5,7 +5,14 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: EE_VMESS_11371_406
+- cipher: aes-256-gcm
+  name: EE_SS_19999_185
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 158.173.197.18
+  type: ss
+  country: EE
+- name: EE_VMESS_11371_273
   type: vmess
   network: tcp
   server: 158.173.197.6
@@ -15,24 +22,6 @@ proxies:
   tls: true
   alterId: 0
   cipher: auto
-  country: EE
-- name: EE_VMESS_1270_410
-  type: vmess
-  network: tcp
-  server: 158.173.197.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: EE
-- cipher: aes-256-gcm
-  name: EE_SS_19999_271
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 158.173.197.18
-  type: ss
   country: EE
 proxy-groups:
 - name: 🚀 节点选择
@@ -47,9 +36,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - EE_VMESS_11371_406
-  - EE_VMESS_1270_410
-  - EE_SS_19999_271
+  - EE_SS_19999_185
+  - EE_VMESS_11371_273
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -62,9 +50,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - EE_SS_19999_271
-  - EE_VMESS_11371_406
-  - EE_VMESS_1270_410
+  - EE_SS_19999_185
+  - EE_VMESS_11371_273
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -76,9 +63,8 @@ proxy-groups:
 - name: 🌍 EE
   type: url-test
   proxies:
-  - EE_VMESS_11371_406
-  - EE_VMESS_1270_410
-  - EE_SS_19999_271
+  - EE_SS_19999_185
+  - EE_VMESS_11371_273
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

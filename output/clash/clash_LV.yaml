@@ -5,22 +5,7 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: LV_VLESS_443_1113
-  type: vless
-  network: ws
-  server: 31.56.197.165
-  port: 443
-  uuid: b538377e-c372-414d-bd02-becfed21852f
-  servername: shazam.wbciran.com
-  tls: true
-  udp: true
-  client-fingerprint: chrome
-  ws-opts:
-    headers:
-      Host: shazam.wbciran.com
-    path: /usiHjIz
-  country: LV
-- name: LV_VMESS_11371_404
+- name: LV_VMESS_11371_274
   type: vmess
   network: tcp
   server: 87.82.206.15
@@ -44,8 +29,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - LV_VLESS_443_1113
-  - LV_VMESS_11371_404
+  - LV_VMESS_11371_274
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -58,8 +42,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - LV_VMESS_11371_404
-  - LV_VLESS_443_1113
+  - LV_VMESS_11371_274
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -71,8 +54,7 @@ proxy-groups:
 - name: 🌍 LV
   type: url-test
   proxies:
-  - LV_VLESS_443_1113
-  - LV_VMESS_11371_404
+  - LV_VMESS_11371_274
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

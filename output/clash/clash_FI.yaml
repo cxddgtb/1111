@@ -5,18 +5,54 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: FI_VLESS_9443_755
-  type: vless
-  server: s.vnexjet.ir
-  port: 9443
-  uuid: VnexVpn
-  network: tcp
-  tls: true
-  servername: s.vnexjet.ir
+- alpn:
+  - h2
+  - http/1.1
   client-fingerprint: chrome
-  ws-opts: null
+  name: FI_VLESS_8443_362
+  network: xhttp
+  port: 8443
+  server: 31.77.248.237
+  servername: fi1.relaysurf.icu
+  tls: true
+  type: vless
+  udp: true
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  xhttp-opts:
+    mode: packet-up
+    path: /connect
   country: FI
-- name: FI_VMESS_11371_488
+- name: FI_VLESS_443_410
+  server: 144.31.150.14
+  port: 443
+  type: vless
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
+    short-id: 56cf3d9448b626bf
+  servername: fi-outgress.cdn.msemse.ru
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
+  country: FI
+- name: FI_VLESS_443_510
+  server: 144.31.150.26
+  port: 443
+  type: vless
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
+    short-id: 56cf3d9448b626bf
+  servername: fi-outgress.cdn.msemse.ru
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
+  country: FI
+- name: FI_VMESS_11371_366
   type: vmess
   network: tcp
   server: 107.149.35.6
@@ -26,13 +62,6 @@ proxies:
   tls: true
   alterId: 0
   cipher: auto
-  country: FI
-- cipher: aes-256-gcm
-  name: FI_SS_40647_327
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-  port: 40647
-  server: 213.176.92.148
-  type: ss
   country: FI
 proxy-groups:
 - name: 🚀 节点选择
@@ -47,9 +76,10 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - FI_VLESS_9443_755
-  - FI_VMESS_11371_488
-  - FI_SS_40647_327
+  - FI_VLESS_8443_362
+  - FI_VLESS_443_410
+  - FI_VLESS_443_510
+  - FI_VMESS_11371_366
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -62,9 +92,10 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - FI_SS_40647_327
-  - FI_VMESS_11371_488
-  - FI_VLESS_9443_755
+  - FI_VLESS_8443_362
+  - FI_VMESS_11371_366
+  - FI_VLESS_443_410
+  - FI_VLESS_443_510
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -76,9 +107,10 @@ proxy-groups:
 - name: 🌍 FI
   type: url-test
   proxies:
-  - FI_VLESS_9443_755
-  - FI_VMESS_11371_488
-  - FI_SS_40647_327
+  - FI_VLESS_8443_362
+  - FI_VLESS_443_410
+  - FI_VLESS_443_510
+  - FI_VMESS_11371_366
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

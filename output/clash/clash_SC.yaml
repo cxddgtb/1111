@@ -5,16 +5,19 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: SC_VLESS_443_463
-  type: vless
-  server: 196.240.4.36
-  port: 443
-  uuid: 267ace9f-1195-4d04-b8b1-3e6912d273ad
+- client-fingerprint: chrome
+  name: SC_VLESS_8443_317
   network: xhttp
+  port: 8443
+  server: 84.21.189.167
+  servername: de3.relaysurf.icu
   tls: true
-  servername: 267ace9f.ferrin.uk
-  client-fingerprint: chrome
-  ws-opts: null
+  type: vless
+  udp: true
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  xhttp-opts:
+    mode: packet-up
+    path: /connect
   country: SC
 proxy-groups:
 - name: 🚀 节点选择
@@ -29,7 +32,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - SC_VLESS_443_463
+  - SC_VLESS_8443_317
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -42,7 +45,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - SC_VLESS_443_463
+  - SC_VLESS_8443_317
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -54,7 +57,7 @@ proxy-groups:
 - name: 🌍 SC
   type: url-test
   proxies:
-  - SC_VLESS_443_463
+  - SC_VLESS_8443_317
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

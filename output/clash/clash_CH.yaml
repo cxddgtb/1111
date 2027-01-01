@@ -5,18 +5,38 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: CH_VMESS_11371_450
-  type: vmess
-  network: tcp
-  server: 178.83.209.42
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
+- client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: 138-124-86-230-sslip-io
+  name: CH_VLESS_48115_344
+  network: grpc
+  port: 48115
+  server: 138.124.86.230
+  servername: 138-124-86-230.sslip.io
   tls: true
-  alterId: 0
-  cipher: auto
+  type: vless
+  uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
   country: CH
-- name: CH_VMESS_1270_452
+- client-fingerprint: firefox
+  name: CH_VLESS_2083_463
+  network: ws
+  port: 2083
+  server: 31.76.104.19
+  servername: onecloudstream.com
+  tls: true
+  type: vless
+  uuid: c41d4411-a8d7-4ac4-83ed-4f0398f171ed
+  ws-opts:
+    path: /vless-ws
+  country: CH
+- cipher: aes-256-gcm
+  name: CH_SS_19999_202
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.94.213.18
+  type: ss
+  country: CH
+- name: CH_VMESS_1270_305
   type: vmess
   network: tcp
   server: 178.94.213.8
@@ -26,13 +46,6 @@ proxies:
   tls: true
   alterId: 0
   cipher: auto
-  country: CH
-- cipher: aes-256-gcm
-  name: CH_SS_19999_316
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.94.213.18
-  type: ss
   country: CH
 proxy-groups:
 - name: 🚀 节点选择
@@ -47,9 +60,10 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - CH_VMESS_11371_450
-  - CH_VMESS_1270_452
-  - CH_SS_19999_316
+  - CH_VLESS_48115_344
+  - CH_VLESS_2083_463
+  - CH_SS_19999_202
+  - CH_VMESS_1270_305
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -62,9 +76,10 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - CH_SS_19999_316
-  - CH_VMESS_11371_450
-  - CH_VMESS_1270_452
+  - CH_SS_19999_202
+  - CH_VMESS_1270_305
+  - CH_VLESS_48115_344
+  - CH_VLESS_2083_463
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -76,9 +91,10 @@ proxy-groups:
 - name: 🌍 CH
   type: url-test
   proxies:
-  - CH_VMESS_11371_450
-  - CH_VMESS_1270_452
-  - CH_SS_19999_316
+  - CH_VLESS_48115_344
+  - CH_VLESS_2083_463
+  - CH_SS_19999_202
+  - CH_VMESS_1270_305
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

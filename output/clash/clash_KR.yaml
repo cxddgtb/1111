@@ -5,19 +5,46 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: KR_VLESS_25555_534
+- name: KR_VLESS_443_595
+  server: 43.202.192.75
+  port: 443
   type: vless
-  server: 152.69.226.63
-  port: 25555
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  network: ws
-  tls: false
-  servername: ''
+  uuid: 09c7dca9-db0c-47ab-b653-f7aae52ec890
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: DH0JIcyiDRUdWmVSNrfVPUJSdvXvi7vFWjDSW6SYSCQ
+    short-id: 5de9fa4747c27016
+  servername: www.microsoft.com
   client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: ''
+  network: tcp
+  udp: true
+  country: KR
+- name: KR_VLESS_443_1890
+  server: 3.39.252.211
+  port: 443
+  type: vless
+  uuid: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: DHOrfoin7TeRpnIoU3d6qT5Yrq3QPVFp49kApATA4iE
+    short-id: e04a526b0b09c765
+  servername: weolt.weolbu.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  country: KR
+- name: KR_VMESS_1270_592
+  type: vmess
+  network: tcp
+  server: 141.164.34.105
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
   country: KR
 proxy-groups:
 - name: 🚀 节点选择
@@ -32,7 +59,9 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - KR_VLESS_25555_534
+  - KR_VLESS_443_595
+  - KR_VLESS_443_1890
+  - KR_VMESS_1270_592
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -45,7 +74,9 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - KR_VLESS_25555_534
+  - KR_VMESS_1270_592
+  - KR_VLESS_443_595
+  - KR_VLESS_443_1890
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -57,7 +88,9 @@ proxy-groups:
 - name: 🌍 KR
   type: url-test
   proxies:
-  - KR_VLESS_25555_534
+  - KR_VLESS_443_595
+  - KR_VLESS_443_1890
+  - KR_VMESS_1270_592
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

@@ -5,33 +5,14 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: TH_VMESS_1270_528
-  type: vmess
-  network: tcp
-  server: 82.110.49.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  country: TH
-- name: TH_SOCKS5_42000_1096
-  password: zku3Z7LD
-  port: 42000
-  server: 151.246.90.253
-  skip-cert-verify: true
-  type: socks5
-  username: q0LB0jjF
-  country: TH
-- name: TH_SOCKS5_42000_1375
+- name: TH_SOCKS5_42000_1482
   password: VAwyJQX0iKMJiyCw5UVK9wGH
   port: 42000
-  server: 103.14.164.202
+  server: 103.14.164.30
   type: socks5
   username: route164JIa2CBPxfy
   country: TH
-- name: TH_SOCKS5_62000_2080
+- name: TH_SOCKS5_62000_1306
   password: -D3s0GRfhYcd9Z4vaBy04ina
   port: 62000
   server: 87.83.236.186
@@ -53,10 +34,8 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - TH_VMESS_1270_528
-  - TH_SOCKS5_42000_1096
-  - TH_SOCKS5_42000_1375
-  - TH_SOCKS5_62000_2080
+  - TH_SOCKS5_42000_1482
+  - TH_SOCKS5_62000_1306
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -69,10 +48,8 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - TH_VMESS_1270_528
-  - TH_SOCKS5_42000_1096
-  - TH_SOCKS5_42000_1375
-  - TH_SOCKS5_62000_2080
+  - TH_SOCKS5_62000_1306
+  - TH_SOCKS5_42000_1482
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -84,10 +61,8 @@ proxy-groups:
 - name: 🌍 TH
   type: url-test
   proxies:
-  - TH_VMESS_1270_528
-  - TH_SOCKS5_42000_1096
-  - TH_SOCKS5_42000_1375
-  - TH_SOCKS5_62000_2080
+  - TH_SOCKS5_42000_1482
+  - TH_SOCKS5_62000_1306
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
