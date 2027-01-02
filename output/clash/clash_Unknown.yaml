@@ -5,109 +5,70 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- alpn:
-  - h3
-  client-fingerprint: chrome
-  name: Unknown_VLESS_443_359
-  network: ws
+- name: Unknown_VMESS_443_534
+  type: vmess
+  server: guanwang.awsno.com
   port: 443
-  server: 104.21.46.87
-  servername: lunex.zonexbest.xyz
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  network: ws
   tls: true
+  servername: guanwang.awsno.com
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+  country: Unknown
+- name: Unknown_VLESS_443_164
   type: vless
-  uuid: 1bcc3093-5dc5-45a1-becc-4bf133cb1267
+  network: ws
+  server: 104.17.182.135
+  port: 443
+  uuid: 3ff2178b-ac5f-481c-b579-4552afc79399
+  servername: firefly04.pages.dev
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: firefox
   ws-opts:
     headers:
-      Host: lunex.zonexbest.xyz
-    path: /Lunex
+      Host: firefly04.pages.dev
+    path: /FireflyIsTrue
+    v2ray-http-upgrade: false
   country: Unknown
-- name: Unknown_VLESS_443_1878
-  network: ws
+- name: Unknown_VMESS_443_1566
+  type: vmess
+  server: 172.67.190.164
   port: 443
-  server: 104.19.0.1
-  servername: orc.a56.me
-  tls: true
-  type: vless
-  uuid: 54b0b6d1-c378-47ae-b4f7-b1755bd6c63a
-  ws-opts:
-    headers:
-      Host: orc.a56.me
-    path: /cdnws
-  country: Unknown
-- name: Unknown_TROJAN_8443_146
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
   network: ws
-  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
+  tls: true
+  servername: guanwang.awsno.com
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+  country: Unknown
+- name: Unknown_VMESS_8443_1011
+  type: vmess
+  network: ws
+  server: 172.64.155.209
   port: 8443
-  server: www.wto.org
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
   skip-cert-verify: true
-  sni: jiangjc.pages.dev
-  type: trojan
-  ws-opts:
-    headers:
-      Host: jiangjc.pages.dev
-    path: /
-  country: Unknown
-- name: Unknown_VLESS_2083_557
-  server: openai.com
-  port: 2083
-  type: vless
-  uuid: 2ca3acb7-7528-45ab-b1f6-ecf27a3f5ed5
   tls: true
-  servername: mizan.testupload.ir
-  client-fingerprint: unsafe
-  network: ws
-  ws-opts:
-    path: /ghortangooleh
-    headers:
-      Host: mizan.testupload.ir
-  udp: true
-  country: Unknown
-- name: Unknown_VLESS_443_83
-  server: 104.17.139.129
-  port: 443
-  type: vless
-  uuid: 0e32ff3b-6d67-45da-8846-2331f05b2bb8
-  tls: true
-  alpn:
-  - http/1.1
-  servername: magic-c1j.pages.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: magic-c1j.pages.dev
-  udp: true
-  country: Unknown
-- name: Unknown_VMESS_80_2355
-  type: vmess
-  network: ws
-  server: 188.114.97.6
-  port: 80
-  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
-  udp: true
   alterId: 0
   cipher: auto
   ws-opts:
     headers:
-      Host: vmess.lbw666.dpdns.org
-    path: /ws?ed
+      Host: v2ray1.dozapp.xyz
+    path: /lMnsZUN4/
   country: Unknown
-- name: Unknown_VMESS_80_2189
-  type: vmess
-  network: ws
-  server: 188.114.99.137
-  port: 80
-  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
-  skip-cert-verify: true
-  alterId: 0
-  cipher: auto
-  ws-opts:
-    headers:
-      Host: vmess.lbw666.dpdns.org
-    path: /ws
-  country: Unknown
-- name: Unknown_VMESS_443_2187
+- name: Unknown_VMESS_443_2357
   type: vmess
   network: ws
   server: cf.0sm.com
@@ -122,53 +83,23 @@ proxies:
       Host: vmess.lbw666.dpdns.org
     path: /ws
   country: Unknown
-- name: Unknown_VMESS_80_2211
-  type: vmess
-  network: ws
-  server: 104.17.0.1
-  port: 80
-  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
-  skip-cert-verify: true
-  alterId: 0
-  cipher: auto
-  ws-opts:
-    headers:
-      Host: vmess.lbw666.dpdns.org
-    path: /ws
-  country: Unknown
-- name: Unknown_VMESS_443_2216
-  type: vmess
-  network: ws
-  server: 172.67.156.116
-  port: 443
-  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
-  ws-opts:
-    headers:
-      Host: vmess.lbw666.dpdns.org
-    path: /ws
-  country: Unknown
-- name: Unknown_VLESS_443_781
+- name: Unknown_VLESS_443_65
   type: vless
   network: ws
-  server: eshg.khandeeshg.dpdns.org
+  server: 172.64.146.66
   port: 443
-  uuid: 2cee6d26-0400-fc8d-8b09-d442129c2452
-  servername: eshg.khandeeshg.dpdns.org
+  uuid: 16e80f38-e97e-4b14-ba89-77d87a3e637f
+  servername: ex3r.qzz.io
   skip-cert-verify: false
   tls: true
   udp: true
   tfo: false
-  client-fingerprint: chrome
   ws-opts:
     headers:
-      Host: eshg.khandeeshg.dpdns.org
-    path: /x/2cee6d26-0400-fc8d-8b09-d442129c2452
+      Host: ex3r.qzz.io
+    path: /sg-orcl
   country: Unknown
-- name: Unknown_VLESS_2087_305
+- name: Unknown_VLESS_2087_122
   type: vless
   network: ws
   server: fu.baiproxy.us.ci
@@ -185,7 +116,7 @@ proxies:
       Host: fu.baiproxy.us.ci
     path: /?ed=2560
   country: Unknown
-- name: Unknown_VLESS_443_39
+- name: Unknown_VLESS_443_93
   type: vless
   network: ws
   server: 104.25.140.242
@@ -202,7 +133,41 @@ proxies:
       Host: micro-svc-d2e6ee-gw.nova-a6e6d4.workers.dev
     path: /ef76a487a3a6a1fb?ed=2560
   country: Unknown
-- name: Unknown_VLESS_2083_1375
+- name: Unknown_VLESS_2083_760
+  type: vless
+  network: ws
+  server: 172.67.247.113
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  servername: site.check-looks.space
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  ws-opts:
+    headers:
+      Host: site.check-looks.space
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
+  country: Unknown
+- name: Unknown_VLESS_443_157
+  type: vless
+  network: ws
+  server: 104.17.142.122
+  port: 443
+  uuid: cf2f070b-5bac-4fed-8e93-73b29eae513f
+  servername: www.zzh9.cc.cd
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  ws-opts:
+    headers:
+      Host: www.zzh9.cc.cd
+    path: /
+  country: Unknown
+- name: Unknown_VLESS_2083_1039
   type: vless
   network: ws
   server: 188.114.97.6
@@ -214,27 +179,98 @@ proxies:
   udp: true
   tfo: false
   client-fingerprint: chrome
-  flow: ''
   ws-opts:
     headers:
       Host: site.check-looks.space
+    path: /
   country: Unknown
-- name: Unknown_VLESS_443_67
-  type: vless
+- name: Unknown_VMESS_8443_515
+  type: vmess
   network: ws
-  server: 104.17.182.135
-  port: 443
-  uuid: 3ff2178b-ac5f-481c-b579-4552afc79399
-  servername: firefly04.pages.dev
+  server: 172.64.147.239
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
   skip-cert-verify: true
   tls: true
-  udp: true
-  tfo: false
-  client-fingerprint: firefox
+  alterId: 0
+  cipher: auto
   ws-opts:
     headers:
-      Host: firefly04.pages.dev
-    path: /FireflyIsTrueflow=
+      Host: v2ray1.dozapp.xyz
+    path: /lMnsZUN4/
+  country: Unknown
+- name: Unknown_VMESS_8443_575
+  type: vmess
+  network: ws
+  server: 188.114.96.3
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  ws-opts:
+    headers:
+      Host: v2ray1.dozapp.xyz
+    path: /lMnsZUN4/
+  country: Unknown
+- name: Unknown_VMESS_443_2803
+  type: vmess
+  network: ws
+  server: www.npmjs.com
+  port: 443
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  ws-opts:
+    headers:
+      Host: vmess.lbw666.dpdns.org
+    path: /ws
+  country: Unknown
+- name: Unknown_VMESS_80_2826
+  type: vmess
+  network: ws
+  server: 188.114.99.137
+  port: 80
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  skip-cert-verify: true
+  alterId: 0
+  cipher: auto
+  ws-opts:
+    headers:
+      Host: vmess.lbw666.dpdns.org
+    path: /ws
+  country: Unknown
+- name: Unknown_VMESS_443_2770
+  type: vmess
+  network: ws
+  server: 172.67.156.116
+  port: 443
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  ws-opts:
+    headers:
+      Host: vmess.lbw666.dpdns.org
+    path: /ws
+  country: Unknown
+- name: Unknown_VMESS_80_2764
+  type: vmess
+  network: ws
+  server: 188.114.97.6
+  port: 80
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  skip-cert-verify: true
+  alterId: 0
+  cipher: auto
+  ws-opts:
+    headers:
+      Host: vmess.lbw666.dpdns.org
+    path: /ws?ed
   country: Unknown
 proxy-groups:
 - name: 🚀 节点选择
@@ -249,21 +285,23 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - Unknown_VLESS_443_359
-  - Unknown_VLESS_443_1878
-  - Unknown_TROJAN_8443_146
-  - Unknown_VLESS_2083_557
-  - Unknown_VLESS_443_83
-  - Unknown_VMESS_80_2355
-  - Unknown_VMESS_80_2189
-  - Unknown_VMESS_443_2187
-  - Unknown_VMESS_80_2211
-  - Unknown_VMESS_443_2216
-  - Unknown_VLESS_443_781
-  - Unknown_VLESS_2087_305
-  - Unknown_VLESS_443_39
-  - Unknown_VLESS_2083_1375
-  - Unknown_VLESS_443_67
+  - Unknown_VMESS_443_534
+  - Unknown_VLESS_443_164
+  - Unknown_VMESS_443_1566
+  - Unknown_VMESS_8443_1011
+  - Unknown_VMESS_443_2357
+  - Unknown_VLESS_443_65
+  - Unknown_VLESS_2087_122
+  - Unknown_VLESS_443_93
+  - Unknown_VLESS_2083_760
+  - Unknown_VLESS_443_157
+  - Unknown_VLESS_2083_1039
+  - Unknown_VMESS_8443_515
+  - Unknown_VMESS_8443_575
+  - Unknown_VMESS_443_2803
+  - Unknown_VMESS_80_2826
+  - Unknown_VMESS_443_2770
+  - Unknown_VMESS_80_2764
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -276,21 +314,23 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - Unknown_VLESS_443_39
-  - Unknown_VLESS_443_67
-  - Unknown_VLESS_443_83
-  - Unknown_TROJAN_8443_146
-  - Unknown_VLESS_2087_305
-  - Unknown_VLESS_443_359
-  - Unknown_VLESS_2083_557
-  - Unknown_VLESS_443_781
-  - Unknown_VLESS_2083_1375
-  - Unknown_VLESS_443_1878
-  - Unknown_VMESS_443_2187
-  - Unknown_VMESS_80_2189
-  - Unknown_VMESS_80_2211
-  - Unknown_VMESS_443_2216
-  - Unknown_VMESS_80_2355
+  - Unknown_VLESS_443_65
+  - Unknown_VLESS_443_93
+  - Unknown_VLESS_2087_122
+  - Unknown_VLESS_443_157
+  - Unknown_VLESS_443_164
+  - Unknown_VMESS_8443_515
+  - Unknown_VMESS_443_534
+  - Unknown_VMESS_8443_575
+  - Unknown_VLESS_2083_760
+  - Unknown_VMESS_8443_1011
+  - Unknown_VLESS_2083_1039
+  - Unknown_VMESS_443_1566
+  - Unknown_VMESS_443_2357
+  - Unknown_VMESS_80_2764
+  - Unknown_VMESS_443_2770
+  - Unknown_VMESS_443_2803
+  - Unknown_VMESS_80_2826
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -302,21 +342,23 @@ proxy-groups:
 - name: 🌍 Unknown
   type: url-test
   proxies:
-  - Unknown_VLESS_443_359
-  - Unknown_VLESS_443_1878
-  - Unknown_TROJAN_8443_146
-  - Unknown_VLESS_2083_557
-  - Unknown_VLESS_443_83
-  - Unknown_VMESS_80_2355
-  - Unknown_VMESS_80_2189
-  - Unknown_VMESS_443_2187
-  - Unknown_VMESS_80_2211
-  - Unknown_VMESS_443_2216
-  - Unknown_VLESS_443_781
-  - Unknown_VLESS_2087_305
-  - Unknown_VLESS_443_39
-  - Unknown_VLESS_2083_1375
-  - Unknown_VLESS_443_67
+  - Unknown_VMESS_443_534
+  - Unknown_VLESS_443_164
+  - Unknown_VMESS_443_1566
+  - Unknown_VMESS_8443_1011
+  - Unknown_VMESS_443_2357
+  - Unknown_VLESS_443_65
+  - Unknown_VLESS_2087_122
+  - Unknown_VLESS_443_93
+  - Unknown_VLESS_2083_760
+  - Unknown_VLESS_443_157
+  - Unknown_VLESS_2083_1039
+  - Unknown_VMESS_8443_515
+  - Unknown_VMESS_8443_575
+  - Unknown_VMESS_443_2803
+  - Unknown_VMESS_80_2826
+  - Unknown_VMESS_443_2770
+  - Unknown_VMESS_80_2764
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

@@ -5,17 +5,8 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: NG_HYSTERIA2_2443_699
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  port: 2443
-  server: 103.97.91.17
-  skip-cert-verify: false
-  sni: la.freeguard.org
-  tls: false
-  type: hysteria2
-  country: NG
 - cipher: aes-256-gcm
-  name: NG_SS_19999_369
+  name: NG_SS_19999_466
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 31.57.98.9
@@ -34,8 +25,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - NG_HYSTERIA2_2443_699
-  - NG_SS_19999_369
+  - NG_SS_19999_466
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -48,8 +38,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - NG_SS_19999_369
-  - NG_HYSTERIA2_2443_699
+  - NG_SS_19999_466
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -61,8 +50,7 @@ proxy-groups:
 - name: 🌍 NG
   type: url-test
   proxies:
-  - NG_HYSTERIA2_2443_699
-  - NG_SS_19999_369
+  - NG_SS_19999_466
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

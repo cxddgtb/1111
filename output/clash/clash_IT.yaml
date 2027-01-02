@@ -5,59 +5,29 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- cipher: aes-256-gcm
-  name: IT_SS_19999_206
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.101
-  type: ss
-  country: IT
-- cipher: aes-256-gcm
-  name: IT_SS_19999_213
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.119
-  type: ss
-  country: IT
-- cipher: aes-256-gcm
-  name: IT_SS_8388_204
-  password: itzvpn@321
-  port: 8388
-  server: 57.131.27.21
-  type: ss
-  country: IT
-- cipher: aes-256-gcm
-  name: IT_SS_2999_209
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 2999
-  server: 202.50.253.36
-  type: ss
-  country: IT
-- alterId: 0
-  cipher: auto
-  name: IT_VMESS_11371_316
-  port: 11371
-  server: 202.50.253.60
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
+- name: IT_VMESS_11371_449
   type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  country: IT
-- alterId: 0
-  cipher: auto
-  name: IT_VMESS_11371_315
-  port: 11371
+  network: tcp
   server: 202.50.253.87
-  servername: xmfhlpy.com
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
   tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
   country: IT
-- name: IT_VMESS_11371_315_2
+- name: IT_VMESS_11371_454
+  type: vmess
+  network: tcp
+  server: 202.50.253.60
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: 0
+  cipher: auto
+  country: IT
+- name: IT_VMESS_11371_453
   type: vmess
   network: tcp
   server: 202.50.253.78
@@ -68,27 +38,33 @@ proxies:
   alterId: 0
   cipher: auto
   country: IT
-- name: IT_VMESS_11371_328
-  type: vmess
-  network: tcp
-  server: 202.50.253.51
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
+- cipher: aes-256-gcm
+  name: IT_SS_19999_298
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.119
+  type: ss
   country: IT
-- name: IT_VMESS_1270_436
-  type: vmess
-  network: tcp
-  server: 149.22.91.238
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: 0
-  cipher: auto
+- cipher: aes-256-gcm
+  name: IT_SS_19999_301
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.101
+  type: ss
+  country: IT
+- cipher: aes-256-gcm
+  name: IT_SS_2999_304
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 2999
+  server: 202.50.253.36
+  type: ss
+  country: IT
+- cipher: aes-256-gcm
+  name: IT_SS_8388_321
+  password: itzvpn@321
+  port: 8388
+  server: 57.131.27.21
+  type: ss
   country: IT
 proxy-groups:
 - name: 🚀 节点选择
@@ -103,15 +79,13 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - IT_SS_19999_206
-  - IT_SS_19999_213
-  - IT_SS_8388_204
-  - IT_SS_2999_209
-  - IT_VMESS_11371_316
-  - IT_VMESS_11371_315
-  - IT_VMESS_11371_315_2
-  - IT_VMESS_11371_328
-  - IT_VMESS_1270_436
+  - IT_VMESS_11371_449
+  - IT_VMESS_11371_454
+  - IT_VMESS_11371_453
+  - IT_SS_19999_298
+  - IT_SS_19999_301
+  - IT_SS_2999_304
+  - IT_SS_8388_321
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -124,15 +98,13 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - IT_SS_8388_204
-  - IT_SS_19999_206
-  - IT_SS_2999_209
-  - IT_SS_19999_213
-  - IT_VMESS_11371_315
-  - IT_VMESS_11371_315_2
-  - IT_VMESS_11371_316
-  - IT_VMESS_11371_328
-  - IT_VMESS_1270_436
+  - IT_SS_19999_298
+  - IT_SS_19999_301
+  - IT_SS_2999_304
+  - IT_SS_8388_321
+  - IT_VMESS_11371_449
+  - IT_VMESS_11371_453
+  - IT_VMESS_11371_454
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -144,15 +116,13 @@ proxy-groups:
 - name: 🌍 IT
   type: url-test
   proxies:
-  - IT_SS_19999_206
-  - IT_SS_19999_213
-  - IT_SS_8388_204
-  - IT_SS_2999_209
-  - IT_VMESS_11371_316
-  - IT_VMESS_11371_315
-  - IT_VMESS_11371_315_2
-  - IT_VMESS_11371_328
-  - IT_VMESS_1270_436
+  - IT_VMESS_11371_449
+  - IT_VMESS_11371_454
+  - IT_VMESS_11371_453
+  - IT_SS_19999_298
+  - IT_SS_19999_301
+  - IT_SS_2999_304
+  - IT_SS_8388_321
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100

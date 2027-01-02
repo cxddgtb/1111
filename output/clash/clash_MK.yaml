@@ -5,9 +5,9 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: MK_HTTP_443_624
-  port: 443
-  server: 185.225.28.50
+- name: MK_HTTP_9443_710
+  port: 9443
+  server: 203.12.28.34
   skip-cert-verify: true
   tls: true
   type: http
@@ -25,7 +25,7 @@ proxy-groups:
 - name: ⚡ 全球最低延迟
   type: url-test
   proxies: &id001
-  - MK_HTTP_443_624
+  - MK_HTTP_9443_710
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
@@ -38,7 +38,7 @@ proxy-groups:
 - name: ♻️ 自动故障转移
   type: fallback
   proxies:
-  - MK_HTTP_443_624
+  - MK_HTTP_9443_710
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: ⚖️ 负载均衡
@@ -50,7 +50,7 @@ proxy-groups:
 - name: 🌍 MK
   type: url-test
   proxies:
-  - MK_HTTP_443_624
+  - MK_HTTP_9443_710
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
